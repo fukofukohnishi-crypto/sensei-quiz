@@ -1,0 +1,130 @@
+{
+ "corona": {
+  "ansFig": "w_corona.webp",
+  "ansFigBy": "写真: NASA Goddard Photo and Video（CC BY 2.0）"
+ },
+ "kokuten": {
+  "ansFig": "w_kokuten.webp",
+  "ansFigBy": "写真: NASA Goddard Photo and Video（CC BY 2.0）"
+ },
+ "dosei": {
+  "ansFig": "w_dosei.webp",
+  "ansFigBy": "写真: Lights In The Dark（CC BY-SA 2.0）"
+ },
+ "tennousei": {
+  "ansFig": "w_tennousei.webp",
+  "ansFigBy": "写真: NASA Goddard Photo and Video（CC BY 2.0）"
+ },
+ "linear": {
+  "ansFig": "w_linear.webp",
+  "ansFigBy": "写真: Hisagi（CC BY-SA 4.0）"
+ },
+ "sazanka": {
+  "ansFig": "w_sazanka.webp",
+  "ansFigBy": "写真: Kim, Hyun-tae（CC BY）"
+ },
+ "yatsude": {
+  "ansFig": "w_yatsude.webp",
+  "ansFigBy": "写真: WATANABE Hitoshi 渡辺仁（CC BY）"
+ },
+ "tsubaki": {
+  "ansFig": "w_tsubaki.webp",
+  "ansFigBy": "写真: Marco Mussita（CC BY）"
+ },
+ "hiiragi": {
+  "ansFig": "w_hiiragi.webp",
+  "ansFigBy": "写真: Alex Zorach（CC BY）"
+ },
+ "yamane": {
+  "ansFig": "w_yamane.webp",
+  "ansFigBy": "写真: Yamaneseisokubunpuiki（Wikimedia Commons）（CC BY-SA 3.0）"
+ },
+ "shimarisu": {
+  "ansFig": "w_shimarisu.webp",
+  "ansFigBy": "写真: harum.koh（CC BY-SA）"
+ },
+ "yukiusagi": {
+  "ansFig": "w_yukiusagi.webp",
+  "ansFigBy": "写真: Nigel Voaden（CC BY）"
+ },
+ "nihonzaru": {
+  "ansFig": "w_nihonzaru.webp",
+  "ansFigBy": ""
+ },
+ "toki": {
+  "ansFig": "w_toki.webp",
+  "ansFigBy": "写真: Marco Mussita（CC BY）"
+ },
+ "tancho": {
+  "ansFig": "w_tancho.webp",
+  "ansFigBy": "写真: desertnaturalist（CC BY）"
+ },
+ "kumagera": {
+  "ansFig": "w_kumagera.webp",
+  "ansFigBy": "写真: Ксения Волянская（CC BY）"
+ },
+ "benibana": {
+  "ansFig": "w_benibana.webp",
+  "ansFigBy": ""
+ },
+ "hamanasu": {
+  "ansFig": "w_hamanasu.webp",
+  "ansFigBy": "写真: Yannick Lamontagne（CC BY）"
+ },
+ "akabeko": {
+  "ansFig": "w_akabeko.webp",
+  "ansFigBy": "写真: Flickr user 41652235@N00（CC BY 2.5）"
+ },
+ "tsurugajo": {
+  "ansFig": "w_tsurugajo.webp",
+  "ansFigBy": "写真: MrHicks46（CC BY-SA 2.0）"
+ },
+ "kanto": {
+  "ansFig": "w_kanto.webp",
+  "ansFigBy": "写真: 掬茶（CC BY-SA 4.0）"
+ },
+ "namahage": {
+  "ansFig": "w_namahage.webp",
+  "ansFigBy": "写真: D-Stanley（CC BY 2.0）"
+ },
+ "kiritanpo": {
+  "ansFig": "w_kiritanpo.webp",
+  "ansFigBy": "写真: pelican（CC BY-SA 2.0）"
+ },
+ "tazawa": {
+  "ansFig": "w_tazawa.webp",
+  "ansFigBy": "写真: 掬茶（CC BY-SA 4.0）"
+ },
+ "akitainu": {
+  "ansFig": "w_akitainu.webp",
+  "ansFigBy": "写真: Ivan Radic（CC BY 2.0）"
+ },
+ "tokeidai": {
+  "ansFig": "w_tokeidai.webp",
+  "ansFigBy": "写真: MIKI Yoshihito. (#mikiyoshihito)（CC BY 2.0）"
+ },
+ "goryokaku": {
+  "ansFig": "w_goryokaku.webp",
+  "ansFigBy": "写真: bryan...（CC BY-SA 2.0）"
+ },
+ "ryuhyo": {
+  "ansFig": "w_ryuhyo.webp",
+  "ansFigBy": "写真: pyjeo（CC BY-SA 2.0）"
+ },
+ "kushiro": {
+  "ansFig": "w_kushiro.webp",
+  "ansFigBy": "写真: jetalone（CC BY 2.0）"
+ },
+ "shiretoko": {
+  "ansFig": "w_shiretoko.webp",
+  "ansFigBy": "写真: 663highland（CC BY-SA 4.0）"
+ },
+ "furano": {
+  "ansFig": "w_furano.webp",
+  "ansFigBy": "写真: patrick colgan（CC BY-SA 2.0）"
+ },
+ "date": {
+  "ansFig": "w_date.webp",
+  "ansFigBy": ""
+ }
+}

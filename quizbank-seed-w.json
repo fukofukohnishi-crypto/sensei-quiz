@@ -141,7 +141,9 @@
   "source": "日本では野生のトキは絶滅してしまいましたが、この施設では中国からおくられたトキを飼育して人工の繁殖に成功しました。",
   "explain": "新潟県の県の鳥でもあります。",
   "juken": "",
-  "basis": "text"
+  "basis": "text",
+  "ansFig": "w_toki.webp",
+  "ansFigBy": "写真: Marco Mussita（CC BY）"
  },
  {
   "id": "seed_ws11_10",
@@ -818,7 +820,8 @@
   "explain": "山形県の県の花です。種からしぼった油は食用に使われます。",
   "juken": "",
   "basis": "text",
-  "yomi": "べにばな"
+  "yomi": "べにばな",
+  "ansFig": "w_benibana.webp"
  },
  {
   "id": "seed_ws12_11",
@@ -1069,7 +1072,9 @@
   "source": "赤べこ 子どもの成長と健康を願う牛の形をした人形です。",
   "explain": "赤べこ 子どもの成長と健康を願う牛の形をした人形です。",
   "juken": "問題集の○×では「馬の形」と入れかえてある（正しくは牛）。",
-  "basis": "text"
+  "basis": "text",
+  "ansFig": "w_akabeko.webp",
+  "ansFigBy": "写真: Flickr user 41652235@N00（CC BY 2.5）"
  },
  {
   "id": "seed_ws12_27",
@@ -1166,7 +1171,9 @@
   "explain": "会津若松城（鶴ヶ城）",
   "juken": "",
   "basis": "text",
-  "yomi": "つるがじょう"
+  "yomi": "つるがじょう",
+  "ansFig": "w_tsurugajo.webp",
+  "ansFigBy": "写真: MrHicks46（CC BY-SA 2.0）"
  },
  {
   "id": "seed_ws12_33",
@@ -1293,7 +1300,8 @@
   "explain": "仙台藩初代藩主です。",
   "juken": "記述「仙台市は緑が多い。その理由を歴史上の人物を参考に」。",
   "basis": "text",
-  "yomi": "だてまさむね"
+  "yomi": "だてまさむね",
+  "ansFig": "w_date.webp"
  },
  {
   "id": "seed_ws13_03",
@@ -1980,7 +1988,9 @@
   "explain": "秋田竿燈まつり 8月に秋田市で行われる祭りです。",
   "juken": "青森＝ねぶた祭、秋田＝竿燈まつり。問題集の○×では青森県の祭りと入れかえてある。",
   "basis": "text",
-  "yomi": "かんとうまつり"
+  "yomi": "かんとうまつり",
+  "ansFig": "w_kanto.webp",
+  "ansFigBy": "写真: 掬茶（CC BY-SA 4.0）"
  },
  {
   "id": "seed_ws14_03",
@@ -2008,7 +2018,9 @@
   "source": "秋田犬 大館市周辺が原産の犬です。忠犬ハチ公も秋田犬です。",
   "explain": "秋田犬 大館市周辺が原産の犬です。",
   "juken": "",
-  "basis": "text"
+  "basis": "text",
+  "ansFig": "w_akitainu.webp",
+  "ansFigBy": "写真: Ivan Radic（CC BY 2.0）"
  },
  {
   "id": "seed_ws14_05",
@@ -2056,7 +2068,9 @@
   "explain": "田沢湖 日本で最も深い湖です。",
   "juken": "",
   "basis": "text",
-  "yomi": "たざわこ"
+  "yomi": "たざわこ",
+  "ansFig": "w_tazawa.webp",
+  "ansFigBy": "写真: 掬茶（CC BY-SA 4.0）"
  },
  {
   "id": "seed_ws14_08",
@@ -2084,7 +2098,9 @@
   "source": "大みそかに男鹿半島で行われる伝統行事です。鬼の面をつけた人がつえや包丁のようなものをもって家々をまわります。",
   "explain": "世界無形文化遺産にも登録されています。",
   "juken": "",
-  "basis": "text"
+  "basis": "text",
+  "ansFig": "w_namahage.webp",
+  "ansFigBy": "写真: D-Stanley（CC BY 2.0）"
  },
  {
   "id": "seed_ws14_10",
@@ -2115,7 +2131,9 @@
   "source": "すりつぶした米（ごはん）を棒にまきつけて焼いたものを切ってなべに入れます。／山林に入って仕事をする猟師の人たちが手軽に食べられる携帯食として広まったとされています。",
   "explain": "すりつぶした米（ごはん）を棒にまきつけて焼いたものを切ってなべに入れます。",
   "juken": "問題集では「芋煮鍋」（山形県）と入れかえてある。",
-  "basis": "text"
+  "basis": "text",
+  "ansFig": "w_kiritanpo.webp",
+  "ansFigBy": "写真: pelican（CC BY-SA 2.0）"
  },
  {
   "id": "seed_ws14_12",
@@ -2568,7 +2586,9 @@
   "source": "白神山地は、ぶなの原生林におおわれた山地で、国の天然記念物のクマゲラが生息しています。",
   "explain": "白神山地は、ぶなの原生林におおわれた山地で、国の天然記念物のクマゲラが生息しています。",
   "juken": "",
-  "basis": "text"
+  "basis": "text",
+  "ansFig": "w_kumagera.webp",
+  "ansFigBy": "写真: Ксения Волянская（CC BY）"
  },
  {
   "id": "seed_ws14_41",
@@ -2617,7 +2637,9 @@
   "explain": "札幌時計台 1878年につくられた札幌農学校（現在の北海道大学の前身）の演武場です。",
   "juken": "",
   "basis": "text",
-  "yomi": "さっぽろとけいだい"
+  "yomi": "さっぽろとけいだい",
+  "ansFig": "w_tokeidai.webp",
+  "ansFigBy": "写真: MIKI Yoshihito. (#mikiyoshihito)（CC BY 2.0）"
  },
  {
   "id": "seed_ws15_03",
@@ -2650,7 +2672,9 @@
   "explain": "五稜郭 1800年代につくられたヨーロッパ式のお城の跡です。",
   "juken": "",
   "basis": "text",
-  "yomi": "ごりょうかく"
+  "yomi": "ごりょうかく",
+  "ansFig": "w_goryokaku.webp",
+  "ansFigBy": "写真: bryan...（CC BY-SA 2.0）"
  },
  {
   "id": "seed_ws15_05",
@@ -2697,7 +2721,9 @@
   "source": "北の海から流れてきた氷（流氷）が1月の下旬ごろに、北海道のオホーツク海沿岸にやってきます。",
   "explain": "北の海から流れてきた氷（流氷）が1月の下旬ごろに、北海道のオホーツク海沿岸にやってきます。",
   "juken": "",
-  "basis": "text"
+  "basis": "text",
+  "ansFig": "w_ryuhyo.webp",
+  "ansFigBy": "写真: pyjeo（CC BY-SA 2.0）"
  },
  {
   "id": "seed_ws15_08",
@@ -2759,7 +2785,9 @@
   "explain": "ラムサール条約に登録されています。",
   "juken": "白地図で場所を聞かれる。",
   "basis": "text",
-  "yomi": "くしろしつげん"
+  "yomi": "くしろしつげん",
+  "ansFig": "w_kushiro.webp",
+  "ansFigBy": "写真: jetalone（CC BY 2.0）"
  },
  {
   "id": "seed_ws15_12",
@@ -2774,7 +2802,9 @@
   "source": "アイヌの人たちはタンチョウを「サルルン・カムイ（湿原の神様）」とよんでいたそうです。",
   "explain": "北海道の道の鳥でもあります。",
   "juken": "",
-  "basis": "text"
+  "basis": "text",
+  "ansFig": "w_tancho.webp",
+  "ansFigBy": "写真: desertnaturalist（CC BY）"
  },
  {
   "id": "seed_ws15_13",
@@ -2807,7 +2837,9 @@
   "explain": "富良野市やその周辺では、ラベンダーの栽培がさかんです。",
   "juken": "問題集では「稚内市」と入れかえてある。",
   "basis": "text",
-  "yomi": "ふらのし"
+  "yomi": "ふらのし",
+  "ansFig": "w_furano.webp",
+  "ansFigBy": "写真: patrick colgan（CC BY-SA 2.0）"
  },
  {
   "id": "seed_ws15_15",
@@ -3064,7 +3096,9 @@
   "explain": "知床半島にはヒグマやオジロワシ、アザラシ、トドなどがすんでいて、貴重な自然が残っています。",
   "juken": "問題集の○×では「トキ」がいると入れかえてある（トキは新潟県）。白地図で名前を書かされる。",
   "basis": "text",
-  "yomi": "しれとこはんとう"
+  "yomi": "しれとこはんとう",
+  "ansFig": "w_shiretoko.webp",
+  "ansFigBy": "写真: 663highland（CC BY-SA 4.0）"
  },
  {
   "id": "seed_ws15_31",
@@ -3095,7 +3129,9 @@
   "source": "道の花 ハマナス 「力強い」「色あざやか」などの特徴が北海道にふさわしいとされているんだ！",
   "explain": "道の花 ハマナス 「力強い」「色あざやか」などの特徴が北海道にふさわしいとされているんだ！",
   "juken": "",
-  "basis": "text"
+  "basis": "text",
+  "ansFig": "w_hamanasu.webp",
+  "ansFigBy": "写真: Yannick Lamontagne（CC BY）"
  },
  {
   "id": "seed_ws15_33",
@@ -3573,7 +3609,9 @@
   "explain": "超電導リニアは、車体の磁石と壁の磁石の力の作用で浮き上がります。",
   "juken": "",
   "basis": "text",
-  "yomi": "ちょうでんどうりにあ"
+  "yomi": "ちょうでんどうりにあ",
+  "ansFig": "w_linear.webp",
+  "ansFigBy": "写真: Hisagi（CC BY-SA 4.0）"
  },
  {
   "id": "seed_wr11_20",
@@ -3619,7 +3657,9 @@
   "source": "季節の移り変わり㉑ 冬の植物① サザンカ・ヤツデ（冬に咲く花）",
   "explain": "季節の移り変わり㉑ 冬の植物① サザンカ・ヤツデ（冬に咲く花）",
   "juken": "",
-  "basis": "text"
+  "basis": "text",
+  "ansFig": "w_sazanka.webp",
+  "ansFigBy": "写真: Kim, Hyun-tae（CC BY）"
  },
  {
   "id": "seed_wr11_23",
@@ -3634,7 +3674,9 @@
   "source": "季節の移り変わり㉑ 冬の植物① サザンカ・ヤツデ（冬に咲く花）",
   "explain": "季節の移り変わり㉑ 冬の植物① サザンカ・ヤツデ（冬に咲く花）",
   "juken": "",
-  "basis": "text"
+  "basis": "text",
+  "ansFig": "w_yatsude.webp",
+  "ansFigBy": "写真: WATANABE Hitoshi 渡辺仁（CC BY）"
  },
  {
   "id": "seed_wr12_01",
@@ -4460,7 +4502,9 @@
   "explain": "季節の移り変わり㉓ 動物の冬ごし カエル・カタツムリ・ヤマネ・シマリス（冬眠をする動物）",
   "juken": "",
   "basis": "text",
-  "yomi": "とうみん"
+  "yomi": "とうみん",
+  "ansFig": "w_yamane.webp",
+  "ansFigBy": "写真: Yamaneseisokubunpuiki（Wikimedia Commons）（CC BY-SA 3.0）"
  },
  {
   "id": "seed_wr13_31",
@@ -4476,7 +4520,9 @@
   "explain": "季節の移り変わり㉓ 動物の冬ごし ユキウサギ・ニホンザル（冬眠をしない動物）",
   "juken": "",
   "basis": "text",
-  "yomi": "とうみん"
+  "yomi": "とうみん",
+  "ansFig": "w_yukiusagi.webp",
+  "ansFigBy": "写真: Nigel Voaden（CC BY）"
  },
  {
   "id": "seed_wr14_01",
@@ -5021,7 +5067,9 @@
   "source": "黒点 温度がおよそ4000度とまわりよりも低く、暗く見える部分です。強い磁場により、光や熱がさまたげられていると考えられます。",
   "explain": "黒点 温度がおよそ4000度とまわりよりも低く、暗く見える部分です。",
   "juken": "",
-  "basis": "text"
+  "basis": "text",
+  "ansFig": "w_kokuten.webp",
+  "ansFigBy": "写真: NASA Goddard Photo and Video（CC BY 2.0）"
  },
  {
   "id": "seed_wr15_06",
@@ -5070,7 +5118,9 @@
   "source": "日食とは、太陽が月によってかくされる現象のことです。このとき、ふだんは見ることができない太陽の様子を観測することができます。（写真：ダイヤモンドリング／彩層／コロナ）",
   "explain": "ダイヤモンドリング・彩層・コロナです。",
   "juken": "",
-  "basis": "text"
+  "basis": "text",
+  "ansFig": "w_corona.webp",
+  "ansFigBy": "写真: NASA Goddard Photo and Video（CC BY 2.0）"
  },
  {
   "id": "seed_wr15_09",
@@ -5193,7 +5243,9 @@
   "source": "土星 木星と同じように主に気体でできた、2番目に大きな惑星です。氷や岩石でできたリングを持ちます。",
   "explain": "土星 木星と同じように主に気体でできた、2番目に大きな惑星です。",
   "juken": "",
-  "basis": "text"
+  "basis": "text",
+  "ansFig": "w_dosei.webp",
+  "ansFigBy": "写真: Lights In The Dark（CC BY-SA 2.0）"
  },
  {
   "id": "seed_wr15_17",
@@ -5208,7 +5260,9 @@
   "source": "天王星 主に氷と岩石でできた、3番目に大きな惑星です。",
   "explain": "天王星 主に氷と岩石でできた、3番目に大きな惑星です。",
   "juken": "",
-  "basis": "text"
+  "basis": "text",
+  "ansFig": "w_tennousei.webp",
+  "ansFigBy": "写真: NASA Goddard Photo and Video（CC BY 2.0）"
  },
  {
   "id": "seed_wr15_18",
@@ -5300,7 +5354,9 @@
   "explain": "季節の移り変わり㉕ 冬の植物② ツバキ・ヒイラギ（常緑樹）",
   "juken": "",
   "basis": "text",
-  "yomi": "じょうりょくじゅ"
+  "yomi": "じょうりょくじゅ",
+  "ansFig": "w_tsubaki.webp",
+  "ansFigBy": "写真: Marco Mussita（CC BY）"
  },
  {
   "id": "seed_wr11_24",
@@ -6227,5 +6283,140 @@
   "basis": "text",
   "fig": "summer3.svg",
   "figAfter": "summer3_ans.svg"
+ },
+ {
+  "id": "seed_wr11_30",
+  "type": "figure",
+  "subj": "rika",
+  "round": 11,
+  "q": "写真の植物の名前は何ですか。〔冬に咲く花・赤い花びら〕",
+  "a": "サザンカ",
+  "accept": [
+   "さざんか"
+  ],
+  "source": "季節の移り変わり㉑ 冬の植物① サザンカ・ヤツデ（冬に咲く花）",
+  "explain": "冬に咲く花です。",
+  "juken": "",
+  "basis": "text",
+  "fig": "ans/w_sazanka.webp",
+  "figBy": "写真: Kim, Hyun-tae（CC BY）"
+ },
+ {
+  "id": "seed_wr11_31",
+  "type": "figure",
+  "subj": "rika",
+  "round": 11,
+  "q": "写真の植物の名前は何ですか。〔冬に咲く花・白い小さな花が丸く集まる〕",
+  "a": "ヤツデ",
+  "accept": [
+   "やつで"
+  ],
+  "source": "季節の移り変わり㉑ 冬の植物① サザンカ・ヤツデ（冬に咲く花）",
+  "explain": "冬に咲く花です。葉が大きく、手のひらのように分かれています。",
+  "juken": "",
+  "basis": "text",
+  "fig": "ans/w_yatsude.webp",
+  "figBy": "写真: WATANABE Hitoshi 渡辺仁（CC BY）"
+ },
+ {
+  "id": "seed_wr15_32",
+  "type": "figure",
+  "subj": "rika",
+  "round": 15,
+  "q": "写真の植物の名前は何ですか。〔常緑樹・赤い花〕",
+  "a": "ツバキ",
+  "accept": [
+   "つばき"
+  ],
+  "source": "ツバキやヒイラギ（常緑樹）",
+  "explain": "冬も葉を落とさない常緑樹です。",
+  "juken": "",
+  "basis": "text",
+  "fig": "ans/w_tsubaki.webp",
+  "figBy": "写真: Marco Mussita（CC BY）"
+ },
+ {
+  "id": "seed_wr15_33",
+  "type": "figure",
+  "subj": "rika",
+  "round": 15,
+  "q": "写真の植物の名前は何ですか。〔常緑樹・とげのある葉〕",
+  "a": "ヒイラギ",
+  "accept": [
+   "ひいらぎ"
+  ],
+  "source": "ツバキやヒイラギ（常緑樹）",
+  "explain": "冬も葉を落とさない常緑樹です。",
+  "juken": "",
+  "basis": "text",
+  "fig": "ans/w_hiiragi.webp",
+  "figBy": "写真: Alex Zorach（CC BY）"
+ },
+ {
+  "id": "seed_wr13_54",
+  "type": "figure",
+  "subj": "rika",
+  "round": 13,
+  "q": "写真の動物の名前は何ですか。〔冬眠をする・小さなけもの〕",
+  "a": "ヤマネ",
+  "accept": [
+   "やまね"
+  ],
+  "source": "季節の移り変わり㉓ 動物の冬ごし カエル・カタツムリ・ヤマネ・シマリス（冬眠をする動物）",
+  "explain": "冬眠をする動物です。",
+  "juken": "",
+  "basis": "text",
+  "fig": "ans/w_yamane.webp",
+  "figBy": "写真: Yamaneseisokubunpuiki（Wikimedia Commons）（CC BY-SA 3.0）"
+ },
+ {
+  "id": "seed_wr13_55",
+  "type": "figure",
+  "subj": "rika",
+  "round": 13,
+  "q": "写真の動物の名前は何ですか。〔冬眠をする・背中にしま〕",
+  "a": "シマリス",
+  "accept": [
+   "しまりす"
+  ],
+  "source": "季節の移り変わり㉓ 動物の冬ごし カエル・カタツムリ・ヤマネ・シマリス（冬眠をする動物）",
+  "explain": "冬眠をする動物です。",
+  "juken": "",
+  "basis": "text",
+  "fig": "ans/w_shimarisu.webp",
+  "figBy": "写真: harum.koh（CC BY-SA）"
+ },
+ {
+  "id": "seed_wr13_56",
+  "type": "figure",
+  "subj": "rika",
+  "round": 13,
+  "q": "写真の動物の名前は何ですか。〔冬眠をしない・冬は白い毛〕",
+  "a": "ユキウサギ",
+  "accept": [
+   "ゆきうさぎ"
+  ],
+  "source": "季節の移り変わり㉓ 動物の冬ごし ユキウサギ・ニホンザル（冬眠をしない動物）",
+  "explain": "冬眠をしない動物です。",
+  "juken": "",
+  "basis": "text",
+  "fig": "ans/w_yukiusagi.webp",
+  "figBy": "写真: Nigel Voaden（CC BY）"
+ },
+ {
+  "id": "seed_wr13_57",
+  "type": "figure",
+  "subj": "rika",
+  "round": 13,
+  "q": "写真の動物の名前は何ですか。〔冬眠をしない・雪の中〕",
+  "a": "ニホンザル",
+  "accept": [
+   "にほんざる"
+  ],
+  "source": "季節の移り変わり㉓ 動物の冬ごし ユキウサギ・ニホンザル（冬眠をしない動物）",
+  "explain": "冬眠をしない動物です。",
+  "juken": "",
+  "basis": "text",
+  "fig": "ans/w_nihonzaru.webp"
  }
 ]

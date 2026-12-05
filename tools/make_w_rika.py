@@ -251,8 +251,39 @@ F(13, "図の夏の大三角の、①の星の名前は何ですか。〔こと�
 F(13, "図の夏の大三角の、②の星の名前は何ですか。〔はくちょう座〕", "デネブ", ["でねぶ"], "summer3.svg", "summer3_ans.svg", S3, "はくちょう座の1等星です。")
 F(13, "図の夏の大三角の、③の星の名前は何ですか。〔わし座〕", "アルタイル", ["あるたいる"], "summer3.svg", "summer3_ans.svg", S3, "わし座の1等星です。七夕伝説の彦星です。")
 
+# ===================== 写真の見分け問題（理科は 写真→名前 のままでよい） =====================
+PH = json.load(io.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'w_photos.json'), encoding='utf-8'))
+def P(r, memo, kind, a, acc, key, src, exp):
+    F(r, "写真の%sの名前は何ですか。〔%s〕" % (kind, memo), a, acc, "ans/" + PH[key]["ansFig"], "", src, exp)
+    if PH[key]["ansFigBy"]: Q[-1]["figBy"] = PH[key]["ansFigBy"]
+P(11, "冬に咲く花・赤い花びら", "植物", "サザンカ", ["さざんか"], "sazanka", "季節の移り変わり㉑ 冬の植物① サザンカ・ヤツデ（冬に咲く花）", "冬に咲く花です。")
+P(11, "冬に咲く花・白い小さな花が丸く集まる", "植物", "ヤツデ", ["やつで"], "yatsude", "季節の移り変わり㉑ 冬の植物① サザンカ・ヤツデ（冬に咲く花）", "冬に咲く花です。葉が大きく、手のひらのように分かれています。")
+P(15, "常緑樹・赤い花", "植物", "ツバキ", ["つばき"], "tsubaki", "ツバキやヒイラギ（常緑樹）", "冬も葉を落とさない常緑樹です。")
+P(15, "常緑樹・とげのある葉", "植物", "ヒイラギ", ["ひいらぎ"], "hiiragi", "ツバキやヒイラギ（常緑樹）", "冬も葉を落とさない常緑樹です。")
+P(13, "冬眠をする・小さなけもの", "動物", "ヤマネ", ["やまね"], "yamane", "季節の移り変わり㉓ 動物の冬ごし カエル・カタツムリ・ヤマネ・シマリス（冬眠をする動物）", "冬眠をする動物です。")
+P(13, "冬眠をする・背中にしま", "動物", "シマリス", ["しまりす"], "shimarisu", "季節の移り変わり㉓ 動物の冬ごし カエル・カタツムリ・ヤマネ・シマリス（冬眠をする動物）", "冬眠をする動物です。")
+P(13, "冬眠をしない・冬は白い毛", "動物", "ユキウサギ", ["ゆきうさぎ"], "yukiusagi", "季節の移り変わり㉓ 動物の冬ごし ユキウサギ・ニホンザル（冬眠をしない動物）", "冬眠をしない動物です。")
+P(13, "冬眠をしない・雪の中", "動物", "ニホンザル", ["にほんざる"], "nihonzaru", "季節の移り変わり㉓ 動物の冬ごし ユキウサギ・ニホンザル（冬眠をしない動物）", "冬眠をしない動物です。")
+
 old = json.load(io.open(OUT, encoding='utf-8')) if os.path.exists(OUT) else []
 old = [q for q in old if q.get('subj') != 'rika']
-io.open(OUT, 'w', encoding='utf-8').write(json.dumps(old + Q, ensure_ascii=False, indent=1) + '\n')
+
+# ===================== 答えの写真（ansFig）。社会の問題にも付ける（このスクリプトがあとに走るので） =====================
+ANSPH = {"seed_wr15_08":"corona","seed_wr15_05":"kokuten","seed_wr15_16":"dosei","seed_wr15_17":"tennousei","seed_wr11_19":"linear",
+         "seed_wr11_22":"sazanka","seed_wr11_23":"yatsude","seed_wr15_23":"tsubaki","seed_wr13_30":"yamane","seed_wr13_31":"yukiusagi",
+         "seed_ws11_09":"toki","seed_ws15_12":"tancho","seed_ws14_40":"kumagera","seed_ws12_10":"benibana","seed_ws15_32":"hamanasu",
+         "seed_ws12_26":"akabeko","seed_ws12_32":"tsurugajo","seed_ws14_02":"kanto","seed_ws14_09":"namahage","seed_ws14_11":"kiritanpo",
+         "seed_ws14_07":"tazawa","seed_ws14_04":"akitainu","seed_ws15_02":"tokeidai","seed_ws15_04":"goryokaku","seed_ws15_07":"ryuhyo",
+         "seed_ws15_11":"kushiro","seed_ws15_30":"shiretoko","seed_ws15_14":"furano","seed_ws13_02":"date"}
+ALL = old + Q
+ids = {q["id"] for q in ALL}
+for i in ANSPH:
+    assert i in ids, i
+for q in ALL:
+    k = ANSPH.get(q["id"])
+    if not k: continue
+    q["ansFig"] = PH[k]["ansFig"]
+    if PH[k]["ansFigBy"]: q["ansFigBy"] = PH[k]["ansFigBy"]
+io.open(OUT, 'w', encoding='utf-8').write(json.dumps(ALL, ensure_ascii=False, indent=1) + '\n')
 import collections
 print(len(Q), collections.Counter(q['round'] for q in Q), 'total', len(old) + len(Q))

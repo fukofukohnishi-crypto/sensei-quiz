@@ -310,3 +310,35 @@ python3 tools/photo2ans.py <絵> <名前> --nobg
 | `katabami.webp` | カタバミ | iNaturalist<br>https://www.inaturalist.org/photos/289239525 | **CC BY-SA**<br>→ **画面に表示ずみ** | Douglas Goldman |
 | `chimpanzee.webp` | チンパンジー | iNaturalist<br>https://www.inaturalist.org/photos/217300479 | **CC BY**<br>→ **画面に表示ずみ** | Wairambar Rainforest |
 | `daria.webp` | ダリア | iNaturalist<br>https://www.inaturalist.org/photos/457531953 | **CC BY**<br>→ **画面に表示ずみ** | biogeek |
+| `w_corona.webp` | コロナ | Flickr<br>https://www.flickr.com/photos/24662369@N07/8187621177 | **CC BY 2.0**<br>→ **画面に表示ずみ** | NASA Goddard Photo and Video |
+| `w_kokuten.webp` | 黒点 | Flickr<br>https://www.flickr.com/photos/24662369@N07/15430820129 | **CC BY 2.0**<br>→ **画面に表示ずみ** | NASA Goddard Photo and Video |
+| `w_dosei.webp` | 土星 | Flickr<br>https://www.flickr.com/photos/51027818@N05/37163572171 | **CC BY-SA 2.0**<br>→ **画面に表示ずみ** | Lights In The Dark |
+| `w_tennousei.webp` | 天王星 | Flickr<br>https://www.flickr.com/photos/24662369@N07/33570800220 | **CC BY 2.0**<br>→ **画面に表示ずみ** | NASA Goddard Photo and Video |
+| `w_linear.webp` | 超電導リニア | Wikimedia Commons<br>https://commons.wikimedia.org/w/index.php?curid=34633871 | **CC BY-SA 4.0**<br>→ **画面に表示ずみ** | Hisagi |
+| `w_sazanka.webp` | サザンカ | iNaturalist<br>https://www.inaturalist.org/photos/2544872 | **CC BY**<br>→ **画面に表示ずみ** | Kim, Hyun-tae |
+| `w_yatsude.webp` | ヤツデ | iNaturalist<br>https://www.inaturalist.org/photos/459236593 | **CC BY**<br>→ **画面に表示ずみ** | WATANABE Hitoshi 渡辺仁 |
+| `w_tsubaki.webp` | ツバキ | iNaturalist<br>https://www.inaturalist.org/photos/14670859 | **CC BY**<br>→ **画面に表示ずみ** | Marco Mussita |
+| `w_hiiragi.webp` | ヒイラギ | iNaturalist<br>https://www.inaturalist.org/photos/186077570 | **CC BY**<br>→ **画面に表示ずみ** | Alex Zorach |
+| `w_yamane.webp` | ヤマネ | Wikimedia Commons<br>https://commons.wikimedia.org/wiki/File:%E3%83%A4%E3%83%9E%E3%83%8D%E3%81%AE%E3%82%A2%E3%83%83%E3%83%97.JPG | **CC BY-SA 3.0**<br>→ **画面に表示ずみ** | Yamaneseisokubunpuiki（Wikimedia Commons） |
+| `w_shimarisu.webp` | シマリス | iNaturalist<br>https://www.inaturalist.org/photos/1294419 | **CC BY-SA**<br>→ **画面に表示ずみ** | harum.koh |
+| `w_yukiusagi.webp` | ユキウサギ | iNaturalist<br>https://www.inaturalist.org/photos/2887757 | **CC BY**<br>→ **画面に表示ずみ** | Nigel Voaden |
+| `w_nihonzaru.webp` | ニホンザル | iNaturalist<br>https://www.inaturalist.org/photos/474238594 | **CC0**<br>→ 表示不要 | — |
+| `w_toki.webp` | トキ | iNaturalist<br>https://www.inaturalist.org/photos/76835106 | **CC BY**<br>→ **画面に表示ずみ** | Marco Mussita |
+| `w_tancho.webp` | タンチョウ | iNaturalist<br>https://www.inaturalist.org/photos/106272207 | **CC BY**<br>→ **画面に表示ずみ** | desertnaturalist |
+| `w_kumagera.webp` | クマゲラ | iNaturalist<br>https://www.inaturalist.org/photos/450129970 | **CC BY**<br>→ **画面に表示ずみ** | Ксения Волянская |
+| `w_benibana.webp` | 紅花 | iNaturalist<br>https://www.inaturalist.org/photos/141487543 | **CC0**<br>→ 表示不要 | — |
+| `w_hamanasu.webp` | ハマナス | iNaturalist<br>https://www.inaturalist.org/photos/79410526 | **CC BY**<br>→ **画面に表示ずみ** | Yannick Lamontagne |
+| `w_akabeko.webp` | 赤べこ | Wikimedia Commons<br>https://commons.wikimedia.org/w/index.php?curid=42957664 | **CC BY 2.5**<br>→ **画面に表示ずみ** | Flickr user 41652235@N00 |
+| `w_tsurugajo.webp` | 鶴ヶ城 | Flickr<br>https://www.flickr.com/photos/14868775@N07/10138102004 | **CC BY-SA 2.0**<br>→ **画面に表示ずみ** | MrHicks46 |
+| `w_kanto.webp` | 秋田竿燈まつり | Wikimedia Commons<br>https://commons.wikimedia.org/w/index.php?curid=173288316 | **CC BY-SA 4.0**<br>→ **画面に表示ずみ** | 掬茶 |
+| `w_namahage.webp` | なまはげ | Flickr<br>https://www.flickr.com/photos/79721788@N00/54219531619 | **CC BY 2.0**<br>→ **画面に表示ずみ** | D-Stanley |
+| `w_kiritanpo.webp` | きりたんぽ | Flickr<br>https://www.flickr.com/photos/85936780@N00/7006567432 | **CC BY-SA 2.0**<br>→ **画面に表示ずみ** | pelican |
+| `w_tazawa.webp` | 田沢湖 | Wikimedia Commons<br>https://commons.wikimedia.org/w/index.php?curid=99844152 | **CC BY-SA 4.0**<br>→ **画面に表示ずみ** | 掬茶 |
+| `w_akitainu.webp` | 秋田犬 | Flickr<br>https://www.flickr.com/photos/26344495@N05/50471618571 | **CC BY 2.0**<br>→ **画面に表示ずみ** | Ivan Radic |
+| `w_tokeidai.webp` | 札幌時計台 | Flickr<br>https://www.flickr.com/photos/7940758@N07/2501802706 | **CC BY 2.0**<br>→ **画面に表示ずみ** | MIKI Yoshihito. (#mikiyoshihito) |
+| `w_goryokaku.webp` | 五稜郭 | Flickr<br>https://www.flickr.com/photos/91049143@N00/16534740310 | **CC BY-SA 2.0**<br>→ **画面に表示ずみ** | bryan... |
+| `w_ryuhyo.webp` | 流氷 | Flickr<br>https://www.flickr.com/photos/184833224@N08/49029532923 | **CC BY-SA 2.0**<br>→ **画面に表示ずみ** | pyjeo |
+| `w_kushiro.webp` | 釧路湿原 | Flickr<br>https://www.flickr.com/photos/92203585@N00/1228487529 | **CC BY 2.0**<br>→ **画面に表示ずみ** | jetalone |
+| `w_shiretoko.webp` | 知床半島 | Wikimedia Commons<br>https://commons.wikimedia.org/w/index.php?curid=117262118 | **CC BY-SA 4.0**<br>→ **画面に表示ずみ** | 663highland |
+| `w_furano.webp` | 富良野市（ラベンダー） | Flickr<br>https://www.flickr.com/photos/82058184@N00/6481019085 | **CC BY-SA 2.0**<br>→ **画面に表示ずみ** | patrick colgan |
+| `w_date.webp` | 伊達政宗 | Wikimedia Commons<br>https://commons.wikimedia.org/wiki/File:Portrait_of_DATE_Masamune.jpg | **Public domain**<br>→ 表示不要 | Kanō Yasunobu |
