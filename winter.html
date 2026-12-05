@@ -394,10 +394,6 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
         <span class="ic">🎴</span>
         <span class="tx"><b>カード</b><small id="nav-cards">よみこみ中…</small></span>
       </button>
-      <button class="nav" onclick="go('s-stories')">
-        <span class="ic">📖</span>
-        <span class="tx"><b>学園 夜話</b><small id="nav-stories">よみこみ中…</small></span>
-      </button>
       <button class="nav" onclick="go('s-admin')">
         <span class="ic">🛠️</span>
         <span class="tx"><b>問題をつくる</b><small>教材の写真から</small></span>
@@ -1172,10 +1168,43 @@ function pickFresh(pool,n){
   return pick;
 }
 
+/* 社会のれんしゅうの前に読む話。えらんだ回の、まだ読んでいない県の話を1つ。
+   「ぜんぶ」のときは、習った回のうち いちばん新しい回の話から。読んだ話の id は win_stories_v1 に入る */
+function introStory(subj,r){
+  if(subj!=='shakai')return null;
+  const c=STORIES.filter(s=>s.subj==='shakai'&&storyOpen(s)&&unlocked.indexOf(s.id)<0&&(!r||s.round===r));
+  c.sort((a,b)=>r?a.no-b.no:(b.round-a.round)||(a.no-b.no));
+  return c[0]||null;
+}
+function introShowAns(b){ b.style.display='none'; b.nextElementSibling.style.display=''; }
+function showIntroStory(s,then){
+  const ov=document.createElement('div');
+  ov.className='ov';
+  ov.style.alignItems='flex-start'; ov.style.overflowY='auto';
+  ov.innerHTML='<div class="getbox" style="max-width:760px;width:100%;text-align:left;margin:24px auto">'
+    +'<div style="color:var(--gold);font-weight:900;font-size:.8rem;letter-spacing:.12em">📖 先に読もう　'+esc(s.pref||'')+'</div>'
+    +'<h2 style="margin:6px 0 14px">'+esc(s.title)+'</h2>'
+    +s.body.map(p=>'<p style="line-height:2.05;margin:0 0 10px;font-size:1.05rem">'+esc(p)+'</p>').join('')
+    +((s.quiz&&s.quiz.length)?'<div class="squiz"><div class="h">よんだら こたえよう</div>'
+      +s.quiz.map((z,i)=>'<div class="sq"><div class="qq">Q'+(i+1)+'　'+esc(z.q)+'</div>'
+        +'<button class="btn ghost" onclick="introShowAns(this)">答えを見る</button>'
+        +'<div class="aa" style="display:none"><b>'+esc(z.a)+'</b>'+(z.explain?'<span>'+esc(z.explain)+'</span>':'')+'</div></div>').join('')
+      +'</div>':'')
+    +'<button class="btn gold" style="width:100%;margin-top:14px">問題をはじめる</button></div>';
+  document.body.appendChild(ov);
+  ov.querySelector('.btn.gold').onclick=()=>{ ov.remove(); unlocked.push(s.id); saveUnlocked(); then(); };
+}
 function startFlash(subj){
   const r=roundOf(subj);
   const pool=poolOf(subj,r);
   if(pool.length<1){toast('まだ問題がないよ。「問題をつくる」から入れてね','var(--warn)');return;}
+  const st=introStory(subj,r);
+  if(st){ showIntroStory(st,()=>startFlashNow(subj)); return; }
+  startFlashNow(subj);
+}
+function startFlashNow(subj){
+  const r=roundOf(subj);
+  const pool=poolOf(subj,r);
   qList=pickFresh(pool,20);
   beginQuiz(subj,'free',SUBJ[subj].n+' れんしゅう'+(r?'　第'+r+'回':''));
 }
@@ -1655,7 +1684,7 @@ function score(ok){
      STORY_EVERY 問こたえるごとに1話（れんしゅう1回＝1話） */
   if(mode!=='challenge'){
     practiceCount++; savePractice();
-    if(practiceCount%STORY_EVERY===0){
+    if(false){   /* 冬の版は20問ごとの解放をしない（社会の話は、れんしゅうの前に読む） */
       const story=unlockNext();
       if(story)setTimeout(()=>toast('📖 新しい話「'+story.title+'」がひらいた','var(--gold)'),900);
     }
@@ -1804,7 +1833,7 @@ function renderHome(){
   }).join('');
   const owned=Object.keys(collection).length;
   document.getElementById('nav-cards').textContent=owned+' 枚あつめた';
-  document.getElementById('nav-stories').textContent=unlocked.length+' ／ '+STORIES.length+' 話';
+  if(document.getElementById('nav-stories'))document.getElementById('nav-stories').textContent=unlocked.length+' ／ '+STORIES.length+' 話';
 }
 
 function renderCards(){

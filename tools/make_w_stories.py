@@ -221,5 +221,7 @@ S(14, "校長室の黒い点", "rika", 15, "", ["zenon", "hiyakozo"], [
   ("温度がまわりよりも低く、暗く見える太陽の表面の部分を何といいますか。", "黒点", "太陽の活動がさかんなほど増えます。"),
   ("太陽系で最も小さい惑星は何ですか。", "水星", "表面には月のように多くのクレーターがあります。")])
 
+# 冬の版で使うのは社会の話だけ（れんしゅうの前に読む）。理科の話は書いたが入れない
+D = [d for d in D if d['subj'] == 'shakai']
 io.open(os.path.join(ROOT, 'stories-w.json'), 'w', encoding='utf-8').write(json.dumps(D, ensure_ascii=False, indent=1) + '\n')
 print(len(D), [len(''.join(d['body'])) for d in D])

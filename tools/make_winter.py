@@ -166,6 +166,60 @@ rep("テストまで あと", "組分けテストまで あと", 2)
 rep("きょうはテスト本番！", "きょうは組分けテスト！", s.count("きょうはテスト本番！"))
 rep("テストおつかれさま！", "組分けテストおつかれさま！", s.count("テストおつかれさま！"))
 
+# ---- 読み物：社会の都道府県の話だけを、その回のれんしゅうの前に1回読ませる ----
+# 11月版では、20問ごとに開くごほうびの読み物はほとんど読まれなかった（親の話）。
+# 冬の版は、ホームの「学園 夜話」のボタンと20問ごとの解放をやめ、
+# 社会のれんしゅうを始めるときに、その回の県の話（まだ読んでいないもの）を先に出す
+rep("""      <button class="nav" onclick="go('s-stories')">
+        <span class="ic">📖</span>
+        <span class="tx"><b>学園 夜話</b><small id="nav-stories">よみこみ中…</small></span>
+      </button>
+""", "")
+rep("  document.getElementById('nav-stories').textContent=", "  if(document.getElementById('nav-stories'))document.getElementById('nav-stories').textContent=")
+rep("""    if(practiceCount%STORY_EVERY===0){
+      const story=unlockNext();""", """    if(false){   /* 冬の版は20問ごとの解放をしない（社会の話は、れんしゅうの前に読む） */
+      const story=unlockNext();""")
+rep("""function startFlash(subj){
+  const r=roundOf(subj);
+  const pool=poolOf(subj,r);
+  if(pool.length<1){toast('まだ問題がないよ。「問題をつくる」から入れてね','var(--warn)');return;}""", """/* 社会のれんしゅうの前に読む話。えらんだ回の、まだ読んでいない県の話を1つ。
+   「ぜんぶ」のときは、習った回のうち いちばん新しい回の話から。読んだ話の id は win_stories_v1 に入る */
+function introStory(subj,r){
+  if(subj!=='shakai')return null;
+  const c=STORIES.filter(s=>s.subj==='shakai'&&storyOpen(s)&&unlocked.indexOf(s.id)<0&&(!r||s.round===r));
+  c.sort((a,b)=>r?a.no-b.no:(b.round-a.round)||(a.no-b.no));
+  return c[0]||null;
+}
+function introShowAns(b){ b.style.display='none'; b.nextElementSibling.style.display=''; }
+function showIntroStory(s,then){
+  const ov=document.createElement('div');
+  ov.className='ov';
+  ov.style.alignItems='flex-start'; ov.style.overflowY='auto';
+  ov.innerHTML='<div class="getbox" style="max-width:760px;width:100%;text-align:left;margin:24px auto">'
+    +'<div style="color:var(--gold);font-weight:900;font-size:.8rem;letter-spacing:.12em">📖 先に読もう　'+esc(s.pref||'')+'</div>'
+    +'<h2 style="margin:6px 0 14px">'+esc(s.title)+'</h2>'
+    +s.body.map(p=>'<p style="line-height:2.05;margin:0 0 10px;font-size:1.05rem">'+esc(p)+'</p>').join('')
+    +((s.quiz&&s.quiz.length)?'<div class="squiz"><div class="h">よんだら こたえよう</div>'
+      +s.quiz.map((z,i)=>'<div class="sq"><div class="qq">Q'+(i+1)+'　'+esc(z.q)+'</div>'
+        +'<button class="btn ghost" onclick="introShowAns(this)">答えを見る</button>'
+        +'<div class="aa" style="display:none"><b>'+esc(z.a)+'</b>'+(z.explain?'<span>'+esc(z.explain)+'</span>':'')+'</div></div>').join('')
+      +'</div>':'')
+    +'<button class="btn gold" style="width:100%;margin-top:14px">問題をはじめる</button></div>';
+  document.body.appendChild(ov);
+  ov.querySelector('.btn.gold').onclick=()=>{ ov.remove(); unlocked.push(s.id); saveUnlocked(); then(); };
+}
+function startFlash(subj){
+  const r=roundOf(subj);
+  const pool=poolOf(subj,r);
+  if(pool.length<1){toast('まだ問題がないよ。「問題をつくる」から入れてね','var(--warn)');return;}
+  const st=introStory(subj,r);
+  if(st){ showIntroStory(st,()=>startFlashNow(subj)); return; }
+  startFlashNow(subj);
+}
+function startFlashNow(subj){
+  const r=roundOf(subj);
+  const pool=poolOf(subj,r);""")
+
 out = os.path.join(ROOT, 'winter.html')
 io.open(out, 'w', encoding='utf-8').write(s)
 print('wrote', out, len(s))
