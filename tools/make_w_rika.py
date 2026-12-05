@@ -14,8 +14,21 @@ cnt = {}
 def hira(s):
     return bool(s) and all(('ぁ' <= c <= 'ゖ') or c in 'ー・' for c in s)
 
+
+import re as _re
+def _explain(src, a, acc):
+    """解説が空のとき、教材の引用から答えをふくむ文を1つ取って解説にする（教材の外のことを書かない）"""
+    s=_re.sub(r'（中略）|（練成問題集）|（問題集）','',src)
+    sents=[x.strip() for x in _re.split(r'(?<=[。！？])|／', s) if x.strip()]
+    keys=[a]+[x for x in acc if len(x)>1]
+    for k in keys:
+        for t in sents:
+            if k in t: return t[:90]
+    return sents[0][:90] if sents else ''
+
 def A(r, q, a, acc, src, exp, juken='', basis='text'):
     cnt[r] = cnt.get(r, 0) + 1
+    if not exp: exp = _explain(src, a, acc)
     d = {"id": "seed_wr%d_%02d" % (r, cnt[r]), "type": "text", "subj": "rika", "round": r,
          "q": q, "a": a, "accept": acc, "source": src, "explain": exp, "juken": juken, "basis": basis}
     if hard(a):
