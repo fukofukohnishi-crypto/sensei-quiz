@@ -342,3 +342,6 @@ python3 tools/photo2ans.py <絵> <名前> --nobg
 | `w_shiretoko.webp` | 知床半島 | Wikimedia Commons<br>https://commons.wikimedia.org/w/index.php?curid=117262118 | **CC BY-SA 4.0**<br>→ **画面に表示ずみ** | 663highland |
 | `w_furano.webp` | 富良野市（ラベンダー） | Flickr<br>https://www.flickr.com/photos/82058184@N00/6481019085 | **CC BY-SA 2.0**<br>→ **画面に表示ずみ** | patrick colgan |
 | `w_date.webp` | 伊達政宗 | Wikimedia Commons<br>https://commons.wikimedia.org/wiki/File:Portrait_of_DATE_Masamune.jpg | **Public domain**<br>→ 表示不要 | Kanō Yasunobu |
+| `w_suisei.webp` | 水星 | Flickr<br>https://www.flickr.com/photos/24662369@N07/8229648347 | **CC BY 2.0**<br>→ **画面に表示ずみ** | NASA Goddard Photo and Video |
+| `w_kurobe.webp` | 黒部ダム | Flickr<br>https://www.flickr.com/photos/59407191@N04/9441696403 | **CC BY 2.0**<br>→ **画面に表示ずみ** | elminium |
+| `w_mogami.webp` | 最上川 | Wikimedia Commons<br>https://commons.wikimedia.org/w/index.php?curid=28214703 | **CC BY-SA 2.0**<br>→ **画面に表示ずみ** | contri（Wikimedia Commons） |

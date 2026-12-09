@@ -126,5 +126,17 @@
  "date": {
   "ansFig": "w_date.webp",
   "ansFigBy": ""
+ },
+ "suisei": {
+  "ansFig": "w_suisei.webp",
+  "ansFigBy": "写真: NASA Goddard Photo and Video（CC BY 2.0）"
+ },
+ "kurobe": {
+  "ansFig": "w_kurobe.webp",
+  "ansFigBy": "写真: elminium（CC BY 2.0）"
+ },
+ "mogami": {
+  "ansFig": "w_mogami.webp",
+  "ansFigBy": "写真: contri（Wikimedia Commons）（CC BY-SA 2.0）"
  }
 }

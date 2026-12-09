@@ -274,7 +274,8 @@ ANSPH = {"seed_wr15_08":"corona","seed_wr15_05":"kokuten","seed_wr15_16":"dosei"
          "seed_ws11_09":"toki","seed_ws15_12":"tancho","seed_ws14_40":"kumagera","seed_ws12_10":"benibana","seed_ws15_32":"hamanasu",
          "seed_ws12_26":"akabeko","seed_ws12_32":"tsurugajo","seed_ws14_02":"kanto","seed_ws14_09":"namahage","seed_ws14_11":"kiritanpo",
          "seed_ws14_07":"tazawa","seed_ws14_04":"akitainu","seed_ws15_02":"tokeidai","seed_ws15_04":"goryokaku","seed_ws15_07":"ryuhyo",
-         "seed_ws15_11":"kushiro","seed_ws15_30":"shiretoko","seed_ws15_14":"furano","seed_ws13_02":"date"}
+         "seed_ws15_11":"kushiro","seed_ws15_30":"shiretoko","seed_ws15_14":"furano","seed_ws13_02":"date",
+         "seed_wr15_12":"suisei","seed_ws11_32":"kurobe","seed_ws12_04":"mogami"}
 ALL = old + Q
 ids = {q["id"] for q in ALL}
 for i in ANSPH:
