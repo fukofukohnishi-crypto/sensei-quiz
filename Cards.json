@@ -1161,6 +1161,78 @@
     "imgUrl": "/card-images/ssr42_kagimori.webp"
   },
   {
+    "id": "n045",
+    "char": "wasuredamononai",
+    "rarity": 1,
+    "series": "gakuen",
+    "name": "忘田 物無",
+    "power": "忘れ物大召喚（ロスト＆ファインド）：学園一の“忘れ物の天才”。毎日のように教科書・筆箱・上履き・お弁当まで忘れるが、なぜか忘れた物を引き寄せる不思議な力を持つ。うっかり忘れたありとあらゆる物を、異次元から一気に呼び出す！",
+    "imgUrl": "/card-images/n45_wasuredamononai.webp"
+  },
+  {
+    "id": "sr045",
+    "char": "wasuredamononai",
+    "rarity": 2,
+    "series": "gakuen",
+    "name": "忘田 物無・異次元収納",
+    "power": "無限収納ゲート：異次元の収納空間を開き、あらゆる物を一時的にしまい込む！どんな物でも入れてしまう、うっかりだけど天才的な収納の使い手。",
+    "imgUrl": "/card-images/sr45_wasuredamononai.webp"
+  },
+  {
+    "id": "ssr045",
+    "char": "wasuredamononai",
+    "rarity": 3,
+    "series": "gakuen",
+    "name": "忘田 物無・万物召喚神",
+    "power": "万物召喚・オールコレクション：「忘れた場所」こそが無限の収納空間。世界のあらゆる物・生物・現象を、この場に召喚する究極の技！",
+    "imgUrl": "/card-images/ssr45_wasuredamononai.webp"
+  },
+  {
+    "id": "sr048",
+    "char": "muchuyuta",
+    "rarity": 2,
+    "series": "gakuen",
+    "name": "夢中 遊太・遊戯覚醒",
+    "power": "超遊戯展開・無限遊園城：巨大な遊園地「無限遊園城」を召喚し、空間を自由に組み替える！敵をアトラクションに閉じ込めて戦力を封じ、仲間全体の能力を大幅強化！",
+    "imgUrl": "/card-images/sr48_muchuyuta.webp"
+  },
+  {
+    "id": "ssr048",
+    "char": "muchuyuta",
+    "rarity": 3,
+    "series": "gakuen",
+    "name": "夢中 遊太・無限遊戯神",
+    "power": "天地遊戯創世・ギャラクシーパラダイス：宇宙全体を巨大な遊び場へと変え、重力・時間・空間・世界のルールまで自由に書き換える、創世の遊戯！",
+    "imgUrl": "/card-images/ssr48_muchuyuta.webp"
+  },
+  {
+    "id": "n049",
+    "char": "mugenokawari",
+    "rarity": 1,
+    "series": "gakuen",
+    "name": "無限おかわり",
+    "power": "まだまだ！これからが本番だーっ！：食べることが大好きな、学園一の食いしん坊。どんなに食べてもまだ食べられる“無限のおかわり”ができる、すごい胃袋の持ち主。食でみんなを元気にするムードメーカー！",
+    "imgUrl": "/card-images/n49_mugenokawari.webp"
+  },
+  {
+    "id": "sr049",
+    "char": "mugenokawari",
+    "rarity": 2,
+    "series": "gakuen",
+    "name": "無限おかわり・大盛り覚醒",
+    "power": "無限おかわりラッシュ！：おいしい食べ物を次々に平らげ、食べるほどパワーがみなぎる！仲間全体のスタミナを大回復し、一時的にパワーをアップさせる！",
+    "imgUrl": "/card-images/sr49_mugenokawari.webp"
+  },
+  {
+    "id": "ssr049",
+    "char": "mugenokawari",
+    "rarity": 3,
+    "series": "gakuen",
+    "name": "無限おかわり・大食宴神",
+    "power": "無限おかわり超・大食宴！：無限の胃袋を解放し、食べるほどにパワーとスタミナが爆発的に上昇！仲間全体を“全回復＆強化”する究極のごちそうラッシュ！",
+    "imgUrl": "/card-images/ssr49_mugenokawari.webp"
+  },
+  {
     "id": "l023",
     "char": "solbae",
     "rarity": 5,
