@@ -1161,6 +1161,33 @@
     "imgUrl": "/card-images/ssr42_kagimori.webp"
   },
   {
+    "id": "n044",
+    "char": "tokimori",
+    "rarity": 1,
+    "series": "gakuen",
+    "name": "時守 刻之進",
+    "power": "時空大回転・クロノワールド：学園の時計管理人。学園の時間を正確に守る厳格さを持ちながら、昼寝の時間だけは特別に長くしてくれる、不思議で優しい老人。時計の力で時間を巻き戻し、あらゆる流れを整える！",
+    "imgUrl": "/card-images/n44_tokimori.webp"
+  },
+  {
+    "id": "sr044",
+    "char": "tokimori",
+    "rarity": 2,
+    "series": "gakuen",
+    "name": "時守 刻之進・時空解放",
+    "power": "時空大回転・クロノワールド：長く時計と時間を研究し、時間の流れを操る技術を身につけた。時空の歯車を一気に回し、時間の流れそのものを再構築する！",
+    "imgUrl": "/card-images/sr44_tokimori.webp"
+  },
+  {
+    "id": "ssr044",
+    "char": "tokimori",
+    "rarity": 3,
+    "series": "gakuen",
+    "name": "時守 刻之進・万刻時神",
+    "power": "時空大回転・クロノワールド：時のすべてを理解する「万刻時神」の力を解放した姿。過去・現在・未来を同時に回転させ、すべての時間をつなぐ究極の時空世界を展開！",
+    "imgUrl": "/card-images/ssr44_tokimori.webp"
+  },
+  {
     "id": "n045",
     "char": "wasuredamononai",
     "rarity": 1,
@@ -1186,6 +1213,15 @@
     "name": "忘田 物無・万物召喚神",
     "power": "万物召喚・オールコレクション：「忘れた場所」こそが無限の収納空間。世界のあらゆる物・生物・現象を、この場に召喚する究極の技！",
     "imgUrl": "/card-images/ssr45_wasuredamononai.webp"
+  },
+  {
+    "id": "n048",
+    "char": "muchuyuta",
+    "rarity": 1,
+    "series": "gakuen",
+    "name": "夢中 遊太",
+    "power": "さあ、遊ぼう！：遊ぶことが大好きな、遊びの天才。どんな場所も遊び場に変えてしまい、初めて会う人ともすぐに仲良くなれる。この世界も、あの星も、ぜ〜んぶ遊び場にしてやる！",
+    "imgUrl": "/card-images/n48_muchuyuta.webp"
   },
   {
     "id": "sr048",
