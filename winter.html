@@ -1132,7 +1132,20 @@ let qWrong=[];
 
 /* round を渡すとその単元だけ。0 や未指定なら全部 */
 const OLD_R=100;   /* 第1〜10回（総復習）をまとめた回 */
-function rlabel(r){ return r===OLD_R?'第1〜10回':'第'+r+'回'; }
+/* 単元の名前。社会は回の都道府県、理科は回の中身から付けた */
+const ROUND_NAME={
+  rika:{1:'川・湖と魚',2:'雲と天気',3:'もののとけ方',4:'ものの燃え方',5:'ほ乳類',6:'鳥',7:'動物のなかま分け',
+        8:'骨と内臓',9:'光',10:'音',11:'磁石',12:'電気と電球',13:'星と星座',14:'月',15:'太陽と惑星'},
+  shakai:{1:'京都・奈良',2:'大阪・和歌山',3:'兵庫・滋賀',4:'愛知・三重',5:'長野・岐阜',6:'静岡・山梨・埼玉',
+        7:'東京・神奈川',8:'茨城・千葉',9:'栃木・群馬',10:'石川・福井',11:'新潟・富山',12:'山形・福島',
+        13:'宮城・岩手',14:'青森・秋田',15:'北海道'}
+};
+function rname(s,r){ return r===OLD_R?'1〜10回まとめ':((ROUND_NAME[s]||{})[r]||('第'+r+'回')); }
+function rlabel(s,r){ return r===OLD_R?'第1〜10回まとめ':'第'+r+'回 '+rname(s,r); }
+/* null のあいだは、えらんでいる回が第1〜10回のどれかなら開いておく */
+const roundsOpen={rika:null, shakai:null};
+function roundsAreOpen(s){ const c=roundOf(s); return roundsOpen[s]===null?(c>0&&c<=10):roundsOpen[s]; }
+function toggleRounds(s){ roundsOpen[s]=!roundsAreOpen(s); renderHome(); }
 function poolOf(subj,round){
   /* まだ授業のない回は入れない（ROUND_OPEN）。れんしゅう・50問チャレンジ・数の表示がこれを使う */
   const list=quizbank.filter(q=>q.subj===subj&&roundOpen(subj,q.round));
@@ -1142,11 +1155,10 @@ function poolOf(subj,round){
 /* その科目に実際にある単元の番号。データにある回だけを出す */
 function roundsOf(subj){
   const set={}; quizbank.forEach(q=>{ if(q.subj===subj&&q.round)set[q.round]=1; });
-  const rs=Object.keys(set).map(Number).sort((a,b)=>a-b);
-  return (rs.some(r=>r<=10)?[OLD_R]:[]).concat(rs.filter(r=>r>10));
+  return Object.keys(set).map(Number).sort((a,b)=>a-b);
 }
 function roundOf(subj){
-  let r=practiceRound[subj]||0; if(r>0&&r<=10)r=OLD_R;
+  const r=practiceRound[subj]||0;
   /* えらんだ回の問題が無くなっていたら「ぜんぶ」にもどす */
   return (r&&poolOf(subj,r).length)?r:0;
 }
@@ -1213,7 +1225,7 @@ function startFlashNow(subj){
   const r=roundOf(subj);
   const pool=poolOf(subj,r);
   qList=pickFresh(pool,20);
-  beginQuiz(subj,'free',SUBJ[subj].n+' れんしゅう'+(r?'　'+rlabel(r):''));
+  beginQuiz(subj,'free',SUBJ[subj].n+' れんしゅう'+(r?'　'+rlabel(subj,r):''));
 }
 /* 「きほん」だけ。テスト前日に社会が間に合わなかったので、各府県の
    白地図・県庁所在地と、いちばん大事なもの（城・寺・地形・産業）だけにしぼった。
@@ -1813,8 +1825,15 @@ function renderHome(){
       return '<button class="rchip'+(cur===r?' on':'')+'"'+(c?'':' disabled')
         +' onclick="setRound(\''+s+'\','+r+')">'+label+'<i>'+c+'</i></button>';
     };
+    const olds=rs.filter(r=>r<=10), news=rs.filter(r=>r>10);
+    const open=roundsAreOpen(s);
     const chips=rs.length>1
-      ? '<div class="rounds">'+chip(0,'ぜんぶ')+rs.map(r=>chip(r,rlabel(r))).join('')+'</div>'
+      ? '<div class="rounds">'+chip(0,'ぜんぶ')
+        +(olds.length?chip(OLD_R,rname(s,OLD_R)):'')
+        +news.map(r=>chip(r,rname(s,r))).join('')
+        +(olds.length>1?'<button class="rchip" onclick="toggleRounds(\''+s+'\')">'+(open?'▾ とじる':'▸ 1回ずつ')+'</button>':'')
+        +'</div>'
+        +(open&&olds.length>1?'<div class="rounds" style="margin-top:6px">'+olds.map(r=>chip(r,rname(s,r))).join('')+'</div>':'')
       : '';
     return '<div class="subj">'
       +'<div class="name"><span class="dot" style="background:'+SUBJ[s].c+'"></span>'+SUBJ[s].n+'</div>'
@@ -1823,7 +1842,7 @@ function renderHome(){
       +chips
       +freshLine(s,cur)
       +'<button class="btn" onclick="startFlash(\''+s+'\')"'+(n?'':' disabled')+'>れんしゅう（20問）'
-        +(cur?'　'+rlabel(cur):'')+'</button>'
+        +(cur?'<small>'+rlabel(s,cur)+'</small>':'')+'</button>'
       +(()=>{ const cp=corePool(s); if(!cp.length)return '';
           const f=freshOf(cp).length;
           return '<button class="btn core" onclick="startCore(\''+s+'\')">⭐ きほんだけ（20問）'
