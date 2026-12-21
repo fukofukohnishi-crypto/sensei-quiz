@@ -239,6 +239,24 @@ rep("let want; if(r<52)want=1; else if(r<75)want=2; else if(r<90)want=3; else if
     "let want; if(r<50)want=1; else if(r<73)want=2; else if(r<88)want=3; else if(r<96)want=4; else if(r<97.5)want=10; else if(r<98)want=11; else want=5;")
 rep("レアリティの配分（N52/SR23/SSR15/R8/伝説2）は drawOne のまま。", "レアリティの配分（N50/SR23/SSR15/R8/UR1.5/UR+0.5/伝説2）は drawOne のまま。")
 
+
+# ── 第1〜10回は総復習なので、れんしゅうの回のチップを「第1〜10回」1つにまとめる（親の提案）──
+# 中では OLD_R(=100) という回として持つ。前に第1〜10回のどれかをえらんでいた子は、それに読みかえる
+rep("""function poolOf(subj,round){""", """const OLD_R=100;   /* 第1〜10回（総復習）をまとめた回 */
+function rlabel(r){ return r===OLD_R?'第1〜10回':'第'+r+'回'; }
+function poolOf(subj,round){""")
+rep("  return round?list.filter(q=>q.round===round):list;",
+    "  if(round===OLD_R)return list.filter(q=>q.round<=10);\n  return round?list.filter(q=>q.round===round):list;")
+rep("""  return Object.keys(set).map(Number).sort((a,b)=>a-b);""",
+    """  const rs=Object.keys(set).map(Number).sort((a,b)=>a-b);
+  return (rs.some(r=>r<=10)?[OLD_R]:[]).concat(rs.filter(r=>r>10));""")
+rep("""  const r=practiceRound[subj]||0;
+  /* えらんだ回""", """  let r=practiceRound[subj]||0; if(r>0&&r<=10)r=OLD_R;
+  /* えらんだ回""")
+rep("rs.map(r=>chip(r,'第'+r+'回'))", "rs.map(r=>chip(r,rlabel(r)))")
+rep("+(cur?'　第'+cur+'回':'')+'</button>'", "+(cur?'　'+rlabel(cur):'')+'</button>'")
+rep("SUBJ[subj].n+' れんしゅう'+(r?'　第'+r+'回':'')", "SUBJ[subj].n+' れんしゅう'+(r?'　'+rlabel(r):'')")
+
 out = os.path.join(ROOT, 'winter.html')
 io.open(out, 'w', encoding='utf-8').write(s)
 print('wrote', out, len(s))

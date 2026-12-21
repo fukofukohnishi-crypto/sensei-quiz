@@ -1131,18 +1131,22 @@ let qList=[], qIdx=0, qOk=0, mode='free', curSubj='rika', revealed=false;
 let qWrong=[];
 
 /* round を渡すとその単元だけ。0 や未指定なら全部 */
+const OLD_R=100;   /* 第1〜10回（総復習）をまとめた回 */
+function rlabel(r){ return r===OLD_R?'第1〜10回':'第'+r+'回'; }
 function poolOf(subj,round){
   /* まだ授業のない回は入れない（ROUND_OPEN）。れんしゅう・50問チャレンジ・数の表示がこれを使う */
   const list=quizbank.filter(q=>q.subj===subj&&roundOpen(subj,q.round));
+  if(round===OLD_R)return list.filter(q=>q.round<=10);
   return round?list.filter(q=>q.round===round):list;
 }
 /* その科目に実際にある単元の番号。データにある回だけを出す */
 function roundsOf(subj){
   const set={}; quizbank.forEach(q=>{ if(q.subj===subj&&q.round)set[q.round]=1; });
-  return Object.keys(set).map(Number).sort((a,b)=>a-b);
+  const rs=Object.keys(set).map(Number).sort((a,b)=>a-b);
+  return (rs.some(r=>r<=10)?[OLD_R]:[]).concat(rs.filter(r=>r>10));
 }
 function roundOf(subj){
-  const r=practiceRound[subj]||0;
+  let r=practiceRound[subj]||0; if(r>0&&r<=10)r=OLD_R;
   /* えらんだ回の問題が無くなっていたら「ぜんぶ」にもどす */
   return (r&&poolOf(subj,r).length)?r:0;
 }
@@ -1209,7 +1213,7 @@ function startFlashNow(subj){
   const r=roundOf(subj);
   const pool=poolOf(subj,r);
   qList=pickFresh(pool,20);
-  beginQuiz(subj,'free',SUBJ[subj].n+' れんしゅう'+(r?'　第'+r+'回':''));
+  beginQuiz(subj,'free',SUBJ[subj].n+' れんしゅう'+(r?'　'+rlabel(r):''));
 }
 /* 「きほん」だけ。テスト前日に社会が間に合わなかったので、各府県の
    白地図・県庁所在地と、いちばん大事なもの（城・寺・地形・産業）だけにしぼった。
@@ -1810,7 +1814,7 @@ function renderHome(){
         +' onclick="setRound(\''+s+'\','+r+')">'+label+'<i>'+c+'</i></button>';
     };
     const chips=rs.length>1
-      ? '<div class="rounds">'+chip(0,'ぜんぶ')+rs.map(r=>chip(r,'第'+r+'回')).join('')+'</div>'
+      ? '<div class="rounds">'+chip(0,'ぜんぶ')+rs.map(r=>chip(r,rlabel(r))).join('')+'</div>'
       : '';
     return '<div class="subj">'
       +'<div class="name"><span class="dot" style="background:'+SUBJ[s].c+'"></span>'+SUBJ[s].n+'</div>'
@@ -1819,7 +1823,7 @@ function renderHome(){
       +chips
       +freshLine(s,cur)
       +'<button class="btn" onclick="startFlash(\''+s+'\')"'+(n?'':' disabled')+'>れんしゅう（20問）'
-        +(cur?'　第'+cur+'回':'')+'</button>'
+        +(cur?'　'+rlabel(cur):'')+'</button>'
       +(()=>{ const cp=corePool(s); if(!cp.length)return '';
           const f=freshOf(cp).length;
           return '<button class="btn core" onclick="startCore(\''+s+'\')">⭐ きほんだけ（20問）'
