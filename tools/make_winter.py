@@ -220,6 +220,25 @@ function startFlashNow(subj){
   const r=roundOf(subj);
   const pool=poolOf(subj,r);""")
 
+
+# ── UR・UR+（ブックシップのカード）の段。11月版は凍結なので、冬の版でだけ足す ──
+rep("const RNAME=['','N','SR','SSR','R','伝説','神覚者','四天王','無限','禁呪'];",
+    "const RNAME=['','N','SR','SSR','R','伝説','神覚者','四天王','無限','禁呪','UR','UR+'];")
+rep("const RCOL=['','#aaa','#44ccff','#ff8800','#dd44ff','#ff2288','#ffd700','#66ffee','#ffffff','#7cff3a'];",
+    "const RCOL=['','#aaa','#44ccff','#ff8800','#dd44ff','#ff2288','#ffd700','#66ffee','#ffffff','#7cff3a','#ff5544','#ff9a3c'];\n"
+    "/* 並べる順（上から）。数字の大きさ＝レアではない。UR(10)・UR+(11) は伝説の上・神覚者の下 */\n"
+    "const RORDER=[9,8,7,6,11,10,5,4,3,2,1];\n"
+    "function rstar(r){ return r>=10?'👑':new Array((r||1)+1).join('★'); }")
+rep("new Array((card.rarity||1)+1).join('★')+' '+RNAME[card.rarity]", "rstar(card.rarity)+' '+RNAME[card.rarity]")
+rep("""  for(let r=9;r>=1;r--){
+    const list=CARDS.filter(c=>c.rarity===r);""", """  for(const r of RORDER){
+    const list=CARDS.filter(c=>c.rarity===r);""")
+rep("+new Array(r+1).join('★')+' '+RNAME[r]+'</b>'", "+rstar(r)+' '+RNAME[r]+'</b>'")
+# 出る確率: N50 / SR23 / SSR15 / R8 / UR1.5 / UR+0.5 / 伝説2（URの2%はNから回した）
+rep("let want; if(r<52)want=1; else if(r<75)want=2; else if(r<90)want=3; else if(r<98)want=4; else want=5;",
+    "let want; if(r<50)want=1; else if(r<73)want=2; else if(r<88)want=3; else if(r<96)want=4; else if(r<97.5)want=10; else if(r<98)want=11; else want=5;")
+rep("レアリティの配分（N52/SR23/SSR15/R8/伝説2）は drawOne のまま。", "レアリティの配分（N50/SR23/SSR15/R8/UR1.5/UR+0.5/伝説2）は drawOne のまま。")
+
 out = os.path.join(ROOT, 'winter.html')
 io.open(out, 'w', encoding='utf-8').write(s)
 print('wrote', out, len(s))

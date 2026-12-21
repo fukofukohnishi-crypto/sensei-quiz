@@ -1294,5 +1294,77 @@
     "name": "ゆんでん",
     "power": "とんでん豪快膳：スーパー田中ファミリーの一員で、フウゼリアの夫。とんでんが大好きで、おいしいご飯でみんなを笑顔にする。仲間の体力を大回復し、攻撃力・防御力・やる気を大きく上げる！",
     "imgUrl": "/card-images/legend25_yunden.webp"
+  },
+  {
+    "id": "ur001",
+    "char": "jin",
+    "rarity": 10,
+    "series": "gakuen",
+    "name": "ジン",
+    "power": "神速のスカイブレイク：ブックシップの切込隊長。圧倒的な運動能力と行動力で、どんな困難な航路も切り拓く。風をまとい、超高速の跳躍から大気を切り裂き、一直線に敵を突破する！",
+    "imgUrl": "/card-images/ur01_jin.webp"
+  },
+  {
+    "id": "urp001",
+    "char": "jin",
+    "rarity": 11,
+    "series": "gakuen",
+    "name": "ジン・ヤマンバ形態",
+    "power": "紫電・鬼神乱舞：ヤマンバの力を解放した切込隊長。山姥の霊力を鬼包丁に込め、超高速の連続斬撃で山をも裂く一撃を放つ！",
+    "imgUrl": "/card-images/urp01_jin.webp"
+  },
+  {
+    "id": "ur002",
+    "char": "kai",
+    "rarity": 10,
+    "series": "gakuen",
+    "name": "カイ",
+    "power": "大海裂閃：ブックシップの船長。みんなが頼りにするリーダー。風の力をまとわせた一閃で、広範囲の敵をなぎ払う！",
+    "imgUrl": "/card-images/ur02_kai.webp"
+  },
+  {
+    "id": "ur003",
+    "char": "noa",
+    "rarity": 10,
+    "series": "gakuen",
+    "name": "ノア",
+    "power": "フルオーバーリペア：ブックシップの天才メカニック。瞬時に機構を解析し、あらゆる装置を修復・強化する！",
+    "imgUrl": "/card-images/ur03_noa.webp"
+  },
+  {
+    "id": "ur004",
+    "char": "reon",
+    "rarity": 10,
+    "series": "gakuen",
+    "name": "レオン",
+    "power": "星海の航路図：ブックシップの航海士。星々の軌道を読み、最適な航路を描き出す！",
+    "imgUrl": "/card-images/ur04_reon.webp"
+  },
+  {
+    "id": "ur005",
+    "char": "ruku",
+    "rarity": 10,
+    "series": "gakuen",
+    "name": "ルーク",
+    "power": "新たな航路：ブックシップの見習い航海士。未知の航路をひらき、仲間に新たな道と力をもたらす！",
+    "imgUrl": "/card-images/ur05_ruku.webp"
+  },
+  {
+    "id": "sr050",
+    "char": "kamenkoumori",
+    "rarity": 2,
+    "series": "gakuen",
+    "name": "仮面ライダーコウモリ",
+    "power": "ブラッドソニック：変身者はブレステ。夜の学園を守る、夜光吸血神。超音波の衝撃波で敵の内側から崩し、さらに吸血でエナジーを奪い取る必殺の一撃！",
+    "imgUrl": "/card-images/sr50_koumori.webp"
+  },
+  {
+    "id": "sr051",
+    "char": "kamenkujira",
+    "rarity": 2,
+    "series": "gakuen",
+    "name": "仮面ライダークジラ",
+    "power": "ホエールタイダルプレス：変身者はブレステ。クジラをモチーフにしたドライバーと槍で、水の力と巨大な波を操る。巨大なクジラの水流を解き放ち、すべてを飲み込む最強の一撃！",
+    "imgUrl": "/card-images/sr51_kujira.webp"
   }
 ]

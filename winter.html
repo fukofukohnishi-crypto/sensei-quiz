@@ -882,8 +882,11 @@ function finalStoryId(){
 /* 8 の「無限」は両科目クリアの融合カード専用（10月版の sp06・11月版の sp09）。
    7 の「四天王」は四人組のカード（sp03）の名前なので、そこには置けない。
    9 の「禁呪」は kj034（極秘院隠真の進化）専用。段の上下ではなく、段の外の1枚 */
-const RNAME=['','N','SR','SSR','R','伝説','神覚者','四天王','無限','禁呪'];
-const RCOL=['','#aaa','#44ccff','#ff8800','#dd44ff','#ff2288','#ffd700','#66ffee','#ffffff','#7cff3a'];
+const RNAME=['','N','SR','SSR','R','伝説','神覚者','四天王','無限','禁呪','UR','UR+'];
+const RCOL=['','#aaa','#44ccff','#ff8800','#dd44ff','#ff2288','#ffd700','#66ffee','#ffffff','#7cff3a','#ff5544','#ff9a3c'];
+/* 並べる順（上から）。数字の大きさ＝レアではない。UR(10)・UR+(11) は伝説の上・神覚者の下 */
+const RORDER=[9,8,7,6,11,10,5,4,3,2,1];
+function rstar(r){ return r>=10?'👑':new Array((r||1)+1).join('★'); }
 const SUBJ={rika:{n:'理科',c:'var(--rika)',face:'/img/teachers/kaga.jpg',who:'カガ先生'},
             shakai:{n:'社会',c:'var(--shakai)',face:'/img/teachers/zanpanman.jpg',who:'ザンパンマン先生'}};
 
@@ -1001,7 +1004,7 @@ function drawOne(){
   const pool=CARDS.filter(c=>c.series==='gakuen'&&!isSpecial(c.id));
   if(!pool.length)return null;
   const r=Math.random()*100;
-  let want; if(r<52)want=1; else if(r<75)want=2; else if(r<90)want=3; else if(r<98)want=4; else want=5;
+  let want; if(r<50)want=1; else if(r<73)want=2; else if(r<88)want=3; else if(r<96)want=4; else if(r<97.5)want=10; else if(r<98)want=11; else want=5;
   let list=pool.filter(c=>c.rarity===want);
   /* R と伝説は枚数のわりに出る枠が小さく（伝説は2%を11枚で分ける）、1枚あたり
      0.2%しかない。最後の1枚だけがいつまでも出ない（記録院筆記で実際に起きた）。
@@ -1017,7 +1020,7 @@ function drawOne(){
    夏休み版（natsuyasumi）と may は未取得だけを先に配る作りだが、それだと
    未取得が先に出きって、そのあと新しいカードが二度と出なくなる。
    軽い下駄にとどめて、新しいカードがテスト期間じゅう散らばるようにした。
-   レアリティの配分（N52/SR23/SSR15/R8/伝説2）は drawOne のまま。 */
+   レアリティの配分（N50/SR23/SSR15/R8/UR1.5/UR+0.5/伝説2）は drawOne のまま。 */
 function pickCard(){
   const a=drawOne();
   if(!a||!collection[a.id])return a;
@@ -1039,7 +1042,7 @@ function showCardGet(card,isNew,extra){
   ov.innerHTML='<div class="getbox">'
     +(isNew?'<div style="color:'+col+';font-weight:900;letter-spacing:.2em;font-size:.76rem;margin-bottom:9px">NEW</div>':'')
     +(card.imgUrl?'<img src="'+esc(card.imgUrl)+'" alt="" style="border:3px solid '+col+'" onerror="this.style.display=\'none\'">':'')
-    +'<div class="r" style="color:'+col+'">'+new Array((card.rarity||1)+1).join('★')+' '+RNAME[card.rarity]+'</div>'
+    +'<div class="r" style="color:'+col+'">'+rstar(card.rarity)+' '+RNAME[card.rarity]+'</div>'
     +'<div class="nm">'+esc(card.name)+'</div>'
     +(extra?'<div style="color:var(--gold);font-weight:800;font-size:.92rem;margin-bottom:14px">'+esc(extra)+'</div>':'')
     +'<button class="btn gold" style="width:100%">受けとる</button></div>';
@@ -1840,12 +1843,12 @@ function renderCards(){
   const b=document.getElementById('cards-body');
   if(!CARDS.length){b.innerHTML='<div class="empty">カードのデータが読みこめませんでした</div>';return;}
   let h='';
-  for(let r=9;r>=1;r--){
+  for(const r of RORDER){
     const list=CARDS.filter(c=>c.rarity===r);
     if(!list.length)continue;
     const o=list.filter(c=>collection[c.id]).length;
     h+='<div class="series"><div class="series-h">'
-      +'<b style="color:'+RCOL[r]+'">'+new Array(r+1).join('★')+' '+RNAME[r]+'</b>'
+      +'<b style="color:'+RCOL[r]+'">'+rstar(r)+' '+RNAME[r]+'</b>'
       +'<span>'+o+' / '+list.length+'</span></div><div class="cgrid">';
     list.forEach(c=>{
       const n=collection[c.id];
