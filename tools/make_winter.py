@@ -241,11 +241,9 @@ rep("レアリティの配分（N52/SR23/SSR15/R8/伝説2）は drawOne のま�
 
 
 # ── れんしゅうの回のチップ（親の提案）──
-# ・第1〜10回は総復習なので「1〜10回まとめ」の1つのチップにする。中では回の番号 OLD_R(=100)
-# ・苦手な回だけやれるように「▸ 1回ずつ」で第1〜10回のチップも開ける
+# ・第1〜10回は総復習なので、ふだんはしまっておき「▸ 第1〜10回」で開く
 # ・「第◯回」だと中身がわからないので、チップには単元の名前を出す（ROUND_NAME）
-rep("""function poolOf(subj,round){""", """const OLD_R=100;   /* 第1〜10回（総復習）をまとめた回 */
-/* 単元の名前。社会は回の都道府県、理科は回の中身から付けた */
+rep("""function poolOf(subj,round){""", """/* 単元の名前。社会は回の都道府県、理科は回の中身から付けた */
 const ROUND_NAME={
   rika:{1:'川・湖と魚',2:'雲と天気',3:'もののとけ方',4:'ものの燃え方',5:'ほ乳類',6:'鳥',7:'動物のなかま分け',
         8:'骨と内臓',9:'光',10:'音',11:'磁石',12:'電気と電球',13:'星と星座',14:'月',15:'太陽と惑星'},
@@ -253,24 +251,21 @@ const ROUND_NAME={
         7:'東京・神奈川',8:'茨城・千葉',9:'栃木・群馬',10:'石川・福井',11:'新潟・富山',12:'山形・福島',
         13:'宮城・岩手',14:'青森・秋田',15:'北海道'}
 };
-function rname(s,r){ return r===OLD_R?'1〜10回まとめ':((ROUND_NAME[s]||{})[r]||('第'+r+'回')); }
-function rlabel(s,r){ return r===OLD_R?'第1〜10回まとめ':'第'+r+'回 '+rname(s,r); }
+function rname(s,r){ return (ROUND_NAME[s]||{})[r]||('第'+r+'回'); }
+function rlabel(s,r){ return '第'+r+'回 '+rname(s,r); }
 /* null のあいだは、えらんでいる回が第1〜10回のどれかなら開いておく */
 const roundsOpen={rika:null, shakai:null};
 function roundsAreOpen(s){ const c=roundOf(s); return roundsOpen[s]===null?(c>0&&c<=10):roundsOpen[s]; }
 function toggleRounds(s){ roundsOpen[s]=!roundsAreOpen(s); renderHome(); }
 function poolOf(subj,round){""")
-rep("  return round?list.filter(q=>q.round===round):list;",
-    "  if(round===OLD_R)return list.filter(q=>q.round<=10);\n  return round?list.filter(q=>q.round===round):list;")
 rep("""    const chips=rs.length>1
       ? '<div class="rounds">'+chip(0,'ぜんぶ')+rs.map(r=>chip(r,'第'+r+'回')).join('')+'</div>'
       : '';""", """    const olds=rs.filter(r=>r<=10), news=rs.filter(r=>r>10);
     const open=roundsAreOpen(s);
     const chips=rs.length>1
       ? '<div class="rounds">'+chip(0,'ぜんぶ')
-        +(olds.length?chip(OLD_R,rname(s,OLD_R)):'')
         +news.map(r=>chip(r,rname(s,r))).join('')
-        +(olds.length>1?'<button class="rchip" onclick="toggleRounds(\\''+s+'\\')">'+(open?'▾ とじる':'▸ 1回ずつ')+'</button>':'')
+        +(olds.length>1?'<button class="rchip" onclick="toggleRounds(\\''+s+'\\')">'+(open?'▾ とじる':'▸ 第1〜10回')+'</button>':'')
         +'</div>'
         +(open&&olds.length>1?'<div class="rounds" style="margin-top:6px">'+olds.map(r=>chip(r,rname(s,r))).join('')+'</div>':'')
       : '';""")

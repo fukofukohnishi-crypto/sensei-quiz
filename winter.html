@@ -1131,7 +1131,6 @@ let qList=[], qIdx=0, qOk=0, mode='free', curSubj='rika', revealed=false;
 let qWrong=[];
 
 /* round を渡すとその単元だけ。0 や未指定なら全部 */
-const OLD_R=100;   /* 第1〜10回（総復習）をまとめた回 */
 /* 単元の名前。社会は回の都道府県、理科は回の中身から付けた */
 const ROUND_NAME={
   rika:{1:'川・湖と魚',2:'雲と天気',3:'もののとけ方',4:'ものの燃え方',5:'ほ乳類',6:'鳥',7:'動物のなかま分け',
@@ -1140,8 +1139,8 @@ const ROUND_NAME={
         7:'東京・神奈川',8:'茨城・千葉',9:'栃木・群馬',10:'石川・福井',11:'新潟・富山',12:'山形・福島',
         13:'宮城・岩手',14:'青森・秋田',15:'北海道'}
 };
-function rname(s,r){ return r===OLD_R?'1〜10回まとめ':((ROUND_NAME[s]||{})[r]||('第'+r+'回')); }
-function rlabel(s,r){ return r===OLD_R?'第1〜10回まとめ':'第'+r+'回 '+rname(s,r); }
+function rname(s,r){ return (ROUND_NAME[s]||{})[r]||('第'+r+'回'); }
+function rlabel(s,r){ return '第'+r+'回 '+rname(s,r); }
 /* null のあいだは、えらんでいる回が第1〜10回のどれかなら開いておく */
 const roundsOpen={rika:null, shakai:null};
 function roundsAreOpen(s){ const c=roundOf(s); return roundsOpen[s]===null?(c>0&&c<=10):roundsOpen[s]; }
@@ -1149,7 +1148,6 @@ function toggleRounds(s){ roundsOpen[s]=!roundsAreOpen(s); renderHome(); }
 function poolOf(subj,round){
   /* まだ授業のない回は入れない（ROUND_OPEN）。れんしゅう・50問チャレンジ・数の表示がこれを使う */
   const list=quizbank.filter(q=>q.subj===subj&&roundOpen(subj,q.round));
-  if(round===OLD_R)return list.filter(q=>q.round<=10);
   return round?list.filter(q=>q.round===round):list;
 }
 /* その科目に実際にある単元の番号。データにある回だけを出す */
@@ -1829,9 +1827,8 @@ function renderHome(){
     const open=roundsAreOpen(s);
     const chips=rs.length>1
       ? '<div class="rounds">'+chip(0,'ぜんぶ')
-        +(olds.length?chip(OLD_R,rname(s,OLD_R)):'')
         +news.map(r=>chip(r,rname(s,r))).join('')
-        +(olds.length>1?'<button class="rchip" onclick="toggleRounds(\''+s+'\')">'+(open?'▾ とじる':'▸ 1回ずつ')+'</button>':'')
+        +(olds.length>1?'<button class="rchip" onclick="toggleRounds(\''+s+'\')">'+(open?'▾ とじる':'▸ 第1〜10回')+'</button>':'')
         +'</div>'
         +(open&&olds.length>1?'<div class="rounds" style="margin-top:6px">'+olds.map(r=>chip(r,rname(s,r))).join('')+'</div>':'')
       : '';
