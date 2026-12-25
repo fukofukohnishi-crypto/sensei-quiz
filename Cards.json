@@ -1393,5 +1393,59 @@
     "name": "岩手守護神　南部鉄之介",
     "power": "南部鉄魂ストライク！ 南部鉄器の力をこめた強力な一撃！ 大地のエネルギーで力を高め、どんな困難も打ちくだくぞ！",
     "imgUrl": "/card-images/r35_iwate.webp"
+  },
+  {
+    "id": "r090",
+    "char": "miyagi",
+    "rarity": 4,
+    "series": "pref",
+    "name": "宮城守護神　伊達こけし丸",
+    "power": "杜の都グリーンウォール！ 杜の木々の力で、大きな緑のかべをつくり、仲間と町を守りぬくのじゃ！",
+    "imgUrl": "/card-images/r90_miyagi.webp"
+  },
+  {
+    "id": "r091",
+    "char": "akita",
+    "rarity": 4,
+    "series": "pref",
+    "name": "秋田守護神　なまはげ竿燈",
+    "power": "竿燈バランスストライク！ 高くかかげた竿燈を、まるで生きもののようにバランスよくあやつり、灯りの力でみんなの心に勇気と元気をあたえる！ 祭りの熱気で、秋田の力を大きくひらくど！",
+    "imgUrl": "/card-images/r91_akita.webp"
+  },
+  {
+    "id": "r092",
+    "char": "yamagata",
+    "rarity": 4,
+    "series": "pref",
+    "name": "山形守護神　紅花さくらん坊",
+    "power": "樹氷アイスモンスター・パレード！ 蔵王の樹氷の力をよびだし、雪のモンスターたちといっしょに山形の大パレードをくりひろげる！ 寒さを力にかえて、みんなの心を熱くする、おまつりのような元気いっぱいの必殺技！",
+    "imgUrl": "/card-images/r92_yamagata.webp"
+  },
+  {
+    "id": "r093",
+    "char": "fukushima",
+    "rarity": 4,
+    "series": "pref",
+    "name": "福島守護神　赤べこ磐梯",
+    "power": "さざえ堂ダブルスパイラル！ さざえ堂の二重らせんの力で大きなうずをまきおこし、なかまと地域を守るのじゃ！",
+    "imgUrl": "/card-images/r93_fukushima.webp"
+  },
+  {
+    "id": "r047",
+    "char": "niigata",
+    "rarity": 4,
+    "series": "pref",
+    "name": "新潟守護神　コシヒカリ佐渡丸",
+    "power": "信濃川ロングストリーム！ 信濃川の大きな流れをよび、なかまと大地に豊かな恵みをとどけるのじゃ！",
+    "imgUrl": "/card-images/r47_niigata.webp"
+  },
+  {
+    "id": "r048",
+    "char": "toyama",
+    "rarity": 4,
+    "series": "pref",
+    "name": "富山守護神　立山ライチョウ",
+    "power": "黒部ダム・ハイドロキャノン！ 黒部ダムの大きな水の力をときはなち、なかまを守り、つかれをいやすのじゃ！",
+    "imgUrl": "/card-images/r48_toyama.webp"
   }
 ]
