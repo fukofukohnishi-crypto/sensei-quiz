@@ -70,7 +70,7 @@ const WEEKS=[
   {from:'2027-01-04',to:'2027-01-12',title:'冬休み：総復習 第6〜10回をもう1周',rounds:[6,7,8,9,10],
    note:'第1〜5回は、まちがい直しでくり返そう'},
   {from:'2027-01-13',to:'2027-01-17',title:'第14回を1周',rounds:[14]},
-  {from:'2027-01-18',to:'2027-01-22',title:'第15回を1周。組分けテストの前',rounds:[15],
+  {from:'2027-01-18',to:'2027-01-22',title:'第15回を1周',rounds:[15],
    note:'まちがい直しを「いまはなし」にして、50問チャレンジにも挑戦しよう'}
 ];
 """)
@@ -85,16 +85,15 @@ function helloHtml(t){
   if(t<START_DAY) return '';
   let first=''; try{ first=localStorage.getItem(HELLO_KEY)||''; if(!first){ first=t; localStorage.setItem(HELLO_KEY,t); } }catch(e){ first=t; }
   if(first!==t) return '';
-  return '<div class="hello">👋 そうまくん、今日からよろしくね！<br><small>組分けテストまで、毎日いっしょにがんばろう。きょうやることは、この下にあるよ。</small></div>';
+  return '<div class="hello">👋 そうまくん、今日からよろしくね！<br><small>冬休み、毎日いっしょにがんばろう。きょうやることは、この下にあるよ。</small></div>';
 }
 function renderPlan(){
   const el=document.getElementById('plan'); if(!el)return;
   const t=ymd(Date.now()), w=curWeek();
-  const left=Math.round((dayNum(TEST_DAY)-dayNum(t))/86400000);
+  /* 組分けテストは国語と算数だけなので、理科・社会のこのアプリではテストの日を出さない（親の指摘） */
   if(!w){
-    el.style.display='block';
-    el.innerHTML=left===0?'<div class="pt">📝 きょうは組分けテスト！ がんばって</div>'
-      :left<0?'<div class="pt">🎉 テストおつかれさま！</div>':'<div class="pt">📅 テストまで あと '+left+'日</div>';
+    el.style.display=t>WEEKS[WEEKS.length-1].to?'block':'none';
+    el.innerHTML='<div class="pt">🎉 冬の総まとめ、おつかれさま！</div>';
     return;
   }
   const wk=plan.week[w.from]||{}, dy=plan.day[t]||{};
@@ -122,7 +121,7 @@ function renderPlan(){
   const locked=['rika','shakai'].map(s=>w.rounds.filter(r=>!roundOpen(s,r)).map(r=>SUBJ[s].n+'第'+r+'回は'+openDateText(s,r)).join('・')).filter(x=>x).join('、');
   el.style.display='block';
   el.innerHTML=helloHtml(t)+'<div class="ph"><span class="pt">📅 今週のめあて<small>'+(+w.from.slice(5,7))+'/'+(+w.from.slice(8))+'〜'+(+w.to.slice(5,7))+'/'+(+w.to.slice(8))+'</small></span>'
-    +'<span class="pd">テストまで あと '+left+'日</span></div>'
+    +'</div>'
     +'<div class="pg">'+w.title+(locked?'（'+locked+'）':'')+(w.note?'<br>'+w.note:'')+'</div>'+rows+math;
 }
 /* 算数アプリからもどってきたとき（戻るボタンだと読みなおさないことがある）にも、算数の数を出しなおす */
@@ -218,10 +217,6 @@ rep("q:r[2]+'があるのは、どの都県？'", "q:r[2]+'があるのは、ど
 # 地図の data-code は北海道〜栃木だけ "01"〜"09" と0がついていて、"1"〜"9" で探すと見つからなかった
 # （11月版では茨城県・栃木県が光らなかった）。0を取ってそろえる
 s = re.sub(r'data-code="0(\d)"', r'data-code="\1"', s)
-# 冬の版のゴールは組分けテスト
-rep("テストまで あと", "組分けテストまで あと", 2)
-rep("きょうはテスト本番！", "きょうは組分けテスト！", s.count("きょうはテスト本番！"))
-rep("テストおつかれさま！", "組分けテストおつかれさま！", s.count("テストおつかれさま！"))
 
 # ---- 読み物：社会の都道府県の話だけを、その回のれんしゅうの前に1回読ませる ----
 # 11月版では、20問ごとに開くごほうびの読み物はほとんど読まれなかった（親の話）。
