@@ -59,6 +59,13 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .hero h1{font-size:1.75rem;font-weight:900;margin:12px 0 4px;letter-spacing:.01em}
 .hero .sub{color:var(--muted);font-size:.82rem}
 
+.mathcard{display:flex;align-items:center;gap:16px;background:var(--panel);border:1px solid rgba(232,196,106,.45);border-radius:18px;padding:14px 18px;margin:0 0 16px;color:inherit;text-decoration:none}
+.mathcard img,.mathcard .mi{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top;flex-shrink:0;font-size:2.2rem;display:flex;align-items:center;justify-content:center;background:rgba(232,196,106,.12)}
+.mathcard .mt{flex:1;display:flex;flex-direction:column;gap:2px}
+.mathcard .mt small{color:#e8c46a;font-weight:900;font-size:.78rem;letter-spacing:.1em}
+.mathcard .mt b{font-size:1.15rem}
+.mathcard .mt span{color:var(--muted);font-size:.85rem}
+.mathcard .mg{color:#e8c46a;font-weight:900;white-space:nowrap}
 .subjrow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 16px}
 @media(max-width:640px){.subjrow{grid-template-columns:1fr}}
 .subj{
@@ -399,6 +406,11 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
   <div class="body">
     <div class="plan" id="plan" style="display:none"></div>
     <div class="subjrow" id="subjrow"></div>
+    <a class="mathcard" href="/january.html">
+      <img src="/img/teachers/sharohomu.webp" alt="" onerror="this.outerHTML='<span class=&quot;mi&quot;>🔍</span>'">
+      <span class="mt"><small>算数</small><b>者郎方無の事件ファイル</b><span>文章題を、方無といっしょに順番に解く</span></span>
+      <span class="mg">ひらく →</span>
+    </a>
     <div class="navrow">
       <button class="nav" onclick="go('s-cards')">
         <span class="ic">🎴</span>

@@ -348,6 +348,22 @@ rep("""    const chips=rs.length>1
 rep("+(cur?'　第'+cur+'回':'')+'</button>'", "+(cur?'<small>'+rlabel(s,cur)+'</small>':'')+'</button>'")
 rep("SUBJ[subj].n+' れんしゅう'+(r?'　第'+r+'回':'')", "SUBJ[subj].n+' れんしゅう'+(r?'　'+rlabel(subj,r):'')")
 
+# ---- 算数（者郎方無の事件ファイル）の入口を、理科・社会の下に置く（ホームからは外した。親の指摘）
+rep('<div class="subjrow" id="subjrow"></div>', """<div class="subjrow" id="subjrow"></div>
+    <a class="mathcard" href="/january.html">
+      <img src="/img/teachers/sharohomu.webp" alt="" onerror="this.outerHTML='<span class=&quot;mi&quot;>🔍</span>'">
+      <span class="mt"><small>算数</small><b>者郎方無の事件ファイル</b><span>文章題を、方無といっしょに順番に解く</span></span>
+      <span class="mg">ひらく →</span>
+    </a>""")
+rep(".subjrow{display:grid;", """.mathcard{display:flex;align-items:center;gap:16px;background:var(--panel);border:1px solid rgba(232,196,106,.45);border-radius:18px;padding:14px 18px;margin:0 0 16px;color:inherit;text-decoration:none}
+.mathcard img,.mathcard .mi{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top;flex-shrink:0;font-size:2.2rem;display:flex;align-items:center;justify-content:center;background:rgba(232,196,106,.12)}
+.mathcard .mt{flex:1;display:flex;flex-direction:column;gap:2px}
+.mathcard .mt small{color:#e8c46a;font-weight:900;font-size:.78rem;letter-spacing:.1em}
+.mathcard .mt b{font-size:1.15rem}
+.mathcard .mt span{color:var(--muted);font-size:.85rem}
+.mathcard .mg{color:#e8c46a;font-weight:900;white-space:nowrap}
+.subjrow{display:grid;""")
+
 out = os.path.join(ROOT, 'winter.html')
 io.open(out, 'w', encoding='utf-8').write(s)
 print('wrote', out, len(s))
