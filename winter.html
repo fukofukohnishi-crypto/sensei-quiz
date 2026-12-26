@@ -322,6 +322,13 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .plan .hello{background:linear-gradient(135deg,#ffe9a8,#ffd27a);color:#3a2600;border-radius:12px;padding:10px 14px;margin-bottom:10px;font-weight:900;font-size:1.05rem;line-height:1.6}
 .plan .hello small{font-weight:600;font-size:.82rem}
 .plan .mgo{color:#e8c46a;text-decoration:none}
+.plan .todo{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:8px 0;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px}
+.plan .todo.ok{opacity:.6}
+.plan .todo .tn{font-size:1.3rem;font-weight:900;color:var(--gold);min-width:1.6em;text-align:center}
+.plan .todo .tl{flex:1;font-weight:800;font-size:1.02rem;line-height:1.4}
+.plan .todo .tl small{display:block;font-weight:500;font-size:.78rem;color:var(--muted)}
+.plan .todo .btn.sm{padding:9px 16px;font-size:.92rem;margin-left:6px;text-decoration:none;display:inline-block;color:inherit}
+.plan .alldone{margin-top:10px;font-weight:900;color:#5fe0a0}
 .plan .today{font-weight:900;font-size:.84rem;white-space:nowrap}
 .plan .today.done{color:var(--ok)}
 .fresh b{color:var(--gold);font-size:.95rem}
@@ -835,11 +842,37 @@ const MATH_GOAL=2;
 const START_DAY='2026-12-27';      /* この日から始めた。はじめて開いた日に、あいさつを出す */
 const HELLO_KEY='win_hello_v1';
 function mathToday(t){ try{ const d=JSON.parse(localStorage.getItem('jan_detective_v1')||'{}'); return (d&&d.days&&d.days[t])||0; }catch(e){ return 0; } }
-function helloHtml(t){
-  if(t<START_DAY) return '';
-  let first=''; try{ first=localStorage.getItem(HELLO_KEY)||''; if(!first){ first=t; localStorage.setItem(HELLO_KEY,t); } }catch(e){ first=t; }
-  if(first!==t) return '';
-  return '<div class="hello">👋 そうまくん、今日からよろしくね！<br><small>冬休み、毎日いっしょにがんばろう。きょうやることは、この下にあるよ。</small></div>';
+/* あいさつ。はじめて開いた日だけ特別なことばにして、あとは日によってかえる */
+const HELLO_LINES=['そうまくん、おはよう！きょうもいっしょにやろう。','そうまくん、きょうもよろしくね。','そうまくん、来たね！きょうのぶんはこれだけ。',
+  'そうまくん、まってたよ。1つずつ片づけよう。','そうまくん、きょうもコツコツいこう。','そうまくん、きょうはどこまで進めるかな。'];
+function helloLine(t){
+  let first=''; try{ first=localStorage.getItem(HELLO_KEY)||''; if(!first&&t>=START_DAY){ first=t; localStorage.setItem(HELLO_KEY,t); } }catch(e){ first=t; }
+  if(first===t) return '👋 そうまくん、今日からよろしくね！ 冬休み、毎日いっしょにがんばろう。';
+  return HELLO_LINES[Math.round(dayNum(t)/86400000)%HELLO_LINES.length];
+}
+/* きょうの理科・社会のぶん＝（今週ののこり＋きょうもうやった数）÷ 今週ののこり日数 */
+function todayNeed(w,subj,t){
+  const wk=plan.week[w.from]||{}, dy=plan.day[t]||{};
+  const pool=weekPool(w,subj), done=pool.filter(q=>wk[qKey(q)]).length, today=dy[subj]||0;
+  const daysLeft=Math.round((dayNum(w.to)-dayNum(t))/86400000)+1;
+  const goal=Math.ceil((pool.length-done+today)/daysLeft);
+  return {pool,done,all:pool.length,today,goal,rest:Math.max(0,goal-today)};
+}
+/* 「きょうやること」の はじめる：今週の回の、今週まだ答えていない問題から（20問ずつ） */
+function startToday(subj){
+  const w=curWeek(); if(!w)return;
+  const t=ymd(Date.now()), n=todayNeed(w,subj,t), wk=plan.week[w.from]||{};
+  if(!n.all){toast('まだ問題がないよ');return;}
+  const left=n.pool.filter(q=>!wk[qKey(q)]);
+  const run=()=>{ qList=pickFresh(left.length?left:n.pool,Math.min(20,Math.max(n.rest,1))); beginQuiz(subj,'free',SUBJ[subj].n+' きょうのぶん'); };
+  /* 社会は読み物を先に読む（れんしゅうと同じ）。今週の回のうち、のこりがいちばん多い回の話 */
+  let r=0,mx=-1; w.rounds.forEach(x=>{const c=left.filter(q=>q.round===x).length; if(c>mx){mx=c;r=x;}});
+  const st=introStory(subj,r);
+  if(st){ showIntroStory(st,run); return; }
+  run();
+}
+function todoRow(no,done,label,sub,btn){
+  return '<div class="todo'+(done?' ok':'')+'"><span class="tn">'+(done?'✅':no)+'</span><span class="tl">'+label+(sub?'<small>'+sub+'</small>':'')+'</span>'+(done?'':btn)+'</div>';
 }
 function renderPlan(){
   const el=document.getElementById('plan'); if(!el)return;
@@ -850,35 +883,32 @@ function renderPlan(){
     el.innerHTML='<div class="pt">🎉 冬の総まとめ、おつかれさま！</div>';
     return;
   }
-  const wk=plan.week[w.from]||{}, dy=plan.day[t]||{};
-  const daysLeft=Math.round((dayNum(w.to)-dayNum(t))/86400000)+1;
-  const rows=['rika','shakai'].map(s=>{
-    const pool=weekPool(w,s), done=pool.filter(q=>wk[qKey(q)]).length, all=pool.length;
-    const today=dy[s]||0;
-    /* きょうの数＝（のこり＋きょうもうやった数）÷ 今週ののこり日数 */
-    const goal=Math.ceil((all-done+today)/daysLeft), rest=Math.max(0,goal-today);
-    const pct=all?Math.round(done/all*100):0;
-    return '<div class="prow"><span class="pn">'+SUBJ[s].n+'</span>'
-      +'<span class="bar"><i style="width:'+pct+'%;background:'+SUBJ[s].c+'"></i></span>'
-      +'<span class="pc"><b>'+done+'</b>／'+all+'問</span></div>'
-      +'<div class="prow"><span></span><span class="today'+(rest?'':' done')+'">'
-      +(done>=all?'✅ 今週のぶんは1周できた！':rest?'きょう あと '+rest+'問（'+today+'／'+goal+'）':'✅ きょうのぶんはできた！')
-      +'</span><span></span></div>';
-  }).join('');
-  const m=mathToday(t), mrest=Math.max(0,MATH_GOAL-m);
-  const math='<div class="prow"><span class="pn">算数</span>'
-    +'<span class="bar"><i style="width:'+Math.min(100,Math.round(m/MATH_GOAL*100))+'%;background:#e8c46a"></i></span>'
-    +'<span class="pc"><b>'+m+'</b>／'+MATH_GOAL+'件</span></div>'
-    +'<div class="prow"><span></span><span class="today'+(mrest?'':' done')+'">'
-    +(mrest?'<a class="mgo" href="/january.html">🕵️ 事件ファイル あと '+mrest+'件 →</a>':'✅ きょうの事件は解決！')
-    +'</span><span></span></div>';
-  const locked=['rika','shakai'].map(s=>w.rounds.filter(r=>!roundOpen(s,r)).map(r=>SUBJ[s].n+'第'+r+'回は'+openDateText(s,r)).join('・')).filter(x=>x).join('、');
+  const NO='①②③④⑤';
+  let k=0, all=0, ok=0, h='';
+  const row=(done,label,sub,btn)=>{ all++; if(done)ok++; return todoRow(NO[k++],done,label,sub,btn); };
+  ['rika','shakai'].forEach(s=>{
+    const n=todayNeed(w,s,t);
+    if(!n.all) return;
+    const fin=n.done>=n.all||n.rest===0;
+    h+=row(fin,SUBJ[s].n+'　れんしゅう '+n.goal+'問',
+      n.done>=n.all?'今週のぶんは1周できた！':(n.today?'きょう '+n.today+'問やった・':'')+w.title.replace(/^冬休み：/,''),
+      '<button class="btn sm" onclick="startToday(\''+s+'\')">はじめる'+(n.rest>20?'（20問）':'')+'</button>');
+  });
+  const due={}; ['rika','shakai'].forEach(s=>{due[s]=reviewOf(s).filter(isDue).length;});
+  if(due.rika||due.shakai)
+    h+=row(false,'まちがい直し',['rika','shakai'].filter(s=>due[s]).map(s=>SUBJ[s].n+' '+due[s]+'問').join('・'),
+      ['rika','shakai'].filter(s=>due[s]).map(s=>'<button class="btn sm warn" onclick="startReview(\''+s+'\')">'+SUBJ[s].n+'</button>').join(''));
+  const m=mathToday(t);
+  h+=row(m>=MATH_GOAL,'算数　事件ファイル '+MATH_GOAL+'件',m?'きょう '+m+'件 解決':'者郎方無の事件ファイル',
+    '<a class="btn sm" href="/january.html">ひらく</a>');
+  const md=(+t.slice(5,7))+'/'+(+t.slice(8)), wd='日月火水木金土'[new Date(Date.now()).getDay()];
   el.style.display='block';
-  el.innerHTML=helloHtml(t)+'<div class="ph"><span class="pt">📅 今週のめあて<small>'+(+w.from.slice(5,7))+'/'+(+w.from.slice(8))+'〜'+(+w.to.slice(5,7))+'/'+(+w.to.slice(8))+'</small></span>'
-    +'</div>'
-    +'<div class="pg">'+w.title+(locked?'（'+locked+'）':'')+(w.note?'<br>'+w.note:'')+'</div>'+rows+math;
+  el.innerHTML='<div class="hello">'+helloLine(t)+'</div>'
+    +'<div class="ph"><span class="pt">📋 きょうやること<small>'+md+'（'+wd+'）</small></span><span class="pd">'+ok+'／'+all+'</span></div>'
+    +h
+    +(ok===all?'<div class="alldone">🎉 きょうのぶんは全部おわり！ 50問チャレンジで腕だめししてもいいよ</div>':'')
+    +'<div class="pg" style="margin-top:12px">今週のめあて（'+(+w.from.slice(5,7))+'/'+(+w.from.slice(8))+'〜'+(+w.to.slice(5,7))+'/'+(+w.to.slice(8))+'）：'+w.title+(w.note?'　'+w.note:'')+'</div>';
 }
-/* 算数アプリからもどってきたとき（戻るボタンだと読みなおさないことがある）にも、算数の数を出しなおす */
 window.addEventListener('pageshow',e=>{ if(e.persisted) renderPlan(); });
 /* 11月版の専用カード。sp07「学ぶ」（理科）・sp08「教える」（社会）・sp09「正義のヒーローファミリー」（融合）。
    Cards.json に無いときは、クリアしてもトーストだけ出て落ちない（10月版と同じ作り）。
