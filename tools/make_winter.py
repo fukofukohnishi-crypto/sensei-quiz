@@ -64,14 +64,71 @@ rep_block("const TEST_DAY=", "let plan={", """const TEST_DAY='2027-01-23';   /* 
 /* 12/22 復習回、12/26〜29・1/4〜7 冬期講習。授業のない冬休みを総復習にあてる */
 const WEEKS=[
   {from:'2026-12-05',to:'2026-12-13',title:'第11回・第12回を1周',rounds:[11,12]},
-  {from:'2026-12-14',to:'2026-12-20',title:'第12回・第13回を1周',rounds:[12,13]},
-  {from:'2026-12-21',to:'2027-01-03',title:'冬休み：総復習① 第1〜5回をもう1周',rounds:[1,2,3,4,5]},
-  {from:'2027-01-04',to:'2027-01-12',title:'冬休み：総復習② 第6〜10回をもう1周',rounds:[6,7,8,9,10]},
+  {from:'2026-12-14',to:'2026-12-26',title:'第12回・第13回を1周',rounds:[12,13]},
+  /* 12/27 から始めた（親と決めた）。第11〜13回がまだ終わっていないので、先にそこを1周する */
+  {from:'2026-12-27',to:'2027-01-03',title:'冬休み：第11〜13回を1周',rounds:[11,12,13]},
+  {from:'2027-01-04',to:'2027-01-12',title:'冬休み：総復習 第6〜10回をもう1周',rounds:[6,7,8,9,10],
+   note:'第1〜5回は、まちがい直しでくり返そう'},
   {from:'2027-01-13',to:'2027-01-17',title:'第14回を1周',rounds:[14]},
   {from:'2027-01-18',to:'2027-01-22',title:'第15回を1周。組分けテストの前',rounds:[15],
    note:'まちがい直しを「いまはなし」にして、50問チャレンジにも挑戦しよう'}
 ];
 """)
+
+# ---- 今週のめあて：算数（january.html）の行と、はじめの日のあいさつ ----
+rep_block("function renderPlan(){", "/* 11月版の専用カード。", """/* 算数は january.html（者郎方無の事件ファイル）。jan_detective_v1 の days[日付] に、その日に解決した事件の数が入る */
+const MATH_GOAL=2;
+const START_DAY='2026-12-27';      /* この日から始めた。はじめて開いた日に、あいさつを出す */
+const HELLO_KEY='win_hello_v1';
+function mathToday(t){ try{ const d=JSON.parse(localStorage.getItem('jan_detective_v1')||'{}'); return (d&&d.days&&d.days[t])||0; }catch(e){ return 0; } }
+function helloHtml(t){
+  if(t<START_DAY) return '';
+  let first=''; try{ first=localStorage.getItem(HELLO_KEY)||''; if(!first){ first=t; localStorage.setItem(HELLO_KEY,t); } }catch(e){ first=t; }
+  if(first!==t) return '';
+  return '<div class="hello">👋 そうまくん、今日からよろしくね！<br><small>組分けテストまで、毎日いっしょにがんばろう。きょうやることは、この下にあるよ。</small></div>';
+}
+function renderPlan(){
+  const el=document.getElementById('plan'); if(!el)return;
+  const t=ymd(Date.now()), w=curWeek();
+  const left=Math.round((dayNum(TEST_DAY)-dayNum(t))/86400000);
+  if(!w){
+    el.style.display='block';
+    el.innerHTML=left===0?'<div class="pt">📝 きょうは組分けテスト！ がんばって</div>'
+      :left<0?'<div class="pt">🎉 テストおつかれさま！</div>':'<div class="pt">📅 テストまで あと '+left+'日</div>';
+    return;
+  }
+  const wk=plan.week[w.from]||{}, dy=plan.day[t]||{};
+  const daysLeft=Math.round((dayNum(w.to)-dayNum(t))/86400000)+1;
+  const rows=['rika','shakai'].map(s=>{
+    const pool=weekPool(w,s), done=pool.filter(q=>wk[qKey(q)]).length, all=pool.length;
+    const today=dy[s]||0;
+    /* きょうの数＝（のこり＋きょうもうやった数）÷ 今週ののこり日数 */
+    const goal=Math.ceil((all-done+today)/daysLeft), rest=Math.max(0,goal-today);
+    const pct=all?Math.round(done/all*100):0;
+    return '<div class="prow"><span class="pn">'+SUBJ[s].n+'</span>'
+      +'<span class="bar"><i style="width:'+pct+'%;background:'+SUBJ[s].c+'"></i></span>'
+      +'<span class="pc"><b>'+done+'</b>／'+all+'問</span></div>'
+      +'<div class="prow"><span></span><span class="today'+(rest?'':' done')+'">'
+      +(done>=all?'✅ 今週のぶんは1周できた！':rest?'きょう あと '+rest+'問（'+today+'／'+goal+'）':'✅ きょうのぶんはできた！')
+      +'</span><span></span></div>';
+  }).join('');
+  const m=mathToday(t), mrest=Math.max(0,MATH_GOAL-m);
+  const math='<div class="prow"><span class="pn">算数</span>'
+    +'<span class="bar"><i style="width:'+Math.min(100,Math.round(m/MATH_GOAL*100))+'%;background:#e8c46a"></i></span>'
+    +'<span class="pc"><b>'+m+'</b>／'+MATH_GOAL+'件</span></div>'
+    +'<div class="prow"><span></span><span class="today'+(mrest?'':' done')+'">'
+    +(mrest?'<a class="mgo" href="/january.html">🕵️ 事件ファイル あと '+mrest+'件 →</a>':'✅ きょうの事件は解決！')
+    +'</span><span></span></div>';
+  const locked=['rika','shakai'].map(s=>w.rounds.filter(r=>!roundOpen(s,r)).map(r=>SUBJ[s].n+'第'+r+'回は'+openDateText(s,r)).join('・')).filter(x=>x).join('、');
+  el.style.display='block';
+  el.innerHTML=helloHtml(t)+'<div class="ph"><span class="pt">📅 今週のめあて<small>'+(+w.from.slice(5,7))+'/'+(+w.from.slice(8))+'〜'+(+w.to.slice(5,7))+'/'+(+w.to.slice(8))+'</small></span>'
+    +'<span class="pd">テストまで あと '+left+'日</span></div>'
+    +'<div class="pg">'+w.title+(locked?'（'+locked+'）':'')+(w.note?'<br>'+w.note:'')+'</div>'+rows+math;
+}
+/* 算数アプリからもどってきたとき（戻るボタンだと読みなおさないことがある）にも、算数の数を出しなおす */
+window.addEventListener('pageshow',e=>{ if(e.persisted) renderPlan(); });
+""")
+rep(".plan .today{", ".plan .hello{background:linear-gradient(135deg,#ffe9a8,#ffd27a);color:#3a2600;border-radius:12px;padding:10px 14px;margin-bottom:10px;font-weight:900;font-size:1.05rem;line-height:1.6}\n.plan .hello small{font-weight:600;font-size:.82rem}\n.plan .mgo{color:#e8c46a;text-decoration:none}\n.plan .today{")
 
 # ---- 50問チャレンジのカード（絵が届いたら Cards.json に sp10〜sp12 を足す） ----
 rep("const CHALLENGE_CARD={rika:'sp07', shakai:'sp08'};", "const CHALLENGE_CARD={rika:'sp10', shakai:'sp11'};")

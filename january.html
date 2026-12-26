@@ -143,7 +143,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <body>
 <div class="wrap">
   <div class="top">
-    <a href="/">← ホーム</a>
+    <a href="/">← ホーム</a><a href="/winter.html">← 冬の総まとめ</a>
     <h1>者郎方無の事件ファイル</h1>
     <span class="sp"></span>
     <span class="pill" id="pill-solved">解決 0件</span>
@@ -888,7 +888,11 @@ const UNITS=[
 ];
 
 /* ---------------------------- 保存 ---------------------------- */
-let st={u:{},solved:0,cardsGiven:0};
+let st={u:{},solved:0,cardsGiven:0,days:{}};
+/* days[日付] にその日に解決した事件の数。冬の総まとめ（winter.html）の「今週のめあて」が読む（1日 DAY_GOAL 件） */
+const DAY_GOAL=2;
+function ymd(t){const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function todayCount(){return (st.days&&st.days[ymd(Date.now())])||0;}
 function load(){try{const d=JSON.parse(localStorage.getItem(LS_KEY)||'{}');if(d&&typeof d==='object')st=Object.assign(st,d);}catch(e){}
   UNITS.forEach(u=>{ if(!st.u[u.id])st.u[u.id]={rank:1,clean:0,solved:0}; });}
 function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(st));}catch(e){}}
@@ -925,7 +929,7 @@ function toast(t){const e=document.createElement('div');e.className='toast';e.te
 function modal(html,btn,cb){const ov=document.createElement('div');ov.className='ov';
   ov.innerHTML='<div class="getbox">'+html+'<button class="btn gold" style="width:100%">'+(btn||'OK')+'</button></div>';
   document.body.appendChild(ov);ov.querySelector('button').onclick=()=>{ov.remove();cb&&cb();};}
-function pill(){$('pill-solved').textContent='解決 '+st.solved+'件';}
+function pill(){const n=todayCount();$('pill-solved').textContent=(n>=DAY_GOAL?'✅ ':'')+'きょう '+n+'／'+DAY_GOAL+'件　｜　解決 '+st.solved+'件';}
 
 function home(){
   cur=null; pill();
@@ -1113,10 +1117,12 @@ function finish(){
   cur.done=true;
   const s=st.u[cur.u.id], clean=(cur.miss===0&&cur.hint===0&&!(cur.rank>=3&&cur.stepwise));
   s.solved++; st.solved++;
+  if(!st.days||typeof st.days!=='object')st.days={}; const dk=ymd(Date.now()); st.days[dk]=(st.days[dk]||0)+1;
   let promo=false;
   if(clean && s.rank<4 && cur.rank===s.rank){ s.clean++; if(s.clean>=PROMOTE){s.rank++;s.clean=0;promo=true;} }
   const card = st.solved % CARD_EVERY===0;
   save(); pill(); render();
+  if(todayCount()===DAY_GOAL) toast('きょうの事件は'+DAY_GOAL+'件解決！ 冬の総まとめにもどって、理科・社会もやろう');
   if(clean && cur.rank===4) say('事件解決。答えは、すでに導き出されていた。あなたは、それを証明しただけです。');
   else if(!clean) say($('say').innerHTML+'<br>ミスがあっても、解決は解決です。つぎは一発でいきましょう。');
   const after=()=>{ if(card) giveCard(); };
