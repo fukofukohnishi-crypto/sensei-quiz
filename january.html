@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>者郎方無の事件ファイル｜算数</title>
+<style>
+:root{
+  --bg:#0b1020; --panel:#141b33; --panel2:#1b2443; --line:#2c3966;
+  --ink:#eef1fb; --sub:#a9b3d6; --gold:#e8c46a; --gold2:#ffdf8a;
+  --ok:#5fe0a0; --ng:#ff7a7a; --blue:#7fb2ff;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif}
+body{min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 18px 40px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.top a{color:var(--sub);text-decoration:none;font-size:.9rem}
+.top h1{margin:0;font-size:1.25rem;letter-spacing:.06em;color:var(--gold2)}
+.top .sp{flex:1}
+.pill{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.85rem;color:var(--sub)}
+
+/* 2カラム：左に方無、右に事件 */
+.grid{display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:start}
+.side{position:sticky;top:12px}
+.hm{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.hm .ph{height:300px;background:#1a2140 center top/cover no-repeat;position:relative}
+.hm .ph .emo{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:5rem}
+.hm .nm{padding:10px 14px 0;font-weight:800;color:var(--gold2);letter-spacing:.1em}
+.hm .nm small{display:block;color:var(--sub);font-weight:500;letter-spacing:0;font-size:.78rem}
+.bubble{margin:10px 12px 14px;background:#fffaf0;color:#2a2016;border-radius:14px;padding:12px 14px;
+  font-size:1.02rem;line-height:1.75;position:relative;min-height:3.5em}
+.bubble:before{content:"";position:absolute;top:-9px;left:28px;border:9px solid transparent;border-top:0;border-bottom-color:#fffaf0}
+.note{margin-top:12px;background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:10px 14px;
+  color:var(--sub);font-size:.86rem;line-height:1.7}
+
+/* ホーム */
+.hero{background:linear-gradient(135deg,#1c2550,#101631);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:14px}
+.hero h2{margin:0 0 6px;font-size:1.15rem;color:var(--gold2)}
+.hero p{margin:0;color:var(--sub);line-height:1.7;font-size:.93rem}
+.mix{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:800;font-size:1rem;background:var(--panel2);border:1px solid var(--line)}
+.btn.gold{background:linear-gradient(180deg,#f3d47e,#c99a35);color:#2a1c00;border:0}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.4;cursor:default}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.unit{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 15px;text-align:left;display:block;width:100%}
+.unit:hover{border-color:var(--gold)}
+.unit .h{display:flex;align-items:center;gap:8px}
+.unit .ic{font-size:1.5rem}
+.unit .t{font-weight:800;font-size:1.06rem}
+.unit .w{color:var(--sub);font-size:.78rem;margin-top:2px}
+.unit .rk{margin-top:10px;display:flex;align-items:center;gap:8px;font-size:.86rem}
+.rkb{border-radius:999px;padding:3px 10px;font-weight:800;font-size:.8rem;background:#24305c;color:var(--blue)}
+.rkb.r2{background:#1f3d36;color:var(--ok)} .rkb.r3{background:#3d3420;color:var(--gold2)} .rkb.r4{background:#4a2a44;color:#ff9ad5}
+.dots{letter-spacing:2px;color:var(--gold)}
+.stat{color:var(--sub);font-size:.8rem;margin-left:auto}
+
+/* 事件 */
+.file{background:#f6f0e2;color:#2b2419;border-radius:18px;padding:18px 20px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.file .no{font-size:.8rem;letter-spacing:.15em;color:#8a6d3b;font-weight:800}
+.file h3{margin:2px 0 10px;font-size:1.3rem}
+.file .story{font-size:1.1rem;line-height:1.95;margin:0 0 10px}
+.clues{margin:6px 0 10px;padding:10px 14px;background:#fff;border-radius:12px;border:1px solid #e6dcc4}
+.clues b{color:#8a6d3b;font-size:.85rem;letter-spacing:.1em}
+.clues ol{margin:6px 0 0;padding-left:1.4em;line-height:1.9;font-size:1.06rem}
+.goal{margin:8px 0 0;padding:10px 14px;background:#2b2419;color:#ffe9b0;border-radius:12px;font-weight:800;font-size:1.08rem;line-height:1.6}
+.goal:before{content:"🔍 知りたいこと　";color:#e8c46a;font-size:.85rem}
+
+.steps{margin-top:14px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 15px;margin-bottom:10px}
+.step.done{opacity:.85}
+.step .q{font-size:1.1rem;line-height:1.7;font-weight:700}
+.step .q .n{display:inline-block;min-width:1.8em;color:var(--gold2)}
+.step .ans{margin-top:4px;color:var(--ok);font-weight:800}
+.step .why{margin-top:6px;color:var(--sub);font-size:.95rem;line-height:1.7}
+.memo{background:#1d2547;border:1px dashed #4b5a96;border-radius:12px;padding:10px 14px;margin-bottom:10px;color:#cfd8ff;line-height:1.8}
+.memo b{color:var(--gold2)}
+
+.choose{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.choose button{text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:1.02rem;line-height:1.5}
+.choose button.ng{border-color:var(--ng);color:var(--ng)}
+.choose button.ok{border-color:var(--ok);color:var(--ok)}
+
+.inrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:1.2rem;font-weight:800}
+.box{min-width:84px;height:54px;border-radius:12px;border:2px solid var(--line);background:#0e1430;display:inline-flex;align-items:center;justify-content:center;
+  font-size:1.6rem;font-family:"SF Mono",ui-monospace,monospace;padding:0 10px;color:#fff}
+.box.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,196,106,.25)}
+.box.ok{border-color:var(--ok);color:var(--ok)} .box.ng{border-color:var(--ng);color:var(--ng)}
+.box:empty:before{content:"？";color:#46508a}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;max-width:360px}
+.pad button{height:58px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);font-size:1.5rem;font-weight:800}
+.pad button.go{background:linear-gradient(180deg,#f3d47e,#c99a35);color:#2a1c00;border:0;font-size:1.1rem}
+.tools{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+
+.ov{position:fixed;inset:0;background:rgba(5,8,20,.78);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.getbox{background:var(--panel);border:1px solid var(--gold);border-radius:20px;padding:22px;max-width:360px;width:100%;text-align:center}
+.getbox img{width:100%;border-radius:12px;margin-bottom:10px}
+.getbox .r{font-weight:900;margin-bottom:4px}
+.getbox .nm{font-weight:800;font-size:1.1rem;margin-bottom:14px}
+.getbox h4{margin:0 0 8px;color:var(--gold2);font-size:1.3rem}
+.getbox p{color:var(--sub);line-height:1.7;margin:0 0 14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222b52;border:1px solid var(--gold);padding:10px 18px;border-radius:12px;z-index:60}
+
+@media (max-width:860px){
+  .grid{grid-template-columns:1fr}
+  .side{position:static}
+  .hm{display:flex;align-items:stretch}
+  .hm .ph{width:120px;height:auto;min-height:150px;flex:none}
+  .hm .body{flex:1}
+  .note{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="/">← ホーム</a>
+    <h1>者郎方無の事件ファイル</h1>
+    <span class="sp"></span>
+    <span class="pill" id="pill-solved">解決 0件</span>
+  </div>
+  <div class="grid">
+    <div class="side">
+      <div class="hm">
+        <div class="ph" id="hm-ph"><div class="emo">🕵️</div></div>
+        <div class="body">
+          <div class="nm">者郎方無<small>超優等生・学園の名探偵</small></div>
+          <div class="bubble" id="say">事件ですね。</div>
+        </div>
+      </div>
+      <div class="note">📓 <b>推理ノート</b>に ①②③ と番号をつけて、式や筆算を書いてから答えを打とう。テストでも同じ書き方をすれば、どこでまちがえたかすぐわかる。</div>
+    </div>
+    <div id="main"></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================================
+   者郎方無の事件ファイル（1月テスト・算数の文章題）
+   - 文章題を「事件」にして、方無といっしょに段階をふんで解く
+   - 単元ごとに肩書き（助手→見習い探偵→探偵→名探偵）。上がるほど方無の手伝いがへる
+   - 問題の数字は毎回かわる（同じ形の問題で段階を上がるため。答えを覚えてしまわないように）
+   - 保存は jan_detective_v1。カードは全アプリ共通の sz_cards_v1 に入れる
+   ========================================================================= */
+const LS_KEY='jan_detective_v1';
+const LS_CARDS='sz_cards_v1';
+const CARD_EVERY=3;          /* 事件を3つ解決するごとにカード1枚 */
+const PROMOTE=2;             /* その肩書きで、手伝いなし・ミスなしの解決を2回で昇格 */
+const RANKS=['','助手','見習い探偵','探偵','名探偵'];
+const RANK_HELP=['',
+  '方無が推理の順番を言うので、計算して答える',
+  '「つぎに何を調べる？」を自分でえらんでから計算する',
+  '手がかりから順番を自分で考える（こまったらヒント）',
+  'ヒントなし。ひとりで解決する'];
+const RNAME=['','N','SR','SSR','R','伝説','神覚者','四天王','無限','禁呪','UR','UR+'];
+const RCOL=['','#aaa','#44ccff','#ff8800','#dd44ff','#ff2288','#ffd700','#66ffee','#ffffff','#7cff3a','#ff5544','#ff9a3c'];
+function rstar(r){return r>=10?'👑':'★'.repeat(Math.min(r,9));}
+
+function R(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const NAMES=['あおい','ゆうと','さくら','けん','みお','そうた','はると','ひな'];
+
+/* -------------------------------------------------------------------------
+   事件のひな形。gen() が毎回ちがう数字で事件を1つ作る。
+   steps の最後が「知りたいこと」の答え。
+   fields … 数を打つ欄（pre＝前の字、suf＝後の字）。choice … えらぶ問題
+   say … 正解したときの方無のことば。why … 2回まちがえたときに見せる考え方
+   noise … 「つぎに何を調べる？」でまぜる、事件に関係ないこと
+   ------------------------------------------------------------------------- */
+const UNITS=[
+ {id:'jikoku',name:'時こくと時間',ic:'⏰',where:'プレ第2回',tpl:[
+  ()=>{ const h=R(7,9), m=R(0,10)*5, d1=R(3,5)*5, d2=R(6,9)*5, d3=R(3,4)*5, t=d1+d2+d3;
+    const end=h*60+m+t, H=Math.floor(end/60), M=end%60;
+    return {title:'遅刻しなかった名探偵',
+      story:'方無は、学校へ行くとちゅうで図書館によることにした。',
+      clues:['午前'+h+'時'+m+'分に家を出た','図書館まで'+d1+'分歩いた','図書館で'+d2+'分しらべものをした','図書館から学校まで'+d3+'分歩いた'],
+      goal:'方無が学校に着いたのは、午前何時何分？',
+      noise:['図書館で何さつ本を読んだ？','学校から家まで何mある？'],
+      steps:[
+       {ask:'家を出てから学校に着くまで、全部で何分かかった？',fields:[{a:t,suf:'分'}],
+        say:'合わせて'+t+'分です。',why:d1+'＋'+d2+'＋'+d3+'＝'+t+'（分）'},
+       {ask:t+'分は、何時間何分？',fields:[{a:1,suf:'時間'},{a:t-60,suf:'分'}],
+        say:'60分で1時間。のこりは'+(t-60)+'分。',why:'1時間＝60分。'+t+'−60＝'+(t-60)+' だから 1時間'+(t-60)+'分'},
+       {ask:'学校に着いたのは、午前何時何分？',fields:[{pre:'午前',a:H,suf:'時'},{a:M,suf:'分'}],
+        say:'午前'+H+'時'+M+'分。事件解決です。',
+        why:'午前'+h+'時'+m+'分の1時間'+(t-60)+'分あと。分どうし '+m+'＋'+(t-60)+'＝'+(m+t-60)+(m+t-60>=60?'（60分をこえたので1時間くり上げる）':'')+' → 午前'+H+'時'+M+'分'}
+      ]};
+  },
+  ()=>{ const h1=R(8,10), m1=R(1,11)*5, h2=R(1,4), m2=R(0,11)*5;
+    const s=h1*60+m1, e=(h2+12)*60+m2, d=e-s;
+    return {title:'図書室の長い一日',
+      story:'図書室の時計がとまっていた。方無は、とまった時計のなぞを調べるために、ずっと図書室にいた。',
+      clues:['午前'+h1+'時'+m1+'分に図書室に入った','午後'+h2+'時'+m2+'分に図書室を出た'],
+      goal:'方無が図書室にいたのは、何時間何分？',
+      noise:['時計がとまったのは何時？','図書室に本は何さつある？'],
+      steps:[
+       {ask:'午後'+h2+'時'+m2+'分は、24時制で言うと何時何分？',fields:[{a:h2+12,suf:'時'},{a:m2,suf:'分'}],
+        say:'午後の時こくは、12をたすと24時制になります。'+(h2+12)+'時'+m2+'分。',why:'午後'+h2+'時 → '+h2+'＋12＝'+(h2+12)+'時'},
+       {ask:'図書室にいたのは、何時間何分？',fields:[{a:Math.floor(d/60),suf:'時間'},{a:d%60,suf:'分'}],
+        say:Math.floor(d/60)+'時間'+(d%60)+'分。事件解決です。',
+        why:(h2+12)+'時'+m2+'分 − '+h1+'時'+m1+'分。'+(m2<m1?'分がひけないので、1時間を60分にくずす：'+(h2+11)+'時'+(m2+60)+'分 − '+h1+'時'+m1+'分。':'')+'答えは '+Math.floor(d/60)+'時間'+(d%60)+'分'}
+      ]};
+  }]},
+
+ {id:'amari',name:'あまりのあるわり算',ic:'➗',where:'前期第1回',tpl:[
+  ()=>{ const k=R(4,7), q=R(5,9), r=R(1,k-1), n=k*q+r;
+    return {title:'長いすが足りない',
+      story:'全校集会の前、体育館で長いすをならべていた先生がこまっている。「何きゃく出せばいいんだ？」',
+      clues:['体育館にすわるのは'+n+'人','長いす1きゃくに'+k+'人ずつすわる'],
+      goal:'全員がすわるには、長いすは何きゃくいる？',
+      noise:['長いす1きゃくの長さは何m？','体育館のまどは何まい？'],
+      steps:[
+       {ask:n+'÷'+k+' は、いくつあまりいくつ？',fields:[{a:q},{pre:'あまり',a:r}],
+        say:q+'あまり'+r+'。ここで終わりではありません。',why:k+'×'+q+'＝'+(k*q)+'、'+n+'−'+(k*q)+'＝'+r+' → '+q+'あまり'+r},
+       {ask:'長いすは何きゃくいる？',fields:[{a:q+1,suf:'きゃく'}],
+        say:'あまった'+r+'人にも、長いすが1きゃくいります。'+(q+1)+'きゃく。事件解決です。',
+        why:'あまりの'+r+'人をすわらせるために、もう1きゃく。'+q+'＋1＝'+(q+1)}
+      ]};
+  },
+  ()=>{ let k,b,p,tot; do{ k=R(6,9); b=R(3,6); p=R(4,7); tot=k*b; }while(tot%p===0);
+    const q=Math.floor(tot/p), r=tot%p;
+    return {title:'あめの分け前',
+      story:'クラスのおたのしみ会。あめを同じ数ずつ分けることになった。あまったあめは、方無があずかる。',
+      clues:['あめは1ふくろに'+k+'こ入り','ふくろは'+b+'ふくろ',''+p+'人で同じ数ずつ分ける'],
+      goal:'1人何こになって、何こあまる？',
+      noise:['あめ1こは何円？','おたのしみ会は何時に始まる？'],
+      steps:[
+       {ask:'あめは全部で何こ？',fields:[{a:tot,suf:'こ'}],say:k+'こが'+b+'ふくろで'+tot+'こ。',why:k+'×'+b+'＝'+tot},
+       {ask:'1人何こになって、何こあまる？',fields:[{pre:'1人',a:q,suf:'こ'},{pre:'あまり',a:r,suf:'こ'}],
+        say:'1人'+q+'こ、あまり'+r+'こ。事件解決です。',why:tot+'÷'+p+'＝'+q+'あまり'+r}
+      ]};
+  }]},
+
+ {id:'ueki',name:'植木算',ic:'🌳',where:'後期第2回',tpl:[
+  ()=>{ const d=R(3,6), g=R(6,15), L=d*g;
+    return {title:'道ぞいの木',
+      story:'学園の前の道に、木が植えられた。何本植えたのか、記録が消えている。',
+      clues:['道の長さは'+L+'m','道の片がわに、はしからはしまで植えた','木と木の間は'+d+'mずつ'],
+      goal:'木は何本植えた？',
+      noise:['木1本の高さは何m？','道のはばは何m？'],
+      steps:[
+       {ask:'木と木の「間」は、いくつある？',fields:[{a:g,suf:'こ'}],say:L+'÷'+d+'＝'+g+'。間は'+g+'こ。',why:L+'÷'+d+'＝'+g},
+       {ask:'木は何本？',fields:[{a:g+1,suf:'本'}],
+        say:'はしからはしまで植えると、木は間より1本多い。'+(g+1)+'本。事件解決です。',
+        why:'1列で両はしにも植えるとき、木の数＝間の数＋1。'+g+'＋1＝'+(g+1)}
+      ]};
+  },
+  ()=>{ const t=R(10,20), n=R(5,12), o=R(1,3), tot=t*n-o*(n-1);
+    return {title:'つながったテープ',
+      story:'かざりつけ用のテープが、1本につながっていた。いったい何cmあるのか。',
+      clues:['テープ1本の長さは'+t+'cm','テープは'+n+'本','のりしろ'+o+'cmずつ重ねてつないだ'],
+      goal:'つないだテープ全体の長さは何cm？',
+      noise:['テープは何色？','のりは何本使った？'],
+      steps:[
+       {ask:'テープの長さを全部たすと何cm？',fields:[{a:t*n,suf:'cm'}],say:t+'cmが'+n+'本で'+(t*n)+'cm。',why:t+'×'+n+'＝'+(t*n)},
+       {ask:'のりしろ（つなぎ目）は、いくつある？',fields:[{a:n-1,suf:'こ'}],say:'つなぎ目はテープより1つ少ない。'+(n-1)+'こ。',why:n+'本をつなぐと、つなぎ目は'+n+'−1＝'+(n-1)+'こ'},
+       {ask:'全体の長さは何cm？',fields:[{a:tot,suf:'cm'}],
+        say:tot+'cm。重なったぶんをひくのがポイントです。事件解決。',why:(t*n)+'−'+o+'×'+(n-1)+'＝'+(t*n)+'−'+(o*(n-1))+'＝'+tot}
+      ]};
+  },
+  ()=>{ const d=R(2,5), g=R(8,20), L=d*g;
+    return {title:'池のまわりのくい',
+      story:'中庭の池のまわりに、くいが打たれていた。ぐるっと一周、同じ間かくで。',
+      clues:['池のまわりの長さは'+L+'m','くいとくいの間は'+d+'mずつ','池のまわりを一周している'],
+      goal:'くいは何本ある？',
+      noise:['池の深さは何m？','池に魚は何びき？'],
+      steps:[
+       {ask:'くいとくいの「間」は、いくつある？',fields:[{a:g,suf:'こ'}],say:L+'÷'+d+'＝'+g+'。間は'+g+'こ。',why:L+'÷'+d+'＝'+g},
+       {ask:'くいは何本？',fields:[{a:g,suf:'本'}],
+        say:'ぐるっと一周だと、くいの数と間の数は同じ。'+g+'本。事件解決です。',why:'円のように一周するとき、くいの数＝間の数'}
+      ]};
+  }]},
+
+ {id:'wasa',name:'和差算',ic:'⚖️',where:'後期第3回',tpl:[
+  ()=>{ const x=R(20,60)*10, D=R(5,30)*10, S=2*x+D;
+    return {title:'おこづかいのなぞ',
+      story:'兄弟が、それぞれのおこづかいをないしょにしている。でも、方無には手がかりがある。',
+      clues:['兄と弟のおこづかいは、合わせて'+S+'円','兄は弟より'+D+'円多い'],
+      goal:'兄のおこづかいは何円？',
+      noise:['2人は何を買った？','おこづかいは何か月ぶん？'],
+      steps:[
+       {ask:'弟のぶんを兄と同じにすると、2人の合計は何円になる？',fields:[{a:S+D,suf:'円'}],
+        say:'少ないほうに'+D+'円たして、大きいほうにそろえました。'+(S+D)+'円。',why:'線分図で、弟のぶんに'+D+'円をたす。'+S+'＋'+D+'＝'+(S+D)},
+       {ask:'兄のおこづかいは何円？',fields:[{a:x+D,suf:'円'}],
+        say:'兄2人ぶんが'+(S+D)+'円だから、半分の'+(x+D)+'円。事件解決です。',why:(S+D)+'÷2＝'+(x+D)}
+      ]};
+  },
+  ()=>{ const x=R(25,35), D=R(1,6)*2, avg=x+D/2;
+    return {title:'体重計のひみつ',
+      story:'保健室の記録ノートに、兄弟の体重のメモがのこっていた。数字が少ししか書いていない。',
+      clues:['兄と弟の体重の平均は'+avg+'kg','兄は弟より'+D+'kg重い'],
+      goal:'兄の体重は何kg？',
+      noise:['2人の身長は何cm？','保健室の体重計は何台？'],
+      steps:[
+       {ask:'2人の体重を合わせると何kg？',fields:[{a:avg*2,suf:'kg'}],say:'平均×人数＝合計。'+(avg*2)+'kg。',why:avg+'×2＝'+(avg*2)},
+       {ask:'弟を兄と同じ重さにすると、合計は何kg？',fields:[{a:avg*2+D,suf:'kg'}],say:(avg*2)+'＋'+D+'＝'+(avg*2+D)+'kg。',why:'弟のぶんに'+D+'kgたして、兄にそろえる'},
+       {ask:'兄の体重は何kg？',fields:[{a:x+D,suf:'kg'}],say:(x+D)+'kg。事件解決です。',why:(avg*2+D)+'÷2＝'+(x+D)}
+      ]};
+  }]},
+
+ {id:'bunpai',name:'分配算',ic:'🧮',where:'後期第6回',tpl:[
+  ()=>{ const x=R(6,20), m=R(2,4), T=x*(m+1);
+    return {title:'ビー玉の山分け',
+      story:'姉妹がビー玉を分けた。姉は「わたしのほうが多いのは当然よ」と言っている。',
+      clues:['ビー玉は全部で'+T+'こ','姉のぶんは、妹のぶんの'+m+'倍'],
+      goal:'姉のビー玉は何こ？',
+      noise:['ビー玉1こは何g？','2人は何さいちがい？'],
+      steps:[
+       {ask:'全部のビー玉は、妹のぶんの何こ分？',fields:[{a:m+1,suf:'こ分'}],say:'妹が1こ分、姉が'+m+'こ分。合わせて'+(m+1)+'こ分。',why:'1＋'+m+'＝'+(m+1)},
+       {ask:'妹のビー玉は何こ？',fields:[{a:x,suf:'こ'}],say:T+'÷'+(m+1)+'＝'+x+'こ。',why:T+'÷'+(m+1)+'＝'+x},
+       {ask:'姉のビー玉は何こ？',fields:[{a:x*m,suf:'こ'}],say:(x*m)+'こ。事件解決です。',why:x+'×'+m+'＝'+(x*m)}
+      ]};
+  },
+  ()=>{ const x=R(8,25), m=R(2,3), e=R(2,9), A=m*x+e, T=A+x;
+    return {title:'2つの箱のカード',
+      story:'AとBの2つの箱に、学園のカードがしまってあった。箱にはメモが1まいだけ。',
+      clues:['カードは2つの箱で合わせて'+T+'まい','Aの箱は、Bの箱の'+m+'倍より'+e+'まい多い'],
+      goal:'Bの箱には何まい入っている？',
+      noise:['箱の大きさは何cm？','カードはだれのもの？'],
+      steps:[
+       {ask:'Aから、多いぶんの'+e+'まいをのぞくと、合計は何まい？',fields:[{a:T-e,suf:'まい'}],say:T+'−'+e+'＝'+(T-e)+'まい。これで「何倍」だけの形になりました。',why:T+'−'+e+'＝'+(T-e)},
+       {ask:'それは、Bの何こ分？',fields:[{a:m+1,suf:'こ分'}],say:'Aが'+m+'こ分、Bが1こ分。'+(m+1)+'こ分。',why:m+'＋1＝'+(m+1)},
+       {ask:'Bの箱には何まい？',fields:[{a:x,suf:'まい'}],say:x+'まい。事件解決です。',why:(T-e)+'÷'+(m+1)+'＝'+x}
+      ]};
+  }]},
+
+ {id:'shuki',name:'周期算',ic:'🔁',where:'後期第11回',tpl:[
+  ()=>{ const C=shuffle(['赤','青','黄','白','緑']).slice(0,3);
+    const P=pick([[0,1,1,2],[0,0,1,2],[0,1,2,2],[0,1,2,1],[0,1,2,0,1],[0,0,1,2,2]]).map(i=>C[i]);
+    const L=P.length, n=R(21,63), q=Math.floor(n/L), r=n%L, ans=P[(r===0?L:r)-1];
+    return {title:'ろうかのタイル',
+      story:'ろうかのタイルが、きまった順にくり返しならんでいる。'+n+'番目のタイルの下に、なにかがかくされているらしい。',
+      clues:['はしから順に、'+P.join('・')+'、'+P.join('・')+'、……とくり返しならんでいる'],
+      goal:'はしから'+n+'番目のタイルは何色？',
+      noise:['タイル1まいの大きさは？','ろうかの長さは何m？'],
+      steps:[
+       {ask:'何まいで1組（1つのくり返し）になっている？',fields:[{a:L,suf:'まい'}],say:P.join('・')+' の'+L+'まいで1組です。',why:P.join('・')+' で'+L+'まい'},
+       {ask:n+'÷'+L+' は、いくつあまりいくつ？',fields:[{a:q},{pre:'あまり',a:r}],say:q+'組と、あまり'+r+'まい。',why:L+'×'+q+'＝'+(L*q)+'、'+n+'−'+(L*q)+'＝'+r},
+       {ask:n+'番目のタイルは何色？',choice:{opts:shuffle([...new Set(P)]),a:ans},
+        say:(r===0?'あまり0は、組のさいごのタイル。':'あまり'+r+'だから、組の'+r+'番目。')+ans+'です。事件解決。',
+        why:(r===0?'わりきれたときは、'+q+'組目のさいご（'+L+'番目）＝'+ans:q+'組のあと、つぎの組の'+r+'番目＝'+ans)}
+      ]};
+  },
+  ()=>{ const C=shuffle(['赤','青','黄','白']).slice(0,3);
+    const P=pick([[0,1,0,2],[0,1,1,2],[0,0,1,2,1],[0,1,2,0,0]]).map(i=>C[i]);
+    const L=P.length, c=C[0], k=P.filter(x=>x===c).length, n=R(22,60), q=Math.floor(n/L), r=n%L;
+    const ex=P.slice(0,r).filter(x=>x===c).length, tot=q*k+ex;
+    return {title:'ビーズのブレスレット',
+      story:'ビーズが'+P.join('・')+'の順にくり返し、ひもに通されている。はしから'+n+'こまでが、ぬすまれたぶんだ。',
+      clues:['ビーズは '+P.join('・')+' の順にくり返している','はしから'+n+'こ目まで'],
+      goal:'はしから'+n+'こ目までに、'+c+'のビーズは何こある？',
+      noise:['ビーズ1この重さは？','ひもの長さは何cm？'],
+      steps:[
+       {ask:n+'÷'+L+' は、いくつあまりいくつ？',fields:[{a:q},{pre:'あまり',a:r}],say:L+'こで1組。'+q+'組と、あまり'+r+'こ。',why:n+'÷'+L+'＝'+q+'あまり'+r},
+       {ask:'1組の中に、'+c+'は何こ？',fields:[{a:k,suf:'こ'}],say:'1組に'+k+'こ。',why:P.join('・')+' の中の'+c+'を数える'},
+       {ask:q+'組ぶんで、'+c+'は何こ？',fields:[{a:q*k,suf:'こ'}],say:k+'×'+q+'＝'+(q*k)+'こ。',why:k+'×'+q+'＝'+(q*k)},
+       {ask:n+'こ目までに、'+c+'は全部で何こ？',fields:[{a:tot,suf:'こ'}],
+        say:(r?'あまりの'+r+'こ（'+P.slice(0,r).join('・')+'）の中に'+c+'が'+ex+'こ。':'あまりは0なので、たすものはありません。')+'全部で'+tot+'こ。事件解決です。',
+        why:(q*k)+'こ'+(r?'に、あまりの'+r+'こ（'+P.slice(0,r).join('・')+'）の中の'+ex+'こをたす':'（あまり0）')+' → '+tot+'こ'}
+      ]};
+  }]},
+
+ {id:'suiri',name:'条件整理と推理',ic:'🔎',where:'前期第10回',tpl:[
+  ()=>{ const [a,b,c,d]=shuffle(NAMES).slice(0,4); /* 高い順に a,b,c,d */
+    const st=shuffle([d+'「わたしは、'+c+'より低い」', c+'「わたしは、'+a+'より低い」', b+'「わたしは1番高くはないけど、'+c+'よりは高い」']);
+    return {title:'身長くらべ事件',
+      story:'4人が身長について話している。同じ身長の人はいない。だれが何番目か、方無はすぐにわかったらしい。',
+      clues:st, goal:'身長が2番目に高いのはだれ？',
+      noise:['4人の体重の順番は？','4人は何組？'],
+      steps:[
+       {ask:a+'・'+c+'・'+d+' の3人を、高い順にならべると？',choice:{opts:shuffle([a+' → '+c+' → '+d, d+' → '+c+' → '+a, c+' → '+a+' → '+d]),a:a+' → '+c+' → '+d},
+        say:d+'は'+c+'より低い、'+c+'は'+a+'より低い。だから '+a+' → '+c+' → '+d+'。',why:'「〜より低い」を1つずつならべる'},
+       {ask:b+'が入るのはどこ？',choice:{opts:shuffle([a+'と'+c+'の間',a+'より上（1番）',c+'と'+d+'の間',d+'より下（4番）']),a:a+'と'+c+'の間'},
+        say:b+'は'+c+'より高い。でも1番ではない。だから'+a+'と'+c+'の間です。',why:'「'+c+'より高い」と「1番ではない」の2つの条件を両方みたす場所'},
+       {ask:'身長が2番目に高いのはだれ？',choice:{opts:shuffle([a,b,c,d]),a:b},say:a+' → '+b+' → '+c+' → '+d+'。2番目は'+b+'。事件解決です。',why:a+' → '+b+' → '+c+' → '+d}
+      ]};
+  },
+  ()=>{ const [a,b,c,d]=shuffle(NAMES).slice(0,4); /* 着いた順に a,b,c,d */
+    const st=shuffle([c+'「わたしは、'+a+'よりあとに着いた」', d+'「わたしは、'+c+'よりあとだった」', b+'「わたしは1番ではないけど、'+c+'より先に着いた」']);
+    return {title:'いちばん乗りはだれだ',
+      story:'朝の教室に、4人が1人ずつ着いた。同時に着いた人はいない。黒板に、だれかが落書きをしていった。',
+      clues:st, goal:'3番目に着いたのはだれ？',
+      noise:['落書きの絵は何？','4人の家はどこ？'],
+      steps:[
+       {ask:a+'・'+c+'・'+d+' の3人を、着いた順にならべると？',choice:{opts:shuffle([a+' → '+c+' → '+d, d+' → '+c+' → '+a, c+' → '+a+' → '+d]),a:a+' → '+c+' → '+d},
+        say:c+'は'+a+'よりあと、'+d+'は'+c+'よりあと。だから '+a+' → '+c+' → '+d+'。',why:'「〜よりあと」を1つずつならべる'},
+       {ask:b+'が入るのはどこ？',choice:{opts:shuffle([a+'と'+c+'の間',a+'より先（1番）',c+'と'+d+'の間',d+'よりあと（4番）']),a:a+'と'+c+'の間'},
+        say:b+'は'+c+'より先。でも1番ではない。だから'+a+'と'+c+'の間です。',why:'「'+c+'より先」と「1番ではない」の両方をみたす場所'},
+       {ask:'3番目に着いたのはだれ？',choice:{opts:shuffle([a,b,c,d]),a:c},say:a+' → '+b+' → '+c+' → '+d+'。3番目は'+c+'。事件解決です。',why:a+' → '+b+' → '+c+' → '+d}
+      ]};
+  }]},
+
+ {id:'baai',name:'場合の数',ic:'🌲',where:'後期第7回',tpl:[
+  ()=>{ const ds=shuffle([1,2,3,4,5,6,7,8,9]).slice(0,3).sort((x,y)=>x-y), cards=[0,...ds];
+    return {title:'金庫の番号',
+      story:'学園の古い金庫。番号は3けたの数で、4まいのカードのうち3まいをならべて作ったことだけがわかっている。',
+      clues:['カードは '+cards.join('・')+' の4まい','そのうち3まいをならべて、3けたの数を作った','同じカードは1回しか使えない'],
+      goal:'考えられる3けたの数は、全部で何通り？',
+      noise:['金庫の中身は何？','金庫の重さは何kg？'],
+      steps:[
+       {ask:'百の位に使えるカードは何まい？',fields:[{a:3,suf:'まい'}],say:'0は百の位に使えません。'+ds.join('・')+'の3まい。',why:'0から始まる数は3けたにならない'},
+       {ask:'百の位を1つ決めると、十の位に使えるカードは何まい？',fields:[{a:3,suf:'まい'}],say:'のこりの3まい（0もここでは使える）。',why:'4まいのうち1まいは百の位で使った'},
+       {ask:'十の位も決めると、一の位に使えるカードは何まい？',fields:[{a:2,suf:'まい'}],say:'のこり2まい。',why:'4まいのうち2まいを使った'},
+       {ask:'考えられる3けたの数は、全部で何通り？',fields:[{a:18,suf:'通り'}],say:'樹形図にすると、百の位1つにつき3×2＝6通り。それが3つで18通り。事件解決です。',why:'3×3×2＝18'}
+      ]};
+  },
+  ()=>{ const n=R(4,6), who=NAMES.slice(0,n);
+    return {title:'当番えらびの記録',
+      story:'クラスの係ノートに、当番のえらび方の記録がある。順番はつけずに、2人をえらぶ。',
+      clues:[who.join('・')+' の'+n+'人','この中から、当番を2人えらぶ（順番はつけない）'],
+      goal:'2人のえらび方は、全部で何通り？',
+      noise:['当番の仕事は何？','係ノートは何ページ？'],
+      steps:[
+       {ask:'1人目・2人目と順番をつけてえらぶと、何通り？',fields:[{a:n*(n-1),suf:'通り'}],say:'1人目が'+n+'通り、2人目が'+(n-1)+'通りで'+(n*(n-1))+'通り。',why:n+'×'+(n-1)+'＝'+(n*(n-1))},
+       {ask:'その数え方だと、同じ2人の組を何回ずつ数えている？',fields:[{a:2,suf:'回'}],say:'「'+who[0]+'・'+who[1]+'」と「'+who[1]+'・'+who[0]+'」は同じ組。2回ずつ数えています。',why:'順番をつけないので、AとB・BとAは同じ'},
+       {ask:'2人のえらび方は、全部で何通り？',fields:[{a:n*(n-1)/2,suf:'通り'}],say:(n*(n-1))+'÷2＝'+(n*(n-1)/2)+'通り。事件解決です。',why:(n*(n-1))+'÷2＝'+(n*(n-1)/2)}
+      ]};
+  }]}
+];
+
+/* ---------------------------- 保存 ---------------------------- */
+let st={u:{},solved:0,cardsGiven:0};
+function load(){try{const d=JSON.parse(localStorage.getItem(LS_KEY)||'{}');if(d&&typeof d==='object')st=Object.assign(st,d);}catch(e){}
+  UNITS.forEach(u=>{ if(!st.u[u.id])st.u[u.id]={rank:1,clean:0,solved:0}; });}
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(st));}catch(e){}}
+
+/* カードは sz_cards_v1 を全アプリで共有。ほかのアプリが書いた中身（answeredCount など）は消さない */
+let CARDS=[];
+async function loadCards(){try{const r=await fetch('/Cards.json');if(r.ok){const d=await r.json();if(Array.isArray(d))CARDS=d;}}catch(e){}}
+function readCol(){try{const d=JSON.parse(localStorage.getItem(LS_CARDS)||'{}');return (d&&typeof d==='object')?d:{};}catch(e){return {};}}
+function drawOne(col){
+  const pool=CARDS.filter(c=>c.series==='gakuen'); if(!pool.length)return null;
+  const r=Math.random()*100; let want;
+  if(r<50)want=1; else if(r<73)want=2; else if(r<88)want=3; else if(r<96)want=4; else if(r<97.5)want=10; else if(r<98)want=11; else want=5;
+  let list=pool.filter(c=>c.rarity===want);
+  if(want>=4){const f=list.filter(c=>!col[c.id]);if(f.length)list=f;}
+  if(!list.length)list=pool.filter(c=>c.rarity===1); if(!list.length)list=pool;
+  return list[Math.floor(Math.random()*list.length)];
+}
+function giveCard(){
+  const d=readCol(); const col=(d.collection&&typeof d.collection==='object')?d.collection:{};
+  let c=drawOne(col); if(c&&col[c.id]){const b=drawOne(col);if(b&&!col[b.id])c=b;}
+  if(!c)return;
+  const isNew=!col[c.id]; col[c.id]=(col[c.id]||0)+1; d.collection=col;
+  try{localStorage.setItem(LS_CARDS,JSON.stringify(d));}catch(e){}
+  const k=RCOL[c.rarity]||'#aaa';
+  modal((isNew?'<div style="color:'+k+';font-weight:900;letter-spacing:.2em;font-size:.76rem;margin-bottom:9px">NEW</div>':'')
+    +'<img src="'+esc(c.imgUrl||'')+'" alt="" style="border:3px solid '+k+'" onerror="this.style.display=\'none\'">'
+    +'<div class="r" style="color:'+k+'">'+rstar(c.rarity)+' '+RNAME[c.rarity]+'</div><div class="nm">'+esc(c.name)+'</div>','受けとる');
+}
+
+/* ---------------------------- 画面 ---------------------------- */
+const $=id=>document.getElementById(id);
+function say(t){$('say').innerHTML=t;}
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2200);}
+function modal(html,btn,cb){const ov=document.createElement('div');ov.className='ov';
+  ov.innerHTML='<div class="getbox">'+html+'<button class="btn gold" style="width:100%">'+(btn||'OK')+'</button></div>';
+  document.body.appendChild(ov);ov.querySelector('button').onclick=()=>{ov.remove();cb&&cb();};}
+function pill(){$('pill-solved').textContent='解決 '+st.solved+'件';}
+
+function home(){
+  cur=null; pill();
+  say('事件ですね。どの事件ファイルから調べますか。');
+  let h='<div class="hero"><h2>算数の文章題は、事件です</h2><p>手がかりを1つずつつないでいけば、答えは必ず見つかります。'
+   +'単元ごとに肩書きがあって、手伝いなし・ミスなしで'+PROMOTE+'回解決すると昇格。上がるほど、方無の手伝いがへります。'
+   +'事件を'+CARD_EVERY+'つ解決するごとにカードが1まい。</p>'
+   +'<div class="mix"><button class="btn gold" onclick="startMix()">🔀 いろいろな事件（単元をまぜる）</button></div></div>';
+  h+='<div class="units">';
+  UNITS.forEach(u=>{const s=st.u[u.id];
+    h+='<button class="unit" onclick="startUnit(\''+u.id+'\')"><div class="h"><span class="ic">'+u.ic+'</span><div><div class="t">'+u.name+'</div><div class="w">'+u.where+'</div></div></div>'
+      +'<div class="rk"><span class="rkb r'+s.rank+'">'+RANKS[s.rank]+'</span>'
+      +(s.rank<4?'<span class="dots">'+'●'.repeat(s.clean)+'○'.repeat(PROMOTE-s.clean)+'</span>':'<span class="dots">★</span>')
+      +'<span class="stat">解決 '+s.solved+'</span></div></button>';});
+  h+='</div>';
+  $('main').innerHTML=h;
+}
+
+/* ---------------------------- 事件 ---------------------------- */
+let cur=null, mixMode=false;
+function startUnit(id){mixMode=false;openCase(UNITS.find(u=>u.id===id));}
+function startMix(){mixMode=true;openCase(pick(UNITS));}
+function openCase(u){
+  const c=pick(u.tpl)();
+  cur={u, c, rank:st.u[u.id].rank, i:0, miss:0, hint:0, tries:0, chose:false, picked:null, vals:[], on:0, stepwise:false, shown:[], done:false};
+  cur.stepwise = cur.rank<=2;
+  say(pick(['事件ですね。','……事件の気配がします。','手がかりは、もうそろっています。'])+(cur.rank===1?'わたしが順番を言います。計算をおねがいします。':cur.rank===2?'つぎに何を調べるか、あなたが決めてください。':cur.rank===3?'順番は自分で考えてみてください。こまったらヒントを。':'名探偵どの、おまかせします。'));
+  render();
+}
+function step(){return cur.c.steps[cur.i];}
+function lastIdx(){return cur.c.steps.length-1;}
+
+function render(){
+  const c=cur.c, u=cur.u;
+  let h='<div class="file"><div class="no">事件ファイル No.'+(st.solved+1)+(mixMode?'':'　｜　'+u.name)+'　｜　'+RANKS[cur.rank]+'</div>'
+    +'<h3>「'+esc(c.title)+'」</h3><p class="story">'+esc(c.story)+'</p>'
+    +'<div class="clues"><b>手がかり</b><ol>'+c.clues.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>'
+    +'<div class="goal">'+esc(c.goal)+'</div></div>';
+  h+='<div class="steps">';
+  /* とき終わった段階 */
+  cur.shown.forEach((s,k)=>{h+='<div class="step done"><div class="q"><span class="n">'+'①②③④⑤'[s.k]+'</span>'+esc(s.ask)+'</div><div class="ans">→ '+esc(s.ans)+'</div>'+(s.why?'<div class="why">'+esc(s.why)+'</div>':'')+'</div>';});
+  if(cur.done){ h+=doneHtml(); }
+  else if(cur.stepwise){ h+=stepHtml(); }
+  else { h+=finalHtml(); }
+  h+='</div>';
+  $('main').innerHTML=h;
+  bindPad();
+}
+function fieldsHtml(fs){
+  return '<div class="inrow">'+fs.map((f,k)=>(f.pre?'<span>'+esc(f.pre)+'</span>':'')+'<span class="box'+(k===cur.on?' on':'')+'" data-k="'+k+'" onclick="focusF('+k+')">'+esc(cur.vals[k]||'')+'</span>'+(f.suf?'<span>'+esc(f.suf)+'</span>':'')).join('')+'</div>';
+}
+function padHtml(){
+  return '<div class="pad">'+[7,8,9,4,5,6,1,2,3].map(n=>'<button data-d="'+n+'">'+n+'</button>').join('')
+    +'<button data-d="bs">⌫</button><button data-d="0">0</button><button class="go" data-d="go">決定</button></div>';
+}
+function answerArea(s){
+  if(s.choice) return '<div class="choose">'+s.choice.opts.map(o=>'<button onclick="choose(this)" data-v="'+esc(o)+'">'+esc(o)+'</button>').join('')+'</div>';
+  return fieldsHtml(s.fields)+padHtml();
+}
+/* 見習い探偵：計算の前に「つぎに何を調べる？」をえらぶ（最後の段階はえらばない） */
+function nextOpts(){
+  const s=step(), later=cur.c.steps.slice(cur.i+1).map(x=>({t:x.ask,why:'それは、もう少しあとでわかります。先に調べることがあります。'}));
+  const noise=cur.c.noise.map(t=>({t,why:'それは、この事件には関係ありません。手がかりをもう一度見てください。'}));
+  const wrong=shuffle(later).slice(0,1).concat(shuffle(noise)).slice(0,2);
+  return shuffle([{t:s.ask,ok:true}].concat(wrong));
+}
+function stepHtml(){
+  const s=step(), n='①②③④⑤'[cur.i];
+  if(cur.rank===2 && cur.i<lastIdx() && !cur.chose){
+    if(!cur.opts)cur.opts=nextOpts();
+    return '<div class="step"><div class="q"><span class="n">'+n+'</span>つぎに調べるのは、どれ？</div><div class="choose">'
+      +cur.opts.map((o,k)=>'<button onclick="chooseNext('+k+')">'+esc(o.t)+'</button>').join('')+'</div></div>';
+  }
+  return '<div class="step"><div class="q"><span class="n">'+n+'</span>'+esc(s.ask)+'</div>'+answerArea(s)+'</div>';
+}
+function finalHtml(){
+  const s=cur.c.steps[lastIdx()];
+  let h='';
+  if(cur.hint>0){ h+='<div class="memo"><b>方無のメモ</b><br>'+cur.c.steps.slice(0,cur.hint).map((x,k)=>'①②③④⑤'[k]+' '+esc(x.ask)).join('<br>')+'</div>'; }
+  h+='<div class="step"><div class="q"><span class="n">？</span>'+esc(cur.c.goal)+'</div>'+answerArea(s)+'</div>';
+  if(cur.rank===3 && cur.hint<lastIdx()) h+='<div class="tools"><button class="btn ghost" onclick="useHint()">💡 ヒント（つぎに調べること）</button></div>';
+  return h;
+}
+function doneHtml(){
+  return '<div class="tools"><button class="btn gold" onclick="'+(mixMode?'startMix()':'startUnit(\''+cur.u.id+'\')')+'">つぎの事件へ →</button><button class="btn" onclick="home()">ファイル一覧</button></div>';
+}
+
+/* ---------------------------- 入力 ---------------------------- */
+function focusF(k){cur.on=k;render();}
+function bindPad(){
+  document.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>key(b.dataset.d));
+}
+function key(d){
+  if(!cur||cur.done)return;
+  const s=cur.stepwise?step():cur.c.steps[lastIdx()];
+  if(!s||s.choice)return;
+  if(cur.rank===2&&cur.stepwise&&cur.i<lastIdx()&&!cur.chose)return;
+  const k=cur.on, v=cur.vals[k]||'';
+  if(d==='bs'){cur.vals[k]=v.slice(0,-1);}
+  else if(d==='go'){return submit(s);}
+  else if(v.length<5){cur.vals[k]=(v==='0'?'':v)+d;}
+  render();
+}
+document.addEventListener('keydown',e=>{
+  if(!cur||cur.done)return;
+  if(/^[0-9]$/.test(e.key))key(e.key);
+  else if(e.key==='Backspace'){e.preventDefault();key('bs');}
+  else if(e.key==='Enter')key('go');
+  else if(e.key==='Tab'){e.preventDefault();const s=cur.stepwise?step():cur.c.steps[lastIdx()];if(s&&s.fields){cur.on=(cur.on+1)%s.fields.length;render();}}
+});
+function fmt(s){ if(s.choice)return s.choice.a;
+  return s.fields.map(f=>(f.pre||'')+f.a+(f.suf||'')).join(' '); }
+
+function submit(s){
+  for(let k=0;k<s.fields.length;k++){ if(!cur.vals[k]){cur.on=k;render();say('まだ空いているところがあります。');return;} }
+  const ok=s.fields.every((f,k)=>Number(cur.vals[k])===f.a);
+  judge(s,ok);
+}
+function choose(btn){
+  const s=cur.stepwise?step():cur.c.steps[lastIdx()];
+  const ok=btn.dataset.v===s.choice.a;
+  if(!ok)btn.classList.add('ng');
+  judge(s,ok,btn);
+}
+function chooseNext(k){
+  const o=cur.opts[k];
+  if(o.ok){cur.chose=true;cur.opts=null;say('そのとおり。では、それを求めましょう。');render();return;}
+  cur.miss++; say(o.why);
+  const bs=document.querySelectorAll('.choose button'); bs[k].classList.add('ng'); bs[k].disabled=true;
+}
+function useHint(){cur.hint++;say('メモを見てください。'+'①②③④⑤'[cur.hint-1]+'を先に求めると、道が開けます。');render();}
+
+function judge(s,ok){
+  const idx=cur.stepwise?cur.i:lastIdx(), n='①②③④⑤'[idx];
+  if(ok){
+    cur.tries=0;
+    if(cur.stepwise){
+      cur.shown.push({k:idx,ask:s.ask,ans:fmt(s)}); say(s.say);
+      if(cur.i>=lastIdx()) return finish();
+      cur.i++; cur.vals=[]; cur.on=0; cur.chose=false; render(); return;
+    }
+    cur.shown=cur.c.steps.map((x,k)=>({k,ask:x.ask,ans:fmt(x)})); say(s.say); return finish();
+  }
+  cur.tries++; cur.miss++;
+  if(cur.tries===1){
+    if(cur.stepwise) say('ちがいます。推理ノートの'+n+'を、もう一度見なおしましょう。');
+    else say('答えがちがいます。どこかで推理がずれています。もう一度だけ考えてみてください。');
+    if(!s.choice){cur.vals=[];cur.on=0;render();}
+    return;
+  }
+  /* 2回目のまちがい */
+  if(cur.stepwise){
+    cur.shown.push({k:idx,ask:s.ask,ans:fmt(s),why:'考え方：'+s.why});
+    say('推理がずれていたのは'+n+'です。考え方を書いておきます。');
+    cur.tries=0;
+    if(cur.i>=lastIdx()) return finish();
+    cur.i++; cur.vals=[]; cur.on=0; cur.chose=false; render(); return;
+  }
+  /* 探偵・名探偵：1つずつたどりなおす */
+  say('どこで推理がずれたのか、①から1つずつたどりましょう。');
+  cur.stepwise=true; cur.i=0; cur.tries=0; cur.vals=[]; cur.on=0; cur.chose=true; render();
+}
+
+function finish(){
+  cur.done=true;
+  const s=st.u[cur.u.id], clean=(cur.miss===0&&cur.hint===0&&!(cur.rank>=3&&cur.stepwise));
+  s.solved++; st.solved++;
+  let promo=false;
+  if(clean && s.rank<4 && cur.rank===s.rank){ s.clean++; if(s.clean>=PROMOTE){s.rank++;s.clean=0;promo=true;} }
+  const card = st.solved % CARD_EVERY===0;
+  save(); pill(); render();
+  if(clean && cur.rank===4) say('事件解決。答えは、すでに導き出されていた。あなたは、それを証明しただけです。');
+  else if(!clean) say($('say').innerHTML+'<br>ミスがあっても、解決は解決です。つぎは一発でいきましょう。');
+  const after=()=>{ if(card) giveCard(); };
+  if(promo) modal('<h4>🎖 昇格！</h4><p>「'+cur.u.name+'」で<br><b style="color:var(--gold2);font-size:1.2rem">'+RANKS[s.rank]+'</b> になりました。<br>'+RANK_HELP[s.rank]+'</p>','つづける',after);
+  else after();
+}
+
+/* ---------------------------- 起動 ---------------------------- */
+(function(){
+  const ph=$('hm-ph'), img=new Image();
+  img.onload=()=>{ph.style.backgroundImage='url(/img/teachers/sharohomu.webp)';};
+  img.onerror=()=>{ph.querySelector('.emo').style.display='flex';};
+  img.src='/img/teachers/sharohomu.webp';
+  load(); home(); loadCards();
+})();
+</script>
+</body>
+</html>
