@@ -17,7 +17,7 @@ body{min-height:100vh}
 button{font:inherit;color:inherit;cursor:pointer}
 .wrap{max-width:1180px;margin:0 auto;padding:18px 18px 40px}
 .top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.top a{color:var(--sub);text-decoration:none;font-size:.9rem}
+.top a{color:var(--sub);text-decoration:none;font-size:.9rem;white-space:nowrap}
 .top h1{margin:0;font-size:1.25rem;letter-spacing:.06em;color:var(--gold2)}
 .top .sp{flex:1}
 .pill{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.85rem;color:var(--sub)}
@@ -137,6 +137,10 @@ button{font:inherit;color:inherit;cursor:pointer}
   .hm .ph{width:120px;height:auto;min-height:150px;flex:none}
   .hm .body{flex:1}
   .note{display:none}
+  .top{flex-wrap:wrap}
+  .top h1{order:3;flex-basis:100%}
+  .top .sp{display:none}
+  .pill{margin-left:auto}
 }
 </style>
 </head>
@@ -936,8 +940,7 @@ function home(){
   say('事件ですね。どの事件ファイルから調べますか。');
   let h='<div class="hero"><h2>算数の文章題は、事件です</h2><p>手がかりを1つずつつないでいけば、答えは必ず見つかります。'
    +'単元ごとに肩書きがあって、手伝いなし・ミスなしで'+PROMOTE+'回解決すると昇格。上がるほど、方無の手伝いがへります。'
-   +'事件を'+CARD_EVERY+'つ解決するごとにカードが1まい。</p>'
-   +'<div class="mix"><button class="btn gold" onclick="startMix()">🔀 いろいろな事件（単元をまぜる）</button></div></div>';
+   +'事件を'+CARD_EVERY+'つ解決するごとにカードが1まい。</p></div>';
   h+='<div class="units">';
   UNITS.forEach(u=>{const s=st.u[u.id];
     h+='<button class="unit" onclick="startUnit(\''+u.id+'\')"><div class="h"><span class="ic">'+u.ic+'</span><div><div class="t">'+u.name+'</div><div class="w">'+u.where+'</div></div></div>'
