@@ -17,7 +17,7 @@ def hs(rows, line_after):
 def B(s):  # 問題文中の□を四角に
     return s.replace('□', '<span class="bx"></span>')
 
-SVG_CIRCLES = '''<svg viewBox="0 0 200 120" width="125"><g fill="none" stroke="#222" stroke-width="1.6">
+SVG_CIRCLES = '''<svg viewBox="0 0 200 120" width="170"><g fill="none" stroke="#222" stroke-width="1.6">
 <circle cx="60" cy="85" r="30"/><circle cx="120" cy="85" r="30"/><circle cx="90" cy="33" r="30"/></g>
 <g fill="#222"><circle cx="60" cy="85" r="2.5"/><circle cx="120" cy="85" r="2.5"/><circle cx="90" cy="33" r="2.5"/></g>
 <polygon points="60,85 120,85 90,33" fill="none" stroke="#c00" stroke-width="1.4" stroke-dasharray="4 3"/></svg>'''
@@ -40,7 +40,7 @@ def grid_shapes():
         g += '<polygon points="%s" fill="none" stroke="#222" stroke-width="1.8"/>' % P(pts, dx, dy)
         cx = ox + (sum(p[0] for p in pts) / 4 + dx) * s; cy = oy + (sum(p[1] for p in pts) / 4 + dy) * s
         g += '<text x="%d" y="%d" font-size="15" text-anchor="middle" dominant-baseline="middle">%s</text>' % (cx, cy, name)
-    return '<svg viewBox="0 0 %d %d" width="240">%s</svg>' % (ox * 2 + (W - 1) * s, oy * 2 + (H - 1) * s, g)
+    return '<svg viewBox="0 0 %d %d" width="320">%s</svg>' % (ox * 2 + (W - 1) * s, oy * 2 + (H - 1) * s, g)
 
 SVG_DICE = '''<svg viewBox="0 0 130 120" width="120"><g stroke="#222" stroke-width="1.6" fill="#fff">
 <polygon points="20,40 70,40 70,100 20,100"/><polygon points="20,40 45,15 95,15 70,40"/><polygon points="70,40 95,15 95,75 70,100"/></g>
@@ -152,7 +152,7 @@ SHEETS = [
          '24こ（3×4×2）', '15こ（5＋4＋3＋2＋1）', '8こ（かどの8こ）', '1こ（まん中の1こ）',
          '6（上の1の向かい）', '4（右へたおすと、左の面が上にくる。左は右の3の向かいで4）', '1（上のさいころの下は2→下のさいころの上は6→いちばん下は1）']),
 
- dict(t='平面図形（円・長方形・正方形・紙を切る）', tight=1, tag='前回 2(6)・3(3)・7：長方形を選ぶ 43.7%・紙を切る 36.8%・4.1%・0.3%', min='25分', qs=[
+ dict(t='平面図形（円・長方形・正方形・紙を切る）', tag='前回 2(6)・3(3)・7：長方形を選ぶ 43.7%・紙を切る 36.8%・4.1%・0.3%', min='25分', qs=[
    ('円', ['半径4cmの円の直径は何cm？', '直径10cmの円を、横に1列に3こ、すきまなくならべました。はしからはしまで何cm？'], 2),
    ('', [
        '<div class="row">' + SVG_CIRCLES + '<span>半径3cmの円が3こ、となりの円とくっついています。3つの円の中心を結んでできる三角形の、まわりの長さは何cm？</span></div>',
@@ -191,7 +191,7 @@ def sheet_html(i, sh):
         if lead: h += '<h2>%s</h2>' % lead
         h += '<div class="qs c%d">' % cols
         for it in items:
-            h += '<div class="q"><span class="qn">%s</span><div class="qt">%s</div><div class="ab">答え</div></div>' % (CIRC[n], it)
+            h += '<div class="q"><span class="qn">%s</span><div class="qt">%s</div></div>' % (CIRC[n], it)
             n += 1
         h += '</div>'
     return h + '</section>'
@@ -219,8 +219,8 @@ h1{font-size:17pt;margin:8px 0 2px}
 .tag{font-size:9pt;color:#555;margin-bottom:8px}
 h2{font-size:11.5pt;margin:12px 0 4px;border-left:5px solid #111;padding-left:6px}
 .qs{display:grid;gap:0 14px}.qs.c1{grid-template-columns:1fr}.qs.c2{grid-template-columns:1fr 1fr}.qs.c3{grid-template-columns:1fr 1fr 1fr}
-.q{display:flex;gap:6px;padding:6px 0 4px;border-bottom:1px dotted #bbb;min-height:62px;font-size:11.5pt;line-height:1.65;position:relative}
-.qs.c1 .q{min-height:62px}
+.q{display:flex;gap:6px;padding:9px 0 9px;border-bottom:1px dotted #bbb;min-height:0;font-size:11.5pt;line-height:1.65;position:relative}
+.qs.c1 .q{min-height:0}
 .qn{font-weight:bold}
 .qt{flex:1}
 .ab{align-self:flex-end;border:1px solid #333;min-width:118px;height:28px;font-size:8pt;color:#777;padding:1px 4px;white-space:nowrap}
@@ -231,7 +231,7 @@ table.hs td{width:1.15em;text-align:center;padding:0}
 table.hs tr.ln td{border-bottom:1.6px solid #111}
 .row{display:flex;gap:10px;align-items:flex-start}
 .row svg{flex-shrink:0}
-.tight .q,.tight .qs.c1 .q{min-height:50px;font-size:11pt;line-height:1.5;padding:4px 0 3px}
+.tight .q,.tight .qs.c1 .q{font-size:11pt;line-height:1.5;padding:4px 0 3px}
 .tight h2{margin:8px 0 2px}
 .ans h3{font-size:11pt;margin:10px 0 2px}
 ol.al{list-style:none;margin:0;padding:0;columns:2;font-size:9.5pt;line-height:1.55}
