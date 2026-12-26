@@ -113,6 +113,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .box:empty:before{content:"？";color:#46508a}
 .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;max-width:360px}
 .pad button{height:58px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);font-size:1.5rem;font-weight:800}
+.pad button.wide{grid-column:1/-1}
+.dt{border-collapse:collapse;margin:12px 0 0;font-size:1.05rem;background:#fff}
+.dt th,.dt td{border:1.5px solid #8a6d3b;padding:6px 12px;text-align:center;min-width:52px}
+.dt th{background:#efe2c4}
+.dt td.q{color:#c0392b;font-weight:900}
 .pad button.go{background:linear-gradient(180deg,#f3d47e,#c99a35);color:#2a1c00;border:0;font-size:1.1rem}
 .tools{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 
@@ -326,6 +331,210 @@ const UNITS=[
         say:'×は−より先に計算するので、'+pay+'−'+pr+'×'+b+'。',why:'代金（'+pr+'×'+b+'）をはらったお金からひく'},
        {plan:'式を計算する',ask:pay+'−'+pr+'×'+b+' は？',fields:[{a:a,suf:'円'}],
         say:pay+'−'+(pr*b)+'＝'+a+'円。事件解決です。',why:pr+'×'+b+'＝'+(pr*b)+'を先に。'+pay+'−'+(pr*b)+'＝'+a}
+      ]};
+  },
+  ()=>{ const A=R(10,40)*10, B=pick([200,400,600,800]), h=B/2, a=A+h;
+    return {title:'おこづかいの半分',
+      text:'まいさんは〔'+A+'円〕持っていました。おばあちゃんから、おこづかいを〔'+B+'円〕もらったので、その'+B+'円を〔弟と半分ずつ〕分けました。《まいさんの持っているお金は何円になりましたか。》',
+      goal:'まいさんのお金は何円になった？',
+      noise:['弟の年れいを調べる','おばあちゃんの家までの道のりを調べる'],
+      steps:[
+       {plan:'先に求めること（まいさんがもらった分）を考える',ask:'まいさんがもらったのは何円？',fields:[{a:h,suf:'円'}],
+        say:B+'円の半分で'+h+'円。',why:B+'÷2＝'+h},
+       {plan:'考えた順に、1つの式にまとめる',ask:'1つの式で表すと？',choice:{opts:shuffle([A+'＋'+B+'÷2','('+A+'＋'+B+')÷2',A+'＋'+B+'×2']),a:A+'＋'+B+'÷2'},
+        say:'÷は＋より先に計算するので、（　）はいりません。',why:'半分にするのは、もらった'+B+'円だけ。'+A+'円まで半分にしない'},
+       {plan:'式を計算する',ask:A+'＋'+B+'÷2 は？',fields:[{a:a,suf:'円'}],
+        say:A+'＋'+h+'＝'+a+'円。事件解決です。',why:B+'÷2＝'+h+'を先に。'+A+'＋'+h+'＝'+a}
+      ]};
+  },
+  ()=>{ const kids=pick([2,3,4]), each=R(2,4), pr=pick([5,6,8,9]), n=kids*each, pay=100, ch=pay-pr*n;
+    if(ch<=0) return UNITS.find(u=>u.id==='junjo').tpl[4]();
+    const used=pay-ch;
+    return {title:'ビー玉のおつり',
+      text:'〔'+kids+'人〕の子どもに、〔同じ数ずつ〕ビー玉を買ってあげました。〔1こ'+pr+'円〕のビー玉を何こか買い、〔'+pay+'円〕出したところ、おつりは〔'+ch+'円〕でした。《1人の子どもに買ってあげたビー玉は何こですか。》',
+      goal:'1人に買ってあげたビー玉は何こ？',
+      noise:['ビー玉の色を調べる','お店の名前を調べる'],
+      steps:[
+       {plan:'先に求めること（ビー玉に使ったお金）を考える',ask:'ビー玉に使ったのは何円？',fields:[{a:used,suf:'円'}],
+        say:pay+'円出して'+ch+'円もどったので、'+used+'円。',why:pay+'−'+ch+'＝'+used},
+       {plan:'買った数を出して人数で分ける。考えた順に1つの式にまとめる',ask:'1人分のこ数を求める式を、1つの式で表すと？',choice:{opts:shuffle(['('+pay+'−'+ch+')÷'+pr+'÷'+kids,pay+'−'+ch+'÷'+pr+'÷'+kids,'('+pay+'−'+ch+')×'+pr+'÷'+kids]),a:'('+pay+'−'+ch+')÷'+pr+'÷'+kids},
+        say:'ひき算を先にしたいので（　）。そのあと、1このねだんでわって、人数でわる。',why:'使ったお金÷1このねだん＝買った数。それを人数でわる'},
+       {plan:'式を計算する',ask:'1人に何こ？',fields:[{a:each,suf:'こ'}],
+        say:used+'÷'+pr+'＝'+n+'こ買って、'+n+'÷'+kids+'＝'+each+'こ。事件解決です。',why:used+'÷'+pr+'＝'+n+'、'+n+'÷'+kids+'＝'+each}
+      ]};
+  }]},
+
+ {id:'shikaku',name:'正方形と長方形',ic:'⬛',where:'前期第3回',tpl:[
+  ()=>{ let a,b; do{a=R(3,9);b=R(4,12);}while(a===b); const t=a+b;
+    return {title:'花だんのさく',
+      text:'たて〔'+a+'m〕、横〔'+b+'m〕の〔長方形〕の花だんのまわりに、さくをつけます。《さくは全部で何mいりますか。》',
+      goal:'さくは全部で何m？',
+      noise:['花だんの花の数を数える','さくの色を調べる'],
+      steps:[
+       {plan:'たてと横の長さを合計する',ask:'たて＋横は何m？',fields:[{a:t,suf:'m'}],say:a+'＋'+b+'＝'+t+'m。',why:a+'＋'+b+'＝'+t},
+       {plan:'2倍する（長方形のまわり＝(たて＋横)×2）',ask:'まわりの長さは何m？',fields:[{a:t*2,suf:'m'}],
+        say:'向かい合った辺は同じ長さなので、'+t+'×2＝'+(t*2)+'m。事件解決です。',why:'('+a+'＋'+b+')×2＝'+t+'×2＝'+(t*2)}
+      ]};
+  },
+  ()=>{ const a=R(2,6), b=R(a+1,9), P=(a+b)*2;
+    return {title:'まわりだけの手がかり',
+      text:'〔まわりの長さが'+P+'cm〕の〔長方形〕があります。この長方形の〔たては'+a+'cm〕です。《横の長さは何cmですか。》',
+      goal:'横の長さは何cm？',
+      noise:['長方形の色を調べる','長方形の広さを調べる'],
+      steps:[
+       {plan:'まわりを2でわって、たて＋横を出す（まわり＝(たて＋横)×2 の反対）',ask:'たて＋横は何cm？',fields:[{a:a+b,suf:'cm'}],
+        say:P+'÷2＝'+(a+b)+'cm。これが、たてと横1本ずつの合計です。',why:'まわりは、たてと横が2本ずつ。'+P+'÷2＝'+(a+b)},
+       {plan:'たての長さをひく',ask:'横の長さは何cm？',fields:[{a:b,suf:'cm'}],
+        say:(a+b)+'−'+a+'＝'+b+'cm。事件解決です。',why:(a+b)+'−'+a+'＝'+b}
+      ]};
+  },
+  ()=>{ const sd=R(3,9), P=sd*4;
+    return {title:'正方形のタイル',
+      text:'〔まわりの長さが'+P+'cm〕の〔正方形〕をかきました。この正方形の中に、〔1辺1cmの正方形のます〕をすきまなくしきつめます。《ますは何こいりますか。》',
+      goal:'ますは何こいる？',
+      noise:['ますの色を調べる','正方形をかいた紙の大きさを調べる'],
+      steps:[
+       {plan:'正方形は4本の辺が同じ長さ。まわりを4でわって1辺を出す',ask:'1辺は何cm？',fields:[{a:sd,suf:'cm'}],
+        say:P+'÷4＝'+sd+'cm。',why:'正方形のまわり＝1辺×4 なので、'+P+'÷4＝'+sd+'（4をかけない）'},
+       {plan:'広さは 1辺×1辺',ask:'ますは何こ？',fields:[{a:sd*sd,suf:'こ'}],
+        say:sd+'×'+sd+'＝'+(sd*sd)+'こ。事件解決です。',why:'1辺に'+sd+'こずつ、'+sd+'列ならぶ。'+sd+'×'+sd+'＝'+(sd*sd)}
+      ]};
+  },
+  ()=>{ let sd,a; do{sd=R(3,8);a=R(1,sd*2-1);}while(a===sd); const L=sd*4, b=sd*2-a;
+    return {title:'はり金の正方形',
+      text:'1本のはり金を〔あまりがないように〕おりまげて、〔1辺'+sd+'cmの正方形〕をつくりました。このはり金をのばして、こんどは〔たてが'+a+'cmの長方形〕をつくります。《横の長さは何cmにすればよいですか。》',
+      goal:'長方形の横は何cm？',
+      noise:['はり金の太さをはかる','はり金の重さをはかる'],
+      steps:[
+       {plan:'正方形のまわりから、はり金の長さを出す（1辺×4）',ask:'はり金は何cm？',fields:[{a:L,suf:'cm'}],say:sd+'×4＝'+L+'cm。',why:sd+'×4＝'+L},
+       {plan:'はり金の長さ＝長方形のまわり。2でわって、たて＋横を出す',ask:'長方形のたて＋横は何cm？',fields:[{a:sd*2,suf:'cm'}],say:L+'÷2＝'+(sd*2)+'cm。',why:L+'÷2＝'+(sd*2)},
+       {plan:'たての長さをひく',ask:'横は何cm？',fields:[{a:b,suf:'cm'}],say:(sd*2)+'−'+a+'＝'+b+'cm。事件解決です。',why:(sd*2)+'−'+a+'＝'+b}
+      ]};
+  }]},
+
+ {id:'hyo',name:'表とグラフ',ic:'📊',where:'前期第4回',tpl:[
+  ()=>{ const L=pick([['犬','ねこ','男','女','人'],['野球','サッカー','3年','4年','人'],['りんご','みかん','1組','2組','人']]);
+    let a,b,c,d; do{a=R(6,18);b=R(4,15);c=R(2,9);d=R(3,9);}while(a===b||c===d);
+    const C1=a+c, T=a+b+c+d, U=c, E=c+d, I=T-E, A=I-a, O=A+d;
+    return {title:'まだらの表',
+      text:'あるクラスで、〔'+L[0]+'〕と〔'+L[1]+'〕のどちらがすきかアンケートをしました。下の表は、その結果です。《表のア〜オに入る数をもとめなさい。（さいごにオを答える）》',
+      table:{head:['',L[2],L[3],'合計'],rows:[[L[0],a+'人','ア','イ'],[L[1],'ウ',d+'人','エ'],['合計',C1+'人','オ',T+'人']]},
+      goal:'オに入る数は？',
+      noise:['アンケートをした日を調べる','クラスの先生の名前を調べる'],
+      steps:[
+       {plan:'わかっている数が2つある列から。'+L[2]+'の列で、合計から'+L[0]+'をひいてウ',ask:'ウは何人？',fields:[{a:U,suf:'人'}],say:C1+'−'+a+'＝'+U+'人。',why:L[2]+'の合計'+C1+'から'+a+'をひく'},
+       {plan:L[1]+'の行で、ウと'+d+'をたしてエ',ask:'エは何人？',fields:[{a:E,suf:'人'}],say:U+'＋'+d+'＝'+E+'人。',why:U+'＋'+d+'＝'+E},
+       {plan:'合計の列で、全体からエをひいてイ',ask:'イは何人？',fields:[{a:I,suf:'人'}],say:T+'−'+E+'＝'+I+'人。',why:T+'−'+E+'＝'+I},
+       {plan:L[0]+'の行で、イから'+a+'をひいてア',ask:'アは何人？',fields:[{a:A,suf:'人'}],say:I+'−'+a+'＝'+A+'人。',why:I+'−'+a+'＝'+A},
+       {plan:L[3]+'の列で、アと'+d+'をたしてオ',ask:'オは何人？',fields:[{a:O,suf:'人'}],say:A+'＋'+d+'＝'+O+'人。全部うまりました。事件解決です。',why:A+'＋'+d+'＝'+O+'（たしかめ：'+C1+'＋'+O+'＝'+T+'）'}
+      ]};
+  },
+  ()=>{ const an=['イヌ','ウサギ','クマ','トラ','ネコ','パンダ','ペンギン','リス']; const v={};
+    let x,y,p,q,m; do{ m=R(2,4); p=R(1,4); q=R(1,5); const s2=p+q; const s1=s2*m; x=R(Math.max(1,s1-14),Math.min(14,s1-1)); y=s1-x; }while(y<1||y>14||x===y);
+    an.forEach(k=>v[k]=R(3,12)); v['イヌ']=x; v['ペンギン']=y; v['クマ']=p; v['リス']=q;
+    const s1=x+y, s2=p+q;
+    return {title:'すきな動物の調査',
+      text:'集まった子どもたちに、何の動物が〔1番すきか〕を聞きました。下の表は、その結果です。《イヌ・ペンギンが1番すきな人の数の合計は、クマ・リスが1番すきな人の数の合計の何倍ですか。》',
+      table:{head:['動物'].concat(an),rows:[['人数'].concat(an.map(k=>v[k]+'人'))]},
+      goal:'何倍？',
+      noise:['ウサギとトラの人数を調べる','いちばん少ない動物を調べる'],
+      steps:[
+       {plan:'イヌとペンギンの人数をたす',ask:'イヌ＋ペンギンは何人？',fields:[{a:s1,suf:'人'}],say:x+'＋'+y+'＝'+s1+'人。',why:x+'＋'+y+'＝'+s1},
+       {plan:'クマとリスの人数をたす',ask:'クマ＋リスは何人？',fields:[{a:s2,suf:'人'}],say:p+'＋'+q+'＝'+s2+'人。',why:p+'＋'+q+'＝'+s2},
+       {plan:'「何倍」は、わり算（くらべる数÷もとにする数）',ask:'何倍？',fields:[{a:m,suf:'倍'}],say:s1+'÷'+s2+'＝'+m+'倍。事件解決です。',why:'「クマ・リスの何倍」なので、クマ・リスの'+s2+'人がもと。'+s1+'÷'+s2+'＝'+m}
+      ]};
+  }]},
+
+ {id:'shiki',name:'□をもとめる式',ic:'🟦',where:'前期第5回',tpl:[
+  ()=>{ const a=pick([30,40,50,60,70,80,90]), n=R(2,5), r=R(2,30)*10, x=r+a*n;
+    return {title:'おかしの買いもの',
+      text:'きよし君は〔□円〕持っていましたが、〔1こ'+a+'円〕のおかしを〔'+n+'こ〕買ったので、のこりのお金が〔'+r+'円〕になりました。《□にあてはまる数をもとめなさい。》',
+      goal:'□は何円？',
+      noise:['おかしの名前を調べる','お店までの道のりを調べる'],
+      steps:[
+       {plan:'わからない数を□にして、文章の順に式をつくる',ask:'式はどれ？',choice:{opts:shuffle(['□−'+a+'×'+n+'＝'+r,'□＋'+a+'×'+n+'＝'+r,a+'×'+n+'−□＝'+r]),a:'□−'+a+'×'+n+'＝'+r},
+        say:'持っていた□円から、おかしの代金をひくと、のこりが'+r+'円。',why:'お金をつかうと、へる（ひき算）'},
+       {plan:'□のないところから計算する（おかしの代金）',ask:a+'×'+n+'は？',fields:[{a:a*n,suf:'円'}],say:a+'×'+n+'＝'+(a*n)+'円。',why:a+'×'+n+'＝'+(a*n)},
+       {plan:'さいごに□をもとめる（ひかれる数＝のこり＋ひいた数）',ask:'□は何円？',fields:[{a:x,suf:'円'}],say:r+'＋'+(a*n)+'＝'+x+'円。事件解決です。',why:'□−'+(a*n)+'＝'+r+' なので、□＝'+r+'＋'+(a*n)+'＝'+x}
+      ]};
+  },
+  ()=>{ let k,b,p,x,r,tot; do{k=pick([10,20,30]);b=R(2,5);p=R(3,9);x=R(2,9);tot=k*b;r=tot-p*x;}while(r<1||r>=60);
+    return {title:'おり紙の配りかた',
+      text:'1ふくろに〔おり紙が'+k+'まい〕入ったふくろを〔'+b+'ふくろ〕買ってきました。このおり紙を、〔'+p+'人〕の子どもに〔1人□まいずつ〕配ったところ、〔'+r+'まい〕のこりました。《□にあてはまる数をもとめなさい。》',
+      goal:'□は何まい？',
+      noise:['おり紙の色を調べる','ふくろのねだんを調べる'],
+      steps:[
+       {plan:'わからない数を□にして、文章の順に式をつくる',ask:'式はどれ？',choice:{opts:shuffle([k+'×'+b+'−'+p+'×□＝'+r,k+'×'+b+'−'+p+'÷□＝'+r,k+'×'+b+'＋'+p+'×□＝'+r]),a:k+'×'+b+'−'+p+'×□＝'+r},
+        say:'全部のおり紙から、配った分（'+p+'人に□まいずつ＝'+p+'×□）をひくと、のこりが'+r+'まい。',why:p+'人に□まいずつ配るので、'+p+'×□まい'},
+       {plan:'□のないところから計算する（全部のまい数）',ask:k+'×'+b+'は？',fields:[{a:tot,suf:'まい'}],say:k+'×'+b+'＝'+tot+'まい。',why:k+'×'+b+'＝'+tot},
+       {plan:'配った分（'+p+'×□）を出す（全部−のこり）',ask:p+'×□は？',fields:[{a:tot-r,suf:'まい'}],say:tot+'−'+r+'＝'+(tot-r)+'まい。',why:tot+'−'+p+'×□＝'+r+' なので、'+p+'×□＝'+tot+'−'+r+'＝'+(tot-r)},
+       {plan:'さいごに□をもとめる（人数でわる）',ask:'□は何まい？',fields:[{a:x,suf:'まい'}],say:(tot-r)+'÷'+p+'＝'+x+'まい。事件解決です。',why:(tot-r)+'÷'+p+'＝'+x}
+      ]};
+  },
+  ()=>{ const n=pick([3,4]), d=pick([2,3,4,5,10]), x=R(3,15); let ex=0; for(let i=1;i<n;i++)ex+=d*i; const T=x*n+ex;
+    const days=n===3?'1日目から3日目':'1日目から4日目';
+    return {title:'ふえていくページ',
+      text:'まいこさんは本を読むことにしました。〔1日目には□ページ〕読んで、2日目からは〔前の日よりも'+d+'ページずつ多く〕読みます。'+days+'までに〔全部で'+T+'ページ〕読みました。《1日目に読んだのは何ページですか。》',
+      goal:'1日目は何ページ？',
+      noise:['本の題名を調べる','読んだ時間を調べる'],
+      steps:[
+       {plan:'1日ずつ書き出す。'+n+'日目は1日目より何ページ多い？',ask:n+'日目は1日目より何ページ多い？',fields:[{a:d*(n-1),suf:'ページ'}],
+        say:'1日目□、2日目□＋'+d+'、…'+n+'日目は□＋'+(d*(n-1))+'。',why:d+'ずつ'+(n-1)+'回ふえる。'+d+'×'+(n-1)+'＝'+(d*(n-1))},
+       {plan:'□より多い分を、全部たす',ask:'2日目から'+n+'日目までの「多い分」の合計は？',fields:[{a:ex,suf:'ページ'}],
+        say:Array.from({length:n-1},(_,i)=>d*(i+1)).join('＋')+'＝'+ex+'ページ。',why:Array.from({length:n-1},(_,i)=>d*(i+1)).join('＋')+'＝'+ex},
+       {plan:'整理して、□を使った式にする',ask:'全部のページ数を表す式は？',choice:{opts:shuffle(['□×'+n+'＋'+ex,'□×'+n+'＋'+(d*(n-1)),'□＋'+ex]),a:'□×'+n+'＋'+ex},
+        say:'□が'+n+'こと、多い分'+ex+'。□×'+n+'＋'+ex+'。',why:'□＋□＋…（'+n+'こ）＝□×'+n+'。それに多い分'+ex+'をたす'},
+       {plan:'全部から多い分をひいて、□×'+n+'を出す',ask:'□×'+n+'は？',fields:[{a:x*n,suf:'ページ'}],say:T+'−'+ex+'＝'+(x*n)+'ページ。',why:T+'−'+ex+'＝'+(x*n)},
+       {plan:'さいごに□をもとめる（'+n+'でわる）',ask:'1日目は何ページ？',fields:[{a:x,suf:'ページ'}],say:(x*n)+'÷'+n+'＝'+x+'ページ。事件解決です。',why:(x*n)+'÷'+n+'＝'+x}
+      ]};
+  }]},
+
+ {id:'shosu',name:'小数',ic:'🔢',where:'前期第6・7回',tpl:[
+  ()=>{ let L,a,b; do{L=R(25,48);a=R(10,20);b=R(4,9);}while(L-a-b<2||(L-a)%10===0||(L-a-b)%10===0||L%10===0);
+    const D=x=>(x/10).toFixed(1);
+    return {title:'へっていくリボン',
+      text:'〔'+D(L)+'m〕のリボンがあります。このリボンを姉が〔'+D(a)+'m〕使い、そのあと妹が〔'+D(b)+'m〕使いました。《リボンはあと何mのこっていますか。》',
+      goal:'リボンはあと何m？',
+      noise:['リボンの色を調べる','リボンのはばをはかる'],
+      steps:[
+       {plan:'姉が使ったあとののこりを出す（小数点をそろえてひく）',ask:'姉が使ったあと、何m？',fields:[{a:(L-a)/10,suf:'m',dec:1}],say:D(L)+'−'+D(a)+'＝'+D(L-a)+'m。',why:'0.1が'+L+'こから'+a+'こをひく → '+(L-a)+'こ＝'+D(L-a)},
+       {plan:'妹が使った分をひく',ask:'のこりは何m？',fields:[{a:(L-a-b)/10,suf:'m',dec:1}],say:D(L-a)+'−'+D(b)+'＝'+D(L-a-b)+'m。事件解決です。',why:'0.1が'+(L-a)+'こから'+b+'こをひく → '+(L-a-b)+'こ＝'+D(L-a-b)}
+      ]};
+  },
+  ()=>{ let P,f,m,c,rest; do{P=pick([120,150,180]);f=pick([300,400,500]);m=pick([15,20,25,30,35]);c=pick([10,20,30]);rest=P-f/10-m-c;}while(rest<5);
+    const L=x=>String(Math.round(x)/100), fL=f/10;
+    return {title:'牛乳のゆくえ',
+      text:'よし子さんの家では、〔'+L(P)+'L入り〕の牛乳パックを毎日1パックずつ飲んでいます。お父さんが〔'+f+'mL〕、お母さんが〔'+L(m)+'L〕、よし子さんが〔'+L(c)+'L〕、お兄さんが〔のこり〕を飲みます。《お兄さんが毎日飲む牛乳は何Lですか。》',
+      goal:'お兄さんは何L？',
+      noise:['牛乳のねだんを調べる','冷蔵庫の大きさを調べる'],
+      steps:[
+       {plan:'単位をLにそろえる（1L＝1000mL なので 100mL＝0.1L）',ask:f+'mLは何L？',fields:[{a:fL/100,suf:'L',dec:1}],say:f+'mL＝'+L(fL)+'L。',why:'100mLが'+(f/100)+'こ → 0.1Lが'+(f/100)+'こ＝'+L(fL)+'L'},
+       {plan:'3人が飲む量をたす（小数点をそろえる）',ask:'3人で何L？',fields:[{a:(fL+m+c)/100,suf:'L',dec:1}],say:L(fL)+'＋'+L(m)+'＋'+L(c)+'＝'+L(fL+m+c)+'L。',why:L(fL)+'＋'+L(m)+'＋'+L(c)+'＝'+L(fL+m+c)},
+       {plan:'パックの量からひく',ask:'お兄さんは何L？',fields:[{a:rest/100,suf:'L',dec:1}],say:L(P)+'−'+L(fL+m+c)+'＝'+L(rest)+'L。事件解決です。',why:L(P)+'−'+L(fL+m+c)+'＝'+L(rest)}
+      ]};
+  },
+  ()=>{ const a=R(5,9), b=R(40,90)*10, c=R(3,8), A=a*100, C=c*100, T=A+b+C;
+    return {title:'図書館までの道のり',
+      text:'ひろし君は、家から図書館まで歩いて行きました。家を出て〔0.'+a+'km〕歩いたところに公園があったので、少し休けいしました。そのあと、公園から〔'+b+'m〕歩いたところに、〔図書館まであと0.'+c+'km〕というかんばんがありました。《家から図書館までは何mありますか。》',
+      goal:'家から図書館まで何m？',
+      noise:['休けいした時間を調べる','公園の広さを調べる'],
+      steps:[
+       {plan:'答えの単位（m）にそろえる。0.'+a+'kmは何m？（1km＝1000m なので 0.1km＝100m）',ask:'0.'+a+'kmは何m？',fields:[{a:A,suf:'m'}],say:'0.'+a+'km＝'+A+'m。',why:'0.1kmが'+a+'こ → 100mが'+a+'こ＝'+A+'m'},
+       {plan:'のこりの0.'+c+'kmも mにそろえる',ask:'0.'+c+'kmは何m？',fields:[{a:C,suf:'m'}],say:'0.'+c+'km＝'+C+'m。',why:'100mが'+c+'こ＝'+C+'m'},
+       {plan:'3つの道のりを全部たす',ask:'家から図書館まで何m？',fields:[{a:T,suf:'m'}],say:A+'＋'+b+'＋'+C+'＝'+T+'m。事件解決です。',why:A+'＋'+b+'＋'+C+'＝'+T}
+      ]};
+  },
+  ()=>{ let M,g; do{M=R(20,60);g=pick([8,10,12,14,16]);}while(M%10===0||(M-g/2)%10===0||(M+g/2)%10===0);
+    const D=x=>(x/10).toFixed(1), h=g/2;
+    return {title:'数直線の暗号',
+      text:'〔1目もりの大きさが0.1〕の数直線に、アとイの矢印があります。アとイは〔'+g+'目もり〕はなれていて、〔アとイのちょうど真ん中の数が'+D(M)+'〕です（アが左、イが右）。《アとイがさしている数は、それぞれいくつですか。》',
+      goal:'アとイがさしている数は？',
+      noise:['数直線の長さをはかる','矢印の色を調べる'],
+      steps:[
+       {plan:'真ん中からアまで（イまで）は、何目もりかを出す（はなれている目もりの半分）',ask:'真ん中からアまでは何目もり？',fields:[{a:h,suf:'目もり'}],say:g+'÷2＝'+h+'目もり。',why:'真ん中はちょうど半分。'+g+'÷2＝'+h},
+       {plan:'その目もりは、小数でいくつ分かを出す（1目もり＝0.1）',ask:h+'目もりは、いくつ？',fields:[{a:h/10,dec:1}],say:'0.1が'+h+'こで'+D(h)+'。',why:'0.1が'+h+'こ＝'+D(h)},
+       {plan:'真ん中から左へもどってア、右へ進んでイ',ask:'アとイは、それぞれいくつ？',fields:[{pre:'ア',a:(M-h)/10,dec:1},{pre:'イ',a:(M+h)/10,dec:1}],
+        say:'ア＝'+D(M)+'−'+D(h)+'＝'+D(M-h)+'、イ＝'+D(M)+'＋'+D(h)+'＝'+D(M+h)+'。事件解決です。',why:'ア＝'+D(M)+'−'+D(h)+'＝'+D(M-h)+'、イ＝'+D(M)+'＋'+D(h)+'＝'+D(M+h)}
       ]};
   }]},
 
@@ -579,7 +788,7 @@ function lastIdx(){return cur.c.steps.length-1;}
 function render(){
   const c=cur.c, u=cur.u;
   let h='<div class="file"><div class="no">事件ファイル No.'+(st.solved+1)+(mixMode?'':'　｜　'+u.name)+'　｜　'+RANKS[cur.rank]+'</div>'
-    +'<h3>「'+esc(c.title)+'」</h3><p class="story">'+mark(c.text)+'</p></div>';
+    +'<h3>「'+esc(c.title)+'」</h3><p class="story">'+mark(c.text)+'</p>'+tableHtml(c.table)+'</div>';
   h+='<div class="steps">';
   if(!cur.done && cur.rank===1) h+=planHtml();
   /* とき終わった段階 */
@@ -593,6 +802,8 @@ function render(){
   $('main').innerHTML=h;
   bindPad();
 }
+function tableHtml(t){ if(!t)return '';
+  return '<table class="dt"><tr>'+t.head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr>'+t.rows.map(r=>'<tr>'+r.map((x,k)=>'<'+(k?'td':'th')+(/^[ア-オ]$/.test(x)?' class="q"':'')+'>'+esc(x)+'</'+(k?'td':'th')+'>').join('')+'</tr>').join('')+'</table>'; }
 /* 問題文：〔 〕は手がかり（色を変える）、《 》は聞かれていること */
 function mark(t){return esc(t).replace(/〔(.*?)〕/g,(m,x)=>'<span class="clue'+(x.length<=10?' nw':'')+'">'+x+'</span>').replace(/《(.*?)》/g,'<span class="askq">$1</span>');}
 const NUM='①②③④⑤⑥';
@@ -608,13 +819,14 @@ function planHtml(){
 function fieldsHtml(fs){
   return '<div class="inrow">'+fs.map((f,k)=>(f.pre?'<span>'+esc(f.pre)+'</span>':'')+'<span class="box'+(k===cur.on?' on':'')+'" data-k="'+k+'" onclick="focusF('+k+')">'+esc(cur.vals[k]||'')+'</span>'+(f.suf?'<span>'+esc(f.suf)+'</span>':'')).join('')+'</div>';
 }
-function padHtml(){
+function padHtml(dec){
   return '<div class="pad">'+[7,8,9,4,5,6,1,2,3].map(n=>'<button data-d="'+n+'">'+n+'</button>').join('')
-    +'<button data-d="bs">⌫</button><button data-d="0">0</button><button class="go" data-d="go">決定</button></div>';
+    +(dec?'<button data-d=".">.</button><button data-d="0">0</button><button data-d="bs">⌫</button><button class="go wide" data-d="go">決定</button>'
+         :'<button data-d="bs">⌫</button><button data-d="0">0</button><button class="go" data-d="go">決定</button>')+'</div>';
 }
 function answerArea(s){
   if(s.choice) return '<div class="choose">'+s.choice.opts.map(o=>'<button onclick="choose(this)" data-v="'+esc(o)+'">'+esc(o)+'</button>').join('')+'</div>';
-  return fieldsHtml(s.fields)+padHtml();
+  return fieldsHtml(s.fields)+padHtml(s.fields.some(f=>f.dec));
 }
 /* 見習い探偵：計算の前に「つぎにすること」をえらぶ（最後の段階はえらばない） */
 function nextOpts(){
@@ -660,12 +872,14 @@ function key(d){
   const s=curStep(), k=cur.on, v=cur.vals[k]||'';
   if(d==='bs'){cur.vals[k]=v.slice(0,-1);}
   else if(d==='go'){return submit(s);}
-  else if(v.length<4){cur.vals[k]=(v==='0'?'':v)+d;}
+  else if(d==='.'){ if(!v.includes('.')) cur.vals[k]=(v||'0')+'.'; }
+  else if(v.length<5){cur.vals[k]=(v==='0'?'':v)+d;}
   render();
 }
 document.addEventListener('keydown',e=>{
   if(!cur||cur.done)return;
   if(/^[0-9]$/.test(e.key))key(e.key);
+  else if(e.key==='.'){const s=curStep();if(s&&s.fields&&s.fields.some(f=>f.dec))key('.');}
   else if(e.key==='Backspace'){e.preventDefault();key('bs');}
   else if(e.key==='Enter')key('go');
   else if(e.key==='Tab'){e.preventDefault();const s=curStep();if(s&&s.fields&&inputOpen()){cur.on=(cur.on+1)%s.fields.length;render();}}
@@ -675,7 +889,7 @@ function fmt(s){ if(s.choice)return '→ '+s.choice.a;
 
 function submit(s){
   for(let k=0;k<s.fields.length;k++){ if(!cur.vals[k]){cur.on=k;render();say('まだ空いているところがあります。');return;} }
-  const ok=s.fields.every((f,k)=>Number(cur.vals[k])===f.a);
+  const ok=s.fields.every((f,k)=>Math.abs(Number(cur.vals[k])-f.a)<1e-9);
   judge(s,ok);
 }
 function choose(btn){
