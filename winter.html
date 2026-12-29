@@ -407,8 +407,8 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
     <div class="plan" id="plan" style="display:none"></div>
     <div class="subjrow" id="subjrow"></div>
     <a class="mathcard" href="/january.html">
-      <img src="/img/teachers/sharohomu.webp" alt="" onerror="this.outerHTML='<span class=&quot;mi&quot;>🔍</span>'">
-      <span class="mt"><small>算数</small><b>者郎方無の事件ファイル</b><span>文章題を、方無といっしょに順番に解く</span></span>
+      <img src="/img/teachers/yabaiyatsu.webp" alt="" onerror="this.outerHTML='<span class=&quot;mi&quot;>💪</span>'">
+      <span class="mt"><small>算数</small><b>ヤバイヤツ先生の暗算トレーニング</b><span>1セット20問。紙を使わず、速く正確に</span></span>
       <span class="mg">ひらく →</span>
     </a>
     <div class="navrow">
@@ -850,11 +850,11 @@ function planRecord(q){
   dy[q.subj]=(dy[q.subj]||0)+1;
   savePlan();
 }
-/* 算数は january.html（者郎方無の事件ファイル）。jan_detective_v1 の days[日付] に、その日に解決した事件の数が入る */
-const MATH_GOAL=2;
+/* 算数は january.html（ヤバイヤツ先生の暗算トレーニング）。jan_anzan_v1 の days[日付] に、その日にやったセットの数が入る */
+const MATH_GOAL=3;
 const START_DAY='2026-12-27';      /* この日から始めた。はじめて開いた日に、あいさつを出す */
 const HELLO_KEY='win_hello_v1';
-function mathToday(t){ try{ const d=JSON.parse(localStorage.getItem('jan_detective_v1')||'{}'); return (d&&d.days&&d.days[t])||0; }catch(e){ return 0; } }
+function mathToday(t){ try{ const d=JSON.parse(localStorage.getItem('jan_anzan_v1')||'{}'); return (d&&d.days&&d.days[t])||0; }catch(e){ return 0; } }
 /* あいさつ。はじめて開いた日だけ特別なことばにして、あとは日によってかえる */
 const HELLO_LINES=['そうまくん、おはよう！きょうもいっしょにやろう。','そうまくん、きょうもよろしくね。','そうまくん、来たね！きょうのぶんはこれだけ。',
   'そうまくん、まってたよ。1つずつ片づけよう。','そうまくん、きょうもコツコツいこう。','そうまくん、きょうはどこまで進めるかな。'];
@@ -912,7 +912,7 @@ function renderPlan(){
     h+=row(false,'まちがい直し',['rika','shakai'].filter(s=>due[s]).map(s=>SUBJ[s].n+' '+due[s]+'問').join('・'),
       ['rika','shakai'].filter(s=>due[s]).map(s=>'<button class="btn sm warn" onclick="startReview(\''+s+'\')">'+SUBJ[s].n+'</button>').join(''));
   const m=mathToday(t);
-  h+=row(m>=MATH_GOAL,'算数　事件ファイル '+MATH_GOAL+'件',m?'きょう '+m+'件 解決':'者郎方無の事件ファイル',
+  h+=row(m>=MATH_GOAL,'算数　暗算 '+MATH_GOAL+'セット',m?'きょう '+m+'セットやった':'ヤバイヤツ先生の鬼コーチ（1セット20問）',
     '<a class="btn sm" href="/january.html">ひらく</a>');
   const md=(+t.slice(5,7))+'/'+(+t.slice(8)), wd='日月火水木金土'[new Date(Date.now()).getDay()];
   el.style.display='block';

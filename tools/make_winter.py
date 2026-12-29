@@ -77,11 +77,11 @@ const WEEKS=[
 """)
 
 # ---- 今週のめあて：算数（january.html）の行と、はじめの日のあいさつ ----
-rep_block("function renderPlan(){", "/* 11月版の専用カード。", r"""/* 算数は january.html（者郎方無の事件ファイル）。jan_detective_v1 の days[日付] に、その日に解決した事件の数が入る */
-const MATH_GOAL=2;
+rep_block("function renderPlan(){", "/* 11月版の専用カード。", r"""/* 算数は january.html（ヤバイヤツ先生の暗算トレーニング）。jan_anzan_v1 の days[日付] に、その日にやったセットの数が入る */
+const MATH_GOAL=3;
 const START_DAY='2026-12-27';      /* この日から始めた。はじめて開いた日に、あいさつを出す */
 const HELLO_KEY='win_hello_v1';
-function mathToday(t){ try{ const d=JSON.parse(localStorage.getItem('jan_detective_v1')||'{}'); return (d&&d.days&&d.days[t])||0; }catch(e){ return 0; } }
+function mathToday(t){ try{ const d=JSON.parse(localStorage.getItem('jan_anzan_v1')||'{}'); return (d&&d.days&&d.days[t])||0; }catch(e){ return 0; } }
 /* あいさつ。はじめて開いた日だけ特別なことばにして、あとは日によってかえる */
 const HELLO_LINES=['そうまくん、おはよう！きょうもいっしょにやろう。','そうまくん、きょうもよろしくね。','そうまくん、来たね！きょうのぶんはこれだけ。',
   'そうまくん、まってたよ。1つずつ片づけよう。','そうまくん、きょうもコツコツいこう。','そうまくん、きょうはどこまで進めるかな。'];
@@ -139,7 +139,7 @@ function renderPlan(){
     h+=row(false,'まちがい直し',['rika','shakai'].filter(s=>due[s]).map(s=>SUBJ[s].n+' '+due[s]+'問').join('・'),
       ['rika','shakai'].filter(s=>due[s]).map(s=>'<button class="btn sm warn" onclick="startReview(\''+s+'\')">'+SUBJ[s].n+'</button>').join(''));
   const m=mathToday(t);
-  h+=row(m>=MATH_GOAL,'算数　事件ファイル '+MATH_GOAL+'件',m?'きょう '+m+'件 解決':'者郎方無の事件ファイル',
+  h+=row(m>=MATH_GOAL,'算数　暗算 '+MATH_GOAL+'セット',m?'きょう '+m+'セットやった':'ヤバイヤツ先生の鬼コーチ（1セット20問）',
     '<a class="btn sm" href="/january.html">ひらく</a>');
   const md=(+t.slice(5,7))+'/'+(+t.slice(8)), wd='日月火水木金土'[new Date(Date.now()).getDay()];
   el.style.display='block';
@@ -348,11 +348,11 @@ rep("""    const chips=rs.length>1
 rep("+(cur?'　第'+cur+'回':'')+'</button>'", "+(cur?'<small>'+rlabel(s,cur)+'</small>':'')+'</button>'")
 rep("SUBJ[subj].n+' れんしゅう'+(r?'　第'+r+'回':'')", "SUBJ[subj].n+' れんしゅう'+(r?'　'+rlabel(subj,r):'')")
 
-# ---- 算数（者郎方無の事件ファイル）の入口を、理科・社会の下に置く（ホームからは外した。親の指摘）
+# ---- 算数（ヤバイヤツ先生の暗算トレーニング。前は者郎方無の事件ファイル）の入口を、理科・社会の下に置く（ホームからは外した。親の指摘）
 rep('<div class="subjrow" id="subjrow"></div>', """<div class="subjrow" id="subjrow"></div>
     <a class="mathcard" href="/january.html">
-      <img src="/img/teachers/sharohomu.webp" alt="" onerror="this.outerHTML='<span class=&quot;mi&quot;>🔍</span>'">
-      <span class="mt"><small>算数</small><b>者郎方無の事件ファイル</b><span>文章題を、方無といっしょに順番に解く</span></span>
+      <img src="/img/teachers/yabaiyatsu.webp" alt="" onerror="this.outerHTML='<span class=&quot;mi&quot;>💪</span>'">
+      <span class="mt"><small>算数</small><b>ヤバイヤツ先生の暗算トレーニング</b><span>1セット20問。紙を使わず、速く正確に</span></span>
       <span class="mg">ひらく →</span>
     </a>""")
 rep(".subjrow{display:grid;", """.mathcard{display:flex;align-items:center;gap:16px;background:var(--panel);border:1px solid rgba(232,196,106,.45);border-radius:18px;padding:14px 18px;margin:0 0 16px;color:inherit;text-decoration:none}
