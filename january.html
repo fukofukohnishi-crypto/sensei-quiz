@@ -134,7 +134,7 @@ button{font:inherit;color:inherit;cursor:pointer}
    ヤバイヤツ先生の暗算トレーニング（算数）
    - 1セット20問。紙を使わずに頭の中で計算して、答えを画面のキーで打つ
    - 答えの桁数まで打つと自動で採点。まちがえた問題はセットの最後にもう一度出る
-   - 段ごとに「目標タイム以内・まちがい1問以内」で合格して、次の段がひらく
+   - どの段からでも何回でもやってよい。「目標タイム以内・まちがい1問以内」で合格の印がつく
    - まちがえた問題と時間がかかった問題は「にがて」に入り、次の日から出しなおす
    - 保存は jan_anzan_v1。冬の総まとめ（winter.html）の「きょうやること」が days を読む
    - 前の「者郎方無の事件ファイル」（jan_detective_v1）は 2026-12 にいったんやめた。記録は消していない
@@ -158,8 +158,8 @@ function D(x){return String(Math.round(x*10)/10);}
 
 /* ---------------------------- 段（レベル） ----------------------------
    gen() は {q, a:[答え…]} を返す。q の中の □ が答えの欄（無ければ末尾に「＝□」を足す）
-   t は20問の目標タイム（秒） */
-const LEVELS=[
+   t は20問の目標タイム（秒）。ALL_LEVELS は作ってある段のぜんぶ、画面に出すのは USE の段だけ */
+const ALL_LEVELS=[
  {id:'kukur', name:'九九の逆', ex:'56÷7　□×8＝72', t:50, gen(){const a=R(2,9),b=R(2,9);
    return pick([()=>({q:a*b+'÷'+b,a:[a]}),()=>({q:'□×'+b+'＝'+a*b,a:[a]}),()=>({q:b+'×□＝'+a*b,a:[a]})])();}},
  {id:'hosu', name:'100・1000をつくる', ex:'100−37　1000−260', t:60, gen(){
@@ -221,6 +221,12 @@ const LEVELS=[
      ()=>{const a=pick([98,99,97,199,198]),b=R(12,89);return {q:a+'＋'+b,a:[a+b]};},
      ()=>{const a=R(120,300),b=pick([98,99,97]);return {q:a+'−'+b,a:[a-b]};}])();}},
 ];
+/* いま出す段と、その順番（受験とテストに大事な順。親と決めた）。はじめの CORE_N 個が「いちばん大事」。
+   ×11と2乗（sq）・小数（dec）は今は出さない（4年生でよく使う。もどすときは USE に足すだけ） */
+const USE=['kukur','amari','div','box','tani','add','sub','mul','kumi','hosu','kufu'];
+const CORE_N=5;
+const LEVELS=USE.map(id=>ALL_LEVELS.find(l=>l.id===id));
+const CORE=USE.slice(0,CORE_N);
 const LV=Object.fromEntries(LEVELS.map(l=>[l.id,l]));
 /* 段ごとに使えるキー（小数の段だけ「.」） */
 const DEC_LV={dec:1};
@@ -236,8 +242,11 @@ function load(){try{const d=JSON.parse(localStorage.getItem(LS_KEY)||'{}');if(d&
   LEVELS.forEach(l=>{ if(!st.lv[l.id])st.lv[l.id]={pass:false,best:0,plays:0}; });}
 function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(st));}catch(e){}}
 function todaySets(){return st.days[today()]||0;}
-function unlocked(i){return i===0||st.lv[LEVELS[i-1].id].pass||st.lv[LEVELS[i].id].plays>0;}
-function nextLv(){const i=LEVELS.findIndex(l=>!st.lv[l.id].pass);return i<0?-1:i;}
+/* どの段からでもやってよい（何度もくり返すため。前は合格するまで次の段に🔒をかけていた） */
+function unlocked(i){return true;}
+/* おすすめ：まだ合格していない段の先頭。ぜんぶ合格なら、目標タイムにくらべていちばんおそい段 */
+function nextLv(){const i=LEVELS.findIndex(l=>!st.lv[l.id].pass); if(i>=0)return i;
+  let k=0,mx=-1; LEVELS.forEach((l,j)=>{const r=(st.lv[l.id].best||1e9)/(l.t*1000); if(r>mx){mx=r;k=j;}}); return k;}
 function weakDue(lvId){const t=today();return st.weak.filter(w=>w.due<=t&&(!lvId||w.lv===lvId));}
 function addWeak(p){const t=addDay(today(),1);const w=st.weak.find(x=>x.q===p.q&&x.lv===p.lv);
   if(w){w.due=t;}else{st.weak.push({lv:p.lv,q:p.q,a:p.a,due:t});} if(st.weak.length>200)st.weak=st.weak.slice(-200);}
@@ -284,15 +293,14 @@ function home(){
   cur=null; clearInterval(tick); $('wrap').classList.remove('in-drill'); pill();
   const n=todaySets(), wk=weakDue().length, ni=nextLv();
   say(n>=DAY_GOAL?'きょうのノルマは達成だ！ …だが、もう1セットやってもいいんだぞ？':pick(HELLO));
-  let h='<div class="hero"><h2>🔥 鬼の暗算 '+SET_N+'問セット</h2><p>目標タイム以内・まちがい'+PASS_MISS+'問以内で<b>合格</b>。合格すると次の段がひらく。'
+  let h='<div class="hero"><h2>🔥 鬼の暗算 '+SET_N+'問セット</h2><p>どの段からでも、何回でもやってよい。目標タイム以内・まちがい'+PASS_MISS+'問以内で<b>合格</b>。★の5つがいちばん大事。'
     +'まちがえた問題と、時間がかかった問題は「にがて」に入れて、次の日から出しなおす。'+CARD_EVERY+'セットごとにカード1まい。</p><div class="row">';
-  if(ni>=0) h+='<button class="btn fire" onclick="startLv(\''+LEVELS[ni].id+'\')">▶ つぎの段：'+LEVELS[ni].name+'</button>';
-  const passed=LEVELS.filter(l=>st.lv[l.id].pass).length;
-  h+='<button class="btn" onclick="startMix()"'+(passed>=2||wk?'':' disabled')+'>🔁 合格した段のミックス'+(wk?'（にがて '+wk+'問）':'')+'</button>';
+  h+='<button class="btn fire" onclick="startMix()">🔥 大事な5つをまぜる'+(wk?'（にがて '+wk+'問いり）':'')+'</button>';
+  h+='<button class="btn" onclick="startLv(\''+LEVELS[ni].id+'\')">▶ おすすめ：'+LEVELS[ni].name+'</button>';
   h+='</div></div><div class="lvs">';
   LEVELS.forEach((l,i)=>{const s=st.lv[l.id], u=unlocked(i);
     h+='<button class="lv'+(i===ni?' next':'')+'" onclick="startLv(\''+l.id+'\')"'+(u?'':' disabled')+'>'
-      +'<div class="h"><span class="no">'+(i+1)+'段</span><span class="t">'+(u?'':'🔒 ')+l.name+'</span></div>'
+      +'<div class="h"><span class="no">'+(i<CORE_N?'★':'')+(i+1)+'</span><span class="t">'+(u?'':'🔒 ')+l.name+'</span></div>'
       +'<div class="ex">'+esc(l.ex)+'</div>'
       +'<div class="st">'+(s.pass?'<span class="ok">✅ 合格</span>':'目標 '+l.t+'秒')+(s.best?'<span>ベスト '+sec(s.best)+'</span>':'')+(s.plays?'<span>'+s.plays+'回</span>':'')+'</div></button>';});
   h+='</div>';
@@ -312,16 +320,16 @@ function startLv(id){
   begin(LV[id].name, buildSet(weak,[id]), id, LV[id].t);
 }
 function startMix(){
-  const ids=LEVELS.filter(l=>st.lv[l.id].pass).map(l=>l.id);
+  const ids=CORE.slice();
   const weak=shuffle(weakDue()).slice(0,WEAK_MAX*2).map(w=>({q:w.q,a:w.a.map(String),lv:w.lv,weak:1}));
   const pool=ids.length?ids:[...new Set(weak.map(w=>w.lv))];
   const t=Math.round(pool.reduce((s,i)=>s+LV[i].t,0)/pool.length);
-  begin('ミックス', buildSet(weak.slice(0,SET_N),pool), null, t);
+  begin('大事な5つ', buildSet(weak.slice(0,SET_N),pool), null, t);
 }
 function begin(title,list,lvId,target){
   cur={title,list,lvId,target,i:0,miss:0,missList:[],slow:[],vals:[],on:0,t0:0,qt0:0,lock:false,streak:0,done:0,fixed:{}};
   $('wrap').classList.add('in-drill');
-  say(lvId?'「'+title+'」だ。目標は'+target+'秒！ よーい……':'ミックスだ。にがても入ってるぞ。目標'+target+'秒！');
+  say(lvId?'「'+title+'」だ。目標は'+target+'秒！ よーい……':'大事な5つをまぜるぞ。にがても入ってる。目標'+target+'秒！');
   renderDrill(); window.scrollTo(0,0);
   cur.t0=Date.now(); cur.qt0=cur.t0;
   clearInterval(tick); tick=setInterval(showTime,100);
@@ -415,7 +423,7 @@ function finish(){
   const card=st.sets%CARD_EVERY===0;
   save(); pill();
   let v, line;
-  if(first){ v='🔥 合格！'; line='合格だ！ 次の段がひらいたぞ。だが調子にのるな、次はもっと速くだ！'; }
+  if(first){ v='🔥 合格！'; line='合格だ！ だが調子にのるな。あしたも同じ段で、もっと速くだ！'; }
   else if(pass){ v='✅ 合格タイム'; line=best?'自己ベスト更新！ 筋肉は裏切らない！':'合格ラインだ。きのうの自分に勝ったか？'; }
   else if(c.miss>PASS_MISS){ v='💥 ミスが多い'; line='まちがい'+c.miss+'問！ 速さより先に、正確さだ。もう1セット！'; }
   else { v='⏱ タイムオーバー'; line='正確さはいい。あとは速さだ！ あと'+Math.ceil(ms/1000-c.target)+'秒、けずれ！'; }
@@ -430,7 +438,7 @@ function finish(){
   if(c.missList.length||c.slow.length) h+='<div class="miss"><b style="color:var(--fire2)">にがてに入れた問題（あしたまた出る）</b><br>'
     +c.missList.map(q=>'❌ '+show(q)).concat(c.slow.filter(q=>!c.missList.some(m=>m.q===q.q)).map(q=>'🐢 '+show(q))).join('<br>')+'</div>';
   h+='<div class="row"><button class="btn fire" onclick="'+(c.lvId?'startLv(\''+c.lvId+'\')':'startMix()')+'">もう1セット！</button>'
-    +(first&&nextLv()>=0?'<button class="btn fire" onclick="startLv(\''+LEVELS[nextLv()].id+'\')">つぎの段へ</button>':'')
+    +(first?'<button class="btn fire" onclick="startLv(\''+LEVELS[nextLv()].id+'\')">おすすめ：'+LEVELS[nextLv()].name+'</button>':'')
     +'<button class="btn" onclick="home()">段の一覧</button></div></div>';
   $('main').innerHTML=h; window.scrollTo(0,0);
   cur=null;
