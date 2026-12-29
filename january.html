@@ -160,7 +160,6 @@ function D(x){return String(Math.round(x*10)/10);}
    gen() は {q, a:[答え…]} を返す。q の中の □ が答えの欄（無ければ末尾に「＝□」を足す）
    t は20問の目標タイム（秒） */
 const LEVELS=[
- {id:'kuku', name:'九九', ex:'7×8　6×9', t:40, gen(){const a=R(2,9),b=R(2,9);return {q:a+'×'+b,a:[a*b]};}},
  {id:'kukur', name:'九九の逆', ex:'56÷7　□×8＝72', t:50, gen(){const a=R(2,9),b=R(2,9);
    return pick([()=>({q:a*b+'÷'+b,a:[a]}),()=>({q:'□×'+b+'＝'+a*b,a:[a]}),()=>({q:b+'×□＝'+a*b,a:[a]})])();}},
  {id:'hosu', name:'100・1000をつくる', ex:'100−37　1000−260', t:60, gen(){
@@ -233,6 +232,7 @@ function today(){return ymd(Date.now());}
 function addDay(t,n){const d=new Date(t+'T00:00:00');d.setDate(d.getDate()+n);return ymd(d.getTime());}
 function load(){try{const d=JSON.parse(localStorage.getItem(LS_KEY)||'{}');if(d&&typeof d==='object')st=Object.assign(st,d);}catch(e){}
   if(!st.lv||typeof st.lv!=='object')st.lv={}; if(!st.days||typeof st.days!=='object')st.days={}; if(!Array.isArray(st.weak))st.weak=[];
+  st.weak=st.weak.filter(w=>w&&LV[w.lv]);   /* なくした段（九九など）のにがては捨てる */
   LEVELS.forEach(l=>{ if(!st.lv[l.id])st.lv[l.id]={pass:false,best:0,plays:0}; });}
 function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(st));}catch(e){}}
 function todaySets(){return st.days[today()]||0;}
